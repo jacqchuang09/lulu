@@ -204,13 +204,67 @@ body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-
 @keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}.sheet,.toast{transition:none}}
 @media(max-width:600px){.ctl .tx{display:none}}
+/* ---------- explain mode (temporary review layer) ---------- */
+.ctl button.xb[aria-pressed=true]{background:#1c1c1e;border-color:#1c1c1e}
+.xonly{display:none}
+.xon .xonly{display:inline-flex}
+.top .xleg{display:none;margin:4px 0 0;max-width:none;flex-basis:100%;font-size:14px;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.xon .top .xleg{display:flex}
+.xleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+[data-x]{--vc:#2f9e6b}
+[data-mv=trim]{--vc:#d99a1e}[data-mv=cut]{--vc:#e5483a}[data-mv=move]{--vc:#3b82c4}
+[data-x][data-d=keep]{--vc:#2f9e6b}[data-x][data-d=cut]{--vc:#e5483a}[data-x][data-d=change]{--vc:#8a5cc4}
+.xon [data-x]{outline:2px dashed var(--vc);outline-offset:3px;border-radius:12px;cursor:help}
+.xon [data-x][data-d]{outline-style:solid}
+.xon [data-x].xhov{outline-width:3px;outline-style:solid;outline-offset:4px}
+.xon .chips[data-x]{outline-offset:-3px}
+.xon .sc [data-x]{position:relative}
+.xon .sc [data-x]::after{content:attr(data-v);position:absolute;top:-9px;right:8px;font:700 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--vc);padding:3px 7px;border-radius:999px;z-index:4;pointer-events:none;white-space:nowrap}
+.xon .sc .chips[data-x]::after{top:0}
+.xon .sc .grp[data-x]{overflow:visible}
+.xclean [data-mv=cut]:not([data-d]),.xclean [data-d=cut],.xclean .glabel:has(+[data-mv=cut]:not([data-d])),.xclean .glabel:has(+[data-d=cut]){display:none!important}
+#xtip{position:fixed;z-index:100;width:310px;max-width:calc(100vw - 24px);background:#fff;color:#1c1c1e;border-radius:16px;padding:14px 16px;box-shadow:0 20px 60px rgba(30,0,40,.35),0 0 0 1px rgba(0,0,0,.06);font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;visibility:hidden}
+#xtip.on{opacity:1;transform:none;visibility:visible}
+#xtip.pin{pointer-events:auto}
+#xtip h4{margin:0 0 2px;font-size:16px;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#xtip h4 span{font-size:11px;font-weight:700;color:#fff;background:var(--vc);border-radius:999px;padding:3px 8px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+#xtip .where{font-size:12px;color:#8a8a8e;margin-bottom:8px}
+#xtip p{margin:0 0 7px}
+#xtip p i{font-style:normal;font-weight:700;display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#8a8a8e}
+#xtip p.sug{background:#f6f6f8;border-left:3px solid var(--vc);border-radius:6px;padding:7px 9px}
+#xtip .hint{font-size:12px;color:#8a8a8e;margin:4px 0 0}
+#xtip .dec{display:none;margin-top:10px}
+#xtip.pin .dec{display:block}
+#xtip.pin .hint{display:none}
+#xtip .dec div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#xtip .dec button{border:1px solid #e0e0e5;background:#fff;border-radius:10px;padding:8px 4px;font:600 13px/1 inherit;cursor:pointer;color:#1c1c1e}
+#xtip .dec button[aria-pressed=true]{color:#fff;border-color:transparent}
+#xtip .dec button[data-d=keep][aria-pressed=true]{background:#2f9e6b}
+#xtip .dec button[data-d=cut][aria-pressed=true]{background:#e5483a}
+#xtip .dec button[data-d=change][aria-pressed=true]{background:#8a5cc4}
+#xtip .dec input{width:100%;margin-top:6px;border:1px solid #e0e0e5;border-radius:10px;padding:8px 10px;font:14px inherit}
+#xtip .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:20px;line-height:1;color:#8a8a8e;cursor:pointer;display:none}
+#xtip.pin .x{display:block}
+#xtip.pin h4{padding-right:22px}
+#xnotes{position:fixed;inset:0;z-index:110;background:rgba(20,0,30,.45);display:none;place-items:center;padding:16px}
+#xnotes.on{display:grid}
+#xnotes>div{background:#fff;color:#1c1c1e;border-radius:18px;padding:18px;width:min(560px,100%);display:grid;gap:10px}
+#xnotes h3{margin:0;font-size:18px}
+#xnotes textarea{width:100%;height:260px;border:1px solid #e0e0e5;border-radius:12px;padding:10px;font:13px/1.45 ui-monospace,Menlo,monospace;resize:vertical}
+#xnotes .b{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#xnotes button{border:0;border-radius:999px;padding:10px 16px;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer;background:#efeff2;color:#1c1c1e}
+#xnotes button.p{background:var(--brand);color:#fff}
+@media(max-width:640px){#xtip{left:12px!important;right:12px;bottom:12px;top:auto!important;width:auto}}
 </style>
 </head>
 <body>
 <header class="top">
   <div><h1>Lulu Care</h1><p>The caregiver app for Lulu. Monitor the day, personalize routines and connect the family. Tap the chips and tabs on any phone, or play the photo demo.</p></div>
-  <div class="ctl"><a href="index.html">← <span class="tx">Back to Lulu</span></a><button class="play" id="demo">▶ Photo demo</button><button class="ar" id="prev" aria-label="Previous phone">‹</button><button class="ar" id="next" aria-label="Next phone">›</button></div>
+  <div class="ctl"><a href="index.html">← <span class="tx">Back to Lulu</span></a><button class="xb" id="xbtn" aria-pressed="false">ⓘ Explain</button><button class="xb xonly" id="xclean" aria-pressed="false">Preview cuts</button><button class="xonly" id="xmine">My notes</button><button class="play" id="demo">▶ Photo demo</button><button class="ar" id="prev" aria-label="Previous phone">‹</button><button class="ar" id="next" aria-label="Next phone">›</button></div>
+  <p class="xleg">Hover any outlined part to see what it is. Click to pin it and mark Keep, Cut or Change. Outline colors are my take: <span><i style="background:#2f9e6b"></i>Keep</span><span><i style="background:#d99a1e"></i>Trim</span><span><i style="background:#e5483a"></i>Cut</span><span><i style="background:#3b82c4"></i>Move</span><span><i style="background:#8a5cc4"></i>You: change</span></p>
 </header>
+<div id="xtip" role="dialog" aria-live="polite"></div>
+<div id="xnotes"><div><h3>My notes</h3><textarea id="xtext" readonly></textarea><div class="b"><button id="xclear">Clear all</button><button id="xclose">Close</button><button class="p" id="xcopy">Copy</button></div></div></div>
 <div class="rail" id="rail"></div>
 <p class="foot">Concept mockups. Mary, Sarah, the care team and all figures are fictional. Insights describe how Mary uses Lulu, not a clinical assessment.</p>
 
@@ -332,9 +386,9 @@ independence:()=>`${chips('independence')}
   <div class="big">Steady</div>
   <p class="lead">Mary did 82% of this week's routines with just a reminder or a hint. Getting ready for appointments took more help, which is new.</p>
   <div class="h3">What shaped this</div>
-  <div class="rowlink"><div class="rl"><small>${ic('bcheck')}Routines${chev}</small><b>On track</b></div>${dots}</div>
+  <div class="shaped"><div class="rowlink"><div class="rl"><small>${ic('bcheck')}Routines${chev}</small><b>On track</b></div>${dots}</div>
   <div class="rowlink"><div class="rl"><small>${ic('bcheck')}Level of help${chev}</small><b>Mostly reminders</b></div><div style="justify-self:end">${segRing([[19,C.l0],[11,C.l1],[4,C.l2],[0,C.l3]],'34',70)}</div></div>
-  <div class="rowlink"><div class="rl"><small class="warn">${ic('dot')}Appointments${chev}</small><b>More guidance</b></div><div style="justify-self:end;font-size:13px;color:#8a8a8e;text-align:right">Step-by-step<br>2 of 2 days</div></div>
+  <div class="rowlink"><div class="rl"><small class="warn">${ic('dot')}Appointments${chev}</small><b>More guidance</b></div><div style="justify-self:end;font-size:13px;color:#8a8a8e;text-align:right">Step-by-step<br>2 of 2 days</div></div></div>
   <p class="disc">Based on how Mary uses Lulu. Not a clinical assessment of memory or proof a task was done.</p>`,
 day:()=>`${chips('day')}
   <div class="big" style="margin-top:22px">A Calm, Capable Day</div>
@@ -372,6 +426,110 @@ function drawOled(cv,mode,t){const g=cv.getContext('2d');g.fillStyle='#000';g.fi
     g.beginPath();g.moveTo(lx+22,42);g.quadraticCurveTo(lx+30,49,lx+38,42);g.stroke()}
   const im=g.getImageData(0,0,128,64),d=im.data;for(let i=0;i<d.length;i+=4){const on=d[i]>110;d[i]=on?201:0;d[i+1]=on?246:0;d[i+2]=on?255:0;d[i+3]=255}g.putImageData(im,0,0)}
 
+/* ---------- explain mode: what each part is, why it's there, and a cleanup suggestion ----------
+   [selector, index, id, name, my take (keep|trim|cut|move), what it is, why it's there, suggestion] */
+const CHIPN=['.chips',0,'i-chips','Insight switcher','keep',"Switches between Independence, Routines and Connection.","Three ways to read the week, like the Apple Health highlights.","Keep. Clicks still work here."];
+const NOTES={
+today:[
+ ['.title',0,'t-head','Header','keep',"Date, page title and Sarah's avatar.","Tells Sarah whose day this is and which day.","Fine as is."],
+ ['.status',0,'t-status','Lulu status','trim',"Shows Mary's Lulu is online and charged.","A caregiver's first worry is the device quietly failing, which means missed reminders.","Shrink to one line under the date, or only show it when something is wrong."],
+ ['.card',0,'t-needs','Needs you','keep',"A help request Mary made through Lulu, with Call and Message.","The only thing that interrupts Sarah right away. Proves the assistance-requests pillar.","Hero of the screen. Keep it at the top."],
+ ['.card',1,'t-day',"Mary's day",'trim',"Every routine today and how Mary responded: responded, acknowledged, postponed, and so on.","Honest reporting. Lulu can't see Mary eat, so it reports her answer, not the task.","Show the 3 latest rows plus 'See all 6', and move the fine print behind an ⓘ."],
+ ['.quick',0,'t-quick','Quick actions','cut',"Call, Message and Plan a visit shortcuts.","Fast ways to reach Mary.","Repeats the buttons in Needs you, and visits already live in Family. Easiest cut."],
+ ['.card',2,'t-sugg','Suggestion','keep',"Lulu spots a pattern (asked for her folder twice) and suggests adding a photo, asking Mary first.","Shows Lulu learning and Personalize in action while Mary keeps the final say.","Strong pitch moment. Could move to Insights if Today still feels busy."],
+ ['.card',3,'t-recent','Recent','cut',"A feed of small moments: music, voice messages, questions Lulu answered.","Gives Sarah a feel for Mary's day.","Overlaps Mary's day and the evening summary. Cut, or fold one highlight into Mary's day."],
+ ['.disc',0,'t-foot','Summary note','move',"Says the daily summary comes at 7 PM and only help requests come right away.","Explains why the app won't flood Sarah with alerts.","Good pitch point, but it belongs in Notifications settings."]],
+routine:[
+ ['.title',0,'r-head','Routine title','keep',"The routine being edited: Water the Plants.","Shows one routine in full depth instead of a long list.","Keep. A Routines list screen could come before it later."],
+ ['.grp',0,'r-sched','Schedule','keep',"Time, repeat and quiet hours.","Basics every reminder app has.","Quiet hours could move to app-wide settings, leaving 2 rows."],
+ ['.grp',1,'r-level','Help level','keep',"Four levels from a simple reminder to Sarah joining, with the exact line Lulu will say.","The core idea: Lulu gives the least help needed and steps up only when asked.","Hero of Personalize. Keep."],
+ ['.grp',2,'r-photo','Where things are','keep',"A photo of where the watering can is. Lulu shows it only when Mary asks 'where is it?'","Drives the photo demo and connects the app to Lulu's screen.","Keep."],
+ ['.grp',3,'r-steps','Steps','trim',"The routine broken into one-at-a-time steps.","Lulu uses these at the Guided level.","Only show this section when Guided is picked."],
+ ['.grp',4,'r-touch','Personal touches','trim',"Voice, music afterwards, speech speed, language.","Makes it feel like Mary's routine, in a familiar voice.","Collapse into one 'Voice and extras' row."],
+ ['.grp',5,'r-change','If something changes','trim',"What happens when Mary asks for help or says 'not now'.","Escalation rules Mary agreed to.","Fold into the help level card as one line."],
+ ['.grp',6,'r-oled',"On Mary's Lulu",'keep',"Live preview of Lulu's screen: the eyes, or the photo.","Payoff of the demo. The change shows up on the robot.","Keep. Could sit right under the photo."],
+ ['.disc',0,'r-foot','Footer note','keep',"Changes sync right away and Mary can always say 'not now'.","Autonomy message.","Keep, it's one line."]],
+family:[
+ ['.title',0,'f-head','Header','keep',"Family page, shared with 4 people.","Shared caregiving at a glance.","Keep."],
+ ['.lib',0,'f-lib','Memory library','keep',"Photos the family adds. Lulu uses them to start conversations.","Reminiscence is the heart of Connect. Photos are never used to quiz Mary.","Hero of the screen. Keep."],
+ ['.card',0,'f-voice','Voice messages','keep',"Recorded messages from Leo and Sarah that Lulu plays for Mary.","Family voices are low effort for them and high warmth for her.","Keep. Could merge with the library as 'Shared with Mary'."],
+ ['.card',1,'f-visits','Visits and appointments','trim',"Upcoming visits, appointments and calls.","Lets Lulu tell Mary who's coming next.","Overlaps Today. Keep only the next one, or cut."],
+ ['.card',2,'f-people','People','keep',"Who's on Mary's team and what each person can see.","Different access for daughter, grandson, neighbor and doctor.","Keep. Roles are a good pitch point."],
+ ['.grp',0,'f-notif','Notifications','move',"How often each kind of update reaches Sarah.","Controls alert fatigue.","This is settings, not family. Move it to a settings screen."],
+ ['.grp',1,'f-privacy',"Mary's sharing choices",'keep',"Privacy switches Mary controls, like summaries instead of transcripts.","Consent and dignity. Judges will ask about privacy.","Keep here, or move to settings with a one-line link."]],
+independence:[CHIPN,
+ ['.gauge',0,'i-gauge','Independence score','trim',"82 is the share of routines Mary did with just a reminder or hint.","A one-glance read of how much help she needed.","A big number can read like a clinical score. Try 'Steady' alone, or show it as 82%."],
+ ['.checks',0,'i-checks','Signal checks','cut',"Ticks showing routines, mood and conversation data came in.","Shows what fed the summary.","Hard to understand without labels. Cut."],
+ ['.lead',0,'i-sum','Summary','keep',"A plain-language read of Mary's week.","What a caregiver actually wants to know.","Keep."],
+ ['.shaped',0,'i-shaped','What shaped this','trim',"Three drivers: routines, level of help, appointments.","Lets Sarah see why the week reads as Steady.","Keep Level of help and Appointments. Routines repeats the next screen."],
+ ['.disc',0,'i-disc','Disclaimer','keep',"Says this comes from Lulu use and is not a clinical assessment.","Keeps the claim honest so it doesn't sound diagnostic.","Keep."]],
+day:[CHIPN,
+ ['.lead',0,'d-sum','Day summary','keep',"A one-paragraph story of Mary's day.","Reads like a note from a friend, not a report.","Keep."],
+ ['.card',0,'d-routines','Routines and help','trim',"5 of 6 done, a ring split by help level, and a timeline of when Lulu stepped up.","Shows help rising only when Mary asked.","Dense. Keep the ring and the note, drop the timeline chart."],
+ ['.card',1,'d-mood','Mood','trim',"Mood from check-ins, plus when Mary asked for Sarah.","The emotional side of the day.","The green blob doesn't say much. Use the word alone, or fold it into the summary."]],
+connection:[CHIPN,
+ ['.heart',0,'c-heart','Connection count','keep',"4 calls and visits this week.","The Connect pillar as one number.","Keep."],
+ ['.lead',0,'c-sum','Summary','keep',"Who Mary talked to and how it went.","Ties connection to mood.","Keep."],
+ [':scope > svg',0,'c-bars','14-day chart','keep',"Calls and messages per day for two weeks.","Shows the upward trend.","Keep."],
+ ['.mini2',0,'c-mini','Messages and answers','trim',"12 messages, 11 questions Lulu answered.","Shows Lulu taking load off Sarah.","'Answered by Lulu' is the stronger stat. Keep that one only."]]
+};
+const TABN=['TABS',0,'x-tabs','Tab bar','keep',"Today, Routines, Family and Insights.","Maps to the pitch: Monitor, Personalize, Connect, plus Insights.","Keep. Clicks still work here."];
+const SCREEN={today:'Today',routine:'Routines',family:'Family',independence:'Insights · Independence',day:'Insights · Routines',connection:'Insights · Connection'};
+const VL={keep:'Keep',trim:'Trim',cut:'Cut',move:'Move'},DL={keep:'Keep',cut:'Cut',change:'Change'};
+const X=(()=>{
+  const body=document.body,tip=$('#xtip'),INFO={};let DEC={},pinned=null;
+  try{DEC=JSON.parse(localStorage.getItem('lulu-explain')||'{}')}catch(e){}
+  const save=()=>{try{localStorage.setItem('lulu-explain',JSON.stringify(DEC))}catch(e){}count()};
+  const count=()=>{const n=Object.keys(DEC).length;$('#xmine').textContent=n?`My notes (${n})`:'My notes'};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function mark(el){const id=el.dataset.x,d=DEC[id];if(d&&d.d){el.dataset.d=d.d;el.dataset.v='You: '+DL[d.d]}else{delete el.dataset.d;el.dataset.v=VL[INFO[id].v]}}
+  function annotate(P,view){[...(NOTES[view]||[]),TABN].forEach(([sel,i,id,name,v,what,why,sug])=>{
+      const el=sel==='TABS'?P.tabs:[...P.sc.querySelectorAll(sel)][i];if(!el)return;
+      INFO[id]={name,v,what,why,sug,where:sel==='TABS'?'Every screen':SCREEN[view]};el.dataset.x=id;el.dataset.mv=v;mark(el)});
+    if(pinned&&!pinned.isConnected)hide(true)}
+  function render(el){const id=el.dataset.x,n=INFO[id],d=DEC[id]||{};
+    tip.style.setProperty('--vc',getComputedStyle(el).getPropertyValue('--vc'));
+    tip.innerHTML=`<button class="x" aria-label="Close">×</button><h4>${esc(n.name)}<span>My take: ${VL[n.v]}</span></h4><div class="where">${esc(n.where)}</div>
+      <p><i>What it is</i>${esc(n.what)}</p><p><i>Why it's there</i>${esc(n.why)}</p><p class="sug"><i>Suggestion</i>${esc(n.sug)}</p>
+      <p class="hint">${el.closest('.tabs,.chips')?'Hover only here, so the buttons keep working.':'Click to pin and decide.'}</p>
+      <div class="dec"><div>${['keep','cut','change'].map(k=>`<button data-d="${k}" aria-pressed="${d.d===k}">${DL[k]}</button>`).join('')}</div><input placeholder="Note (optional)" value="${esc(d.note||'')}"></div>`;
+    place(el)}
+  function place(el){const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    let x=r.right+16;if(x+w>innerWidth-12)x=r.left-16-w;if(x<12)x=Math.min(innerWidth-w-12,Math.max(12,r.left));
+    const y=Math.max(12,Math.min(r.top,innerHeight-h-12));tip.style.left=x+'px';tip.style.top=y+'px'}
+  let hov=null;
+  function show(el){if(hov===el)return;if(hov)hov.classList.remove('xhov');hov=el;el.classList.add('xhov');render(el);tip.classList.add('on')}
+  function hide(force){if(pinned&&!force)return;if(hov)hov.classList.remove('xhov');hov=null;pinned=null;tip.classList.remove('on','pin')}
+  document.addEventListener('mouseover',e=>{if(!body.classList.contains('xon')||pinned)return;const el=e.target.closest('.iphone [data-x]');el?show(el):hide()});
+  document.addEventListener('click',e=>{if(!body.classList.contains('xon'))return;
+    if(e.target.closest('#xtip')){const b=e.target.closest('button');if(!b)return;
+      if(b.classList.contains('x')){hide(true);return}
+      const id=pinned.dataset.x,k=b.dataset.d,cur=DEC[id]||{};
+      if(cur.d===k&&!cur.note)delete DEC[id];else DEC[id]={...cur,d:cur.d===k?null:k};
+      if(DEC[id]&&!DEC[id].d&&!DEC[id].note)delete DEC[id];
+      save();document.querySelectorAll(`[data-x="${id}"]`).forEach(mark);render(pinned);return}
+    const el=e.target.closest('.iphone [data-x]');
+    if(el&&!el.closest('.tabs,.chips')){e.preventDefault();e.stopPropagation();hide(true);show(el);pinned=el;tip.classList.add('pin');return}
+    if(pinned&&!e.target.closest('.ctl'))hide(true)},true);
+  tip.addEventListener('input',e=>{if(!pinned||e.target.tagName!=='INPUT')return;const id=pinned.dataset.x;DEC[id]={...(DEC[id]||{}),note:e.target.value};
+    if(!DEC[id].d&&!DEC[id].note)delete DEC[id];save()});
+  document.addEventListener('scroll',()=>{if(pinned)place(pinned);else if(hov)hide()},true);
+  addEventListener('resize',()=>{if(pinned)place(pinned)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){hide(true);$('#xnotes').classList.remove('on')}});
+  const toggle=(btn,cls,on)=>{on=on??!body.classList.contains(cls);body.classList.toggle(cls,on);btn.setAttribute('aria-pressed',on);return on};
+  $('#xbtn').onclick=()=>{if(!toggle($('#xbtn'),'xon')){hide(true);toggle($('#xclean'),'xclean',false)}};
+  $('#xclean').onclick=()=>{hide(true);toggle($('#xclean'),'xclean')};
+  const text=()=>{const ids=Object.keys(DEC);if(!ids.length)return 'No notes yet. Click an outlined part, then Keep, Cut or Change.';
+    return 'Lulu Care app notes\n\n'+ids.map(id=>{const n=INFO[id]||{name:id,where:'',v:''},d=DEC[id];return `${n.where} > ${n.name}: ${d.d?DL[d.d].toUpperCase():'NOTE'}${d.note?' · '+d.note:''}  (your take: ${VL[n.v]||'?'})`}).join('\n')};
+  $('#xmine').onclick=()=>{$('#xtext').value=text();$('#xnotes').classList.add('on')};
+  $('#xclose').onclick=()=>$('#xnotes').classList.remove('on');
+  $('#xnotes').onclick=e=>{if(e.target.id==='xnotes')$('#xnotes').classList.remove('on')};
+  $('#xclear').onclick=()=>{DEC={};save();document.querySelectorAll('[data-x]').forEach(mark);$('#xtext').value=text()};
+  $('#xcopy').onclick=async()=>{const t=$('#xtext');try{await navigator.clipboard.writeText(t.value);$('#xcopy').textContent='Copied'}catch(e){t.select();try{document.execCommand('copy');$('#xcopy').textContent='Copied'}catch(_){$('#xcopy').textContent='Select and copy'}}setTimeout(()=>$('#xcopy').textContent='Copy',1600)};
+  count();if(/explain/.test(location.hash))toggle($('#xbtn'),'xon',true);
+  return {annotate};
+})();
+
 /* ---------- phones ---------- */
 const phones=[];
 function phone(start,title,sub){const el=document.createElement('div');el.className='slot';
@@ -379,7 +537,7 @@ function phone(start,title,sub){const el=document.createElement('div');el.classN
   const P={el,sc:el.querySelector('.sc'),tabs:el.querySelector('.tabs'),scr:el.querySelector('.screen'),sheet:el.querySelector('.sheet'),toast:el.querySelector('.toast'),tapEl:el.querySelector('.tap'),view:start,st:{lv:1,photo:null},pick:null};
   P.go=k=>{P.view=k;P.sc.innerHTML=S[k](P.st);P.sc.classList.remove('fade');void P.sc.offsetWidth;P.sc.classList.add('fade');
     let w=P.scr.querySelector('.wash');if(k==='today'&&!w){w=document.createElement('div');w.className='wash';P.scr.prepend(w)}if(k!=='today'&&w)w.remove();
-    const t=tabOf(k);P.tabs.innerHTML=TABS.map(([id,l,i])=>`<button data-go="${id}" aria-current="${t===id}">${ic(i)}${l}</button>`).join('')};
+    const t=tabOf(k);P.tabs.innerHTML=TABS.map(([id,l,i])=>`<button data-go="${id}" aria-current="${t===id}">${ic(i)}${l}</button>`).join('');X.annotate(P,k)};
   P.toastMsg=m=>{P.toast.querySelector('span').textContent=m;P.toast.classList.add('on');clearTimeout(P.th);P.th=setTimeout(()=>P.toast.classList.remove('on'),2200)};
   P.openSheet=()=>{P.sheet.classList.add('on');P.sheet.setAttribute('aria-hidden','false')};
   P.closeSheet=()=>{P.sheet.classList.remove('on');P.sheet.setAttribute('aria-hidden','true')};
