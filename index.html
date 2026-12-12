@@ -290,6 +290,43 @@ body.clin-on .status{visibility:hidden}
 .pri{border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
 .sec{border:0;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;background:var(--brand-soft);color:var(--brand)}
 .mini-btn{border:0;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:6px 13px;font-weight:600}
+.scr{position:relative}
+.hero-line span i.ok{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34c759;margin-right:5px;vertical-align:1px}
+.rq{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;margin:2px 0}
+.rq img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.rq b{font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.25;color:var(--ink2)}
+.rrow3{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:.5px solid var(--ln);cursor:pointer}
+.rrow3:first-child{border-top:0}
+.sti{width:20px;height:20px;display:block}
+.rrow3 b{display:block;font-size:15px;font-weight:600;color:var(--ink2)}
+.rrow3 .sub{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-size:13px;color:var(--mut)}
+.sug{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:center}
+.sug h3{margin-bottom:3px}
+.sug .ph{width:64px;height:64px;border-radius:12px;overflow:hidden}
+.sug .ph svg{width:100%;height:100%;display:block}
+.mprev{display:flex;flex-direction:column;gap:4px;cursor:pointer;margin:2px 0 4px}
+.bub{max-width:82%;padding:8px 12px;border-radius:16px;font-size:14px;line-height:1.35;background:#f2f2f7;color:var(--ink2);align-self:flex-start;border-bottom-left-radius:5px}
+.bub.mine{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-left-radius:16px;border-bottom-right-radius:5px}
+.msgs{display:flex;flex-direction:column;gap:4px}
+.msgs .bub{background:#fff;font-size:15px}.msgs .bub.mine{background:var(--brand)}
+.mday{align-self:center;font-size:12px;font-weight:600;color:var(--mut);margin:8px 0 2px}
+.mmeta{margin:0 4px 6px;font-size:12px}.mmeta.mine{align-self:flex-end}
+.ab>.compose input{background:#fff}
+.qr{display:flex;gap:6px;overflow-x:auto;margin:6px -16px 0;padding:0 16px;scrollbar-width:none}
+.qr button{flex:none;border:0;background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer}
+.callb{width:36px;height:36px;border-radius:50%;border:0;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;cursor:pointer;margin-bottom:3px}.callb svg{width:18px;height:18px}
+.callov{position:absolute;inset:0;z-index:20;background:linear-gradient(170deg,#4a3f52,#17161d);color:#fff;display:flex;flex-direction:column;align-items:center;padding:110px 24px 60px;text-align:center;border-radius:40px}
+.callov[hidden]{display:none}
+.callov img{width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.callov>b{font-size:30px;font-weight:600;margin-top:16px}
+.callov .cst{font-size:15px;color:rgba(255,255,255,.75);margin-top:4px}
+.cbtns{margin-top:auto;display:flex;gap:24px}
+.cbtns button{display:grid;justify-items:center;gap:6px;border:0;background:none;color:#fff;cursor:pointer;font:inherit}
+.cbtns svg{width:60px;height:60px;padding:17px;border-radius:50%;background:rgba(255,255,255,.18);box-sizing:border-box}
+.cbtns button[aria-pressed=true] svg{background:#fff;color:#1c1c1e}
+.cbtns .end svg{background:#ff3b30;transform:rotate(135deg)}
+.cbtns small{font-size:12px}
+
 .rrow{grid-template-columns:4.4em minmax(0,1fr) auto;border-top:.5px solid var(--ln)}
 .rrow b{font-weight:600}
 .chip{background:none;padding:0;font-weight:500;color:var(--mut);font-size:13px}
@@ -441,6 +478,7 @@ body.clin-on .status{visibility:hidden}
       <div class="ah" id="appHead"></div>
       <div class="ab" id="appBody"></div>
       <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
+      <div class="callov" id="callOv" hidden><img src="assets/avatars/mary.jpg" alt=""><b>Mary</b><span class="cst">Calling…</span><div class="cbtns"><button data-a="mute" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><small>Mute</small></button><button data-a="spk" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><small>Speaker</small></button><button class="end" data-a="endcall"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg><small>End</small></button></div></div>
     </div>
   </div>
   <aside class="panel" id="faceCtl" hidden>
@@ -636,6 +674,7 @@ const store={
     {t:'8:14 AM',k:'routine',x:'Morning routine: done · Supported',s:1},
     {t:'8:05 AM',k:'mood',x:'Morning check-in, mood: rested',s:1},
     {t:'8:01 AM',k:'voice',x:'Morning greeting and plan for the day',s:1}],
+  chat:[{day:'Yesterday'},{me:1,t:'Love you, Mom. See you Sunday.',meta:'Read aloud to Mary',read:true},{t:'Love you too, honey.',meta:'Mary, by voice'}],sugPlants:false,
   requests:[],notes:[],moods:['Mon: rested','Wed: cheerful','Fri: a little tired'],
   mood:'rested',repeats:0,repeatsWeek:11,lastGame:'3/3',alerts:0,music:1,lastActive:'8:05 AM',sugDismissed:false,
   recs:[{text:'Add photo steps to the appointment prep routine',owner:'Sarah',done:false},{text:'Discuss evening routine and sleep at the Dec 18 visit',owner:'Dr. Reyes',done:false},{text:'Share caregiver support group info with Sarah',owner:'James Lee, RN',done:true}]
@@ -652,7 +691,7 @@ function log(k,x){store.feed.unshift({t:clock(),k,x});if(['voice','routine','moo
 function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
 
 /* ---------- caregiver phone app ---------- */
-let appTab='today',editId=null,appDirty=false;
+let appTab='today',editId=null,appDirty=false,sub=null;
 const ICON={today:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',routines:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',insights:'<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
 const TABS=[['today','Today'],['routines','Routines'],['insights','Insights'],['profile','Profile']];
 const miniFace=()=>`<svg viewBox="0 0 42 24"><rect width="42" height="24" rx="5" fill="#0a0b0e"/><rect x="9" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><rect x="24" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><path d="M17 17q4 3 8 0" stroke="${esc(cfg.eye)}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
@@ -665,19 +704,38 @@ function previewText(r){const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$
 const IC={robot:'<rect x="3" y="7" width="18" height="13" rx="4"/><path d="M8.5 13h.01M15.5 13h.01M12 7V4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',heart:'<path d="M12 20s-7-4.4-9.2-8.9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5.1C19 15.6 12 20 12 20z"/>',steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/>'};
 const chdr=(ic,label,color,right)=>`<div class="chdr" style="color:${color}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[ic]}</svg>${label}${right!=null?`<time>${right}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></time>`:''}</div>`;
 const REQ={call:['bell','Call request','var(--brand)'],help:['bell','Help request','var(--l3)'],message:['chat','Reply from '+'Mary','var(--l1)'],alert:['bell','Help alert','#d1242f']};
+const WIN=`<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#f3e3cf"/><rect x="18" y="10" width="84" height="70" rx="3" fill="#fff"/><rect x="23" y="15" width="35" height="60" fill="#b9e1fb"/><rect x="62" y="15" width="35" height="60" fill="#b9e1fb"/><circle cx="84" cy="30" r="7" fill="#fff4b8"/><path d="M23 62q12-8 24-2t26 0t24-4v19H23z" fill="#a8d88c" opacity=".8"/><rect x="10" y="80" width="100" height="8" rx="2" fill="#c99a6b"/><rect x="10" y="88" width="100" height="32" fill="#e8d3bb"/><path d="M28 80l3-14h12l3 14z" fill="#d9734e"/><path d="M37 66c-8-6-9-15-3-20 1 8 4 11 3 20zm0 0c6-7 14-8 18-4-7 1-11 2-18 4z" fill="#3f9e6b"/><rect x="62" y="62" width="24" height="18" rx="4" fill="#2f9e6b"/><path d="M86 66l14-9" stroke="#2f9e6b" stroke-width="4" stroke-linecap="round"/><path d="M66 62q8-14 16 0" fill="none" stroke="#257d55" stroke-width="3.5"/><path d="M99 55l4-3" stroke="#257d55" stroke-width="4" stroke-linecap="round"/></svg>`;
+const SI={check:'<circle cx="12" cy="12" r="10" fill="#34c759"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',ack:'<circle cx="12" cy="12" r="9" fill="none" stroke="#aeaeb2" stroke-width="2"/>',later:'<circle cx="12" cy="12" r="10" fill="#ff9f0a"/><path d="M12 7v5.2l3.2 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',run:'<circle cx="12" cy="12" r="10" fill="#8a5cc4"/><path d="M9.5 8.5v7l6-3.5z" fill="#fff"/>',up:'<circle cx="12" cy="12" r="9" fill="none" stroke="#0a84ff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#0a84ff"/>',hand:'<circle cx="12" cy="12" r="10" fill="#e5483a"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'};
+const stIcon=r=>{const T=r.today;const k=T?(T.done?'check':T.help?'hand':T.postponed?'later':'run'):(r.time<=nowHM()?'ack':'up');return `<svg class="sti" viewBox="0 0 24 24" aria-hidden="true">${SI[k]}</svg>`};
 function vToday(){
   const rs=todayRoutines(),done=rs.filter(r=>r.today&&r.today.done).length,open=store.requests.filter(q=>!q.done),notes=store.notes.filter(n=>!n.done);
   const talks=store.feed.filter(f=>f.k==='voice').length;
-  let h=`<div class="card">${chdr('robot','Lulu','var(--brand)',esc(store.lastActive))}<div class="hero-line"><div class="mini">${miniFace()}</div><div><b>${esc(P())} is at home</b><span>Mood: ${esc(store.mood)} · ${done} of ${rs.length} routines done</span></div></div></div>`;
+  let h=`<div class="card">${chdr('robot','Lulu','var(--brand)',esc(store.lastActive))}<div class="hero-line"><div class="mini">${miniFace()}</div><div><b>${esc(P())} is at home</b><span><i class="ok"></i>Connected · 100%</span></div></div></div>`;
   if(open.length||notes.length){h+=`<div class="sech"><h3>Needs you</h3><span>${open.length+notes.length}</span></div>`;
     store.notes.forEach((n,i)=>{if(!n.done)h+=`<div class="card note-card">${chdr('steth','Care team','#0e6774','')}<h3>Note from ${esc(n.from)}</h3><p>${esc(n.text)}</p><div class="btnrow"><button class="sec" data-a="note-ok" data-i="${i}">Got it</button></div></div>`});
-    open.forEach(q=>{const [ic,l,c]=REQ[q.kind]||REQ.help;h+=`<div class="card req">${chdr(ic,l,c,esc(q.t))}<h3>${esc(q.text)}</h3><div class="btnrow">${q.kind==='message'?`<button class="pri" data-a="reply" data-id="${q.id}">Reply</button>`:`<button class="pri" data-a="call" data-id="${q.id}">Call ${esc(P())}</button>`}<button class="sec" data-a="handled" data-id="${q.id}">Mark handled</button></div></div>`})}
+    open.forEach(q=>{const [ic,l,c]=REQ[q.kind]||REQ.help;h+=`<div class="card req">${chdr(ic,l,c,esc(q.t))}<div class="rq"><img src="assets/avatars/mary.jpg" alt=""><b>${esc(q.text)}</b></div><div class="btnrow">${q.kind==='message'?`<button class="pri" data-a="chat" data-id="${q.id}">Open chat</button><button class="sec" data-a="handled" data-id="${q.id}">Mark handled</button>`:`<button class="pri" data-a="call" data-id="${q.id}">Call ${esc(P())}</button><button class="sec" data-a="chat" data-id="${q.id}">Message</button>`}</div></div>`})}
   h+=`<div class="sech"><h3>Today</h3></div>
   <div class="trio"><div><b>${talks}</b><span>Conversations</span></div><div><b>${done}<small>/${rs.length}</small></b><span>Routines done</span></div><div><b>${store.requests.length}</b><span>Asked for you</span></div></div>
-  <div class="card">${chdr('list','Routines','var(--l0)',rs.length+' today')}<div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow"><time>${esc(t12(r.time))}</time><div><b>${esc(r.name)}</b><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></div>${r.today&&r.today.done?'':`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>
-  <div class="card">${chdr('chat','Messages','var(--l1)')}<h3>Send ${esc(P())} a message</h3><p>Lulu reads it aloud and lets her reply by voice.</p><form class="compose" id="msgForm"><input id="msgIn" aria-label="Message for ${esc(P())}" placeholder="I'll see you Sunday, Mom" autocomplete="off"><button class="pri">Send</button></form></div>
-  <div class="card">${chdr('pulse','Activity','var(--l3)','Show all')}<ul class="feed2">${store.feed.slice(0,10).map(f=>`<li class="k-${f.k}${f.s?' s':''}"><time>${esc(f.t)}</time><i></i><span>${esc(f.x)}</span></li>`).join('')}</ul><p class="disc">Grey rows are sample events from this morning.</p></div>`;
+  <div class="card">${chdr('list',`${esc(P())}'s day`,'var(--l0)',`${done} of ${rs.length}`)}<div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow3" data-a="edit" data-id="${r.id}">${stIcon(r)}<div><b>${esc(r.name)}</b><span class="sub"><span>${esc(t12(r.time))}</span><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></span></div>${r.today&&r.today.done?'':`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>`;
+  if(!store.sugPlants)h+=`<div class="card note-card">${chdr('spark','Suggestion','var(--brand)')}<div class="sug"><div><h3>Make watering the plants easier</h3><p>${esc(P())} asked Lulu where her watering can is 2 times this week. Would you like to add a clearer hint to this routine?</p></div><div class="ph">${WIN}</div></div><div class="btnrow"><button class="pri" data-a="edit" data-id="plants">Open routine</button><button class="sec" data-a="sugp-x">Dismiss</button></div></div>`;
+  const last=store.chat.filter(m=>!m.day).slice(-2);
+  h+=`<div class="card">${chdr('chat','Messages','var(--l1)','Open')}<div class="mprev" data-a="chat">${last.map(m=>`<div class="bub${m.me?' mine':''}">${esc(m.t)}</div>`).join('')}</div><form class="compose" id="msgForm"><input id="msgIn" aria-label="Message for ${esc(P())}" placeholder="Message ${esc(P())}" autocomplete="off"><button class="pri">Send</button></form></div>
+  <div class="card">${chdr('pulse','Activity','var(--l3)','Show all')}<ul class="feed2">${store.feed.slice(0,10).map(f=>`<li class="k-${f.k}${f.s?' s':''}"><time>${esc(f.t)}</time><i></i><span>${esc(f.x)}</span></li>`).join('')}</ul></div>`;
   return h}
+/* chat with Mary: Sarah types, Lulu reads it aloud, Mary answers by voice */
+function vChat(){
+  return `<div class="msgs">${store.chat.map(m=>m.day?`<div class="mday">${esc(m.day)}</div>`:`<div class="bub${m.me?' mine':''}">${esc(m.t)}</div><span class="chip mmeta${m.me?' mine':''}"><i style="background:${m.me?(m.read?'var(--l0)':'#aeaeb2'):'var(--l1)'}"></i>${esc(m.meta)}</span>`).join('')}</div>
+  <div class="qr">${['On my way',"Your folder is on the hall table","I'll call you in 5 minutes"].map(q=>`<button data-a="qr" data-t="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+  <form class="compose" id="msgForm"><input id="msgIn" aria-label="Message for ${esc(P())}" placeholder="Message ${esc(P())}" autocomplete="off"><button class="pri">Send</button></form>`}
+function chatSend(v){const m={me:1,t:v,meta:'Sent to Lulu',read:false};store.chat.push(m);renderApp();const sc=$('#appBody');sc.scrollTop=sc.scrollHeight;
+  Promise.resolve(sendToMary(v)).then(()=>{m.meta='Read aloud to '+P();m.read=true;renderApp();if(sub==='chat')$('#appBody').scrollTop=1e6})}
+/* in-app call screen: rings Mary through Lulu, connects when she says yes */
+let callT=null,callS=0,callReq=null;
+function callUI(state){const o=$('#callOv');if(!o)return;const st=o.querySelector('.cst');
+  if(state==='ring'){callS=0;o.hidden=false;st.textContent=`Calling ${P()}'s Lulu…`}
+  if(state==='connected'){clearInterval(callT);callS=0;st.textContent='Connected · 0:00';callT=setInterval(()=>{callS++;st.textContent=`Connected · ${Math.floor(callS/60)}:${String(callS%60).padStart(2,'0')}`},1000)}
+  if(state==='declined'){st.textContent=`${P()} will talk later`;setTimeout(()=>{if(!o.hidden)callUI('end')},2200)}
+  if(state==='end'){clearInterval(callT);o.hidden=true;if(callReq){const q=store.requests.find(x=>x.id===callReq);if(q)q.done=true;callReq=null}renderApp()}}
 function vRoutines(){
   return store.routines.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(r=>`<button class="card" style="text-align:left;font:inherit;color:inherit" data-a="edit" data-id="${r.id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3>${esc(r.name)}</h3><span style="color:var(--mut);font-size:14px;white-space:nowrap">${esc(t12(r.time))}${r.days?' · '+esc(r.days):''}</span></div><span class="chip"><i style="background:${LV[r.level].c}"></i>${LV[r.level].n} · ${LV[r.level].d.toLowerCase()}</span><p>${r.steps.length} steps · ${esc(previewText(r))}</p></button>`).join('')+`<button class="pri" data-a="new">+ New routine</button><p class="disc">Start with the least help that works. Mary can always ask Lulu for more, and Lulu steps up one level at a time.</p>`}
 function vEdit(){
@@ -730,19 +788,25 @@ function renderApp(){
   if(scr.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){appDirty=true;return}
   appDirty=false;
   const T={today:'Summary',routines:'Routines',insights:'Insights',profile:'Care profile'};
-  $('#appHead').innerHTML=appTab==='routines'&&editId?`<div><button class="back" data-a="back">‹ Routines</button><h2>Edit routine</h2></div>`:`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div><span class="me" aria-label="Signed in as ${esc(CG())}"><img src="assets/avatars/sarah.jpg" alt=""></span>`;
-  scr.innerHTML=appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='insights'?vInsights():vProfile();
+  $('#appHead').innerHTML=sub==='chat'?`<div><button class="back" data-a="unchat">‹ Today</button><h2>${esc(P())}</h2></div><button class="callb" data-a="call" aria-label="Call ${esc(P())}"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg></button>`:appTab==='routines'&&editId?`<div><button class="back" data-a="back">‹ Routines</button><h2>Edit routine</h2></div>`:`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div><span class="me" aria-label="Signed in as ${esc(CG())}"><img src="assets/avatars/sarah.jpg" alt=""></span>`;
+  scr.innerHTML=sub==='chat'?vChat():appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='insights'?vInsights():vProfile();
   $('#tabbar').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${appTab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
   $('#sbTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
 }
 $('#appBody').addEventListener('focusout',()=>{setTimeout(()=>{if(appDirty)renderApp()},50)});
 const phone=$('#phone');
 phone.addEventListener('click',e=>{
-  const tb=e.target.closest('[data-tab]');if(tb){appTab=tb.dataset.tab;editId=null;$('#appBody').scrollTop=0;renderApp();return}
+  const tb=e.target.closest('[data-tab]');if(tb){appTab=tb.dataset.tab;editId=null;sub=null;$('#appBody').scrollTop=0;renderApp();return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,r=store.routines.find(x=>x.id===(b.dataset.id||editId));
   if(a==='run'&&r){runRoutine(r,'app');return}
-  if(a==='edit'){appTab='routines';editId=b.dataset.id;$('#appBody').scrollTop=0}
+  if(a==='edit'){appTab='routines';editId=b.dataset.id;sub=null;$('#appBody').scrollTop=0}
+  if(a==='chat'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q&&q.kind==='message')q.done=true;sub='chat';renderApp();$('#appBody').scrollTop=1e6;return}
+  if(a==='unchat'){sub=null}
+  if(a==='qr'){chatSend(b.dataset.t);return}
+  if(a==='sugp-x'){store.sugPlants=true}
+  if(a==='endcall'){log('call',`Call with ${P()} ended`);callUI('end');return}
+  if(a==='mute'||a==='spk'){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
   if(a==='back'){if(editId&&r)log('setup',`${CG()} updated "${r.name}"`);editId=null}
   if(a==='lv'&&r){r.level=+b.dataset.i}
   if(a==='addstep'&&r){r.steps.push('')}
@@ -750,7 +814,7 @@ phone.addEventListener('click',e=>{
   if(a==='try'&&r){runRoutine(r,'app');return}
   if(a==='delroutine'&&r){store.routines=store.routines.filter(x=>x!==r);editId=null}
   if(a==='new'){const id='new'+Date.now();store.routines.push(mkR(id,'New routine',nowHM(),'',1,"It's time to ...",'',['']));editId=id}
-  if(a==='call'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q)q.done=true;callMary();}
+  if(a==='call'){callReq=b.dataset.id||null;callUI('ring');callMary();return}
   if(a==='reply'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q)q.done=true;renderApp();const i=$('#msgIn');if(i){i.focus();i.scrollIntoView({block:'center'})}return}
   if(a==='handled'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q)q.done=true}
   if(a==='note-ok'){store.notes[+b.dataset.i].done=true}
@@ -771,7 +835,7 @@ phone.addEventListener('input',e=>{
 phone.addEventListener('change',e=>{if(e.target.dataset.set==='rate'){renderApp();say("This is how fast I'll talk.",null)}});
 phone.addEventListener('submit',e=>{
   e.preventDefault();
-  if(e.target.id==='msgForm'){const v=$('#msgIn').value.trim();if(!v)return;$('#msgIn').value='';$('#msgIn').blur();sendToMary(v)}
+  if(e.target.id==='msgForm'){const v=$('#msgIn').value.trim();if(!v)return;$('#msgIn').value='';$('#msgIn').blur();chatSend(v)}
   if(e.target.id==='intForm'){const v=$('#intIn').value.trim();if(!v)return;store.profile.interests.push(v);$('#intIn').value='';$('#intIn').blur();renderApp()}
 });
 
@@ -1037,8 +1101,8 @@ function onCtx(t,raw){
   if(c.type==='msg-hear'){if(NO.test(t)){ctx=null;return say("Okay, I'll keep it for later.")}if(YES.test(t)){ctx={type:'msg-ask',to:c.m.from};return say(`${c.m.from} says: ${ok(c.m.text)} Would you like to reply?`,'happy')}}
   if(c.type==='msg-ask'){if(NO.test(t)){ctx=null;return say('Okay. Just ask me if you change your mind.')}if(YES.test(t)){ctx={type:'msg-reply',to:c.to};return say("Say your reply, and I'll send it.")}}
   if(c.type==='msg-reply'){ctx={type:'msg-confirm',to:c.to,text:raw};return say(`You said: ${ok(raw)} Should I send it?`)}
-  if(c.type==='msg-confirm'){if(NO.test(t)){ctx={type:'msg-reply',to:c.to};return say('Okay. What would you like to say instead?')}if(YES.test(t)){ctx=null;store.requests.unshift({id:String(Date.now()),t:clock(),text:`${P()} replied: "${c.text}"`,kind:'message',done:false});log('message',`${P()} replied to ${c.to}`+(store.settings.privacy?'':`: "${c.text}"`));return say('Your message has been sent.','happy')}}
-  if(c.type==='call'){if(NO.test(t)){ctx=null;log('call',`Call from ${c.who} declined`);return say(`I'll let ${c.who} know you'll talk later.`)}if(YES.test(t)||/pick|answer/.test(t)){ctx=null;log('call',`Video call with ${c.who} (simulated)`);return say(`Connecting you to ${c.who}. Enjoy your chat.`,'happy')}}
+  if(c.type==='msg-confirm'){if(NO.test(t)){ctx={type:'msg-reply',to:c.to};return say('Okay. What would you like to say instead?')}if(YES.test(t)){ctx=null;store.chat.push({t:c.text,meta:`${P()}, by voice · ${clock()}`});store.requests.unshift({id:String(Date.now()),t:clock(),text:`${P()} replied: "${c.text}"`,kind:'message',done:false});log('message',`${P()} replied to ${c.to}`+(store.settings.privacy?'':`: "${c.text}"`));return say('Your message has been sent.','happy')}}
+  if(c.type==='call'){if(NO.test(t)){ctx=null;callUI('declined');log('call',`Call from ${c.who} declined`);return say(`I'll let ${c.who} know you'll talk later.`)}if(YES.test(t)||/pick|answer/.test(t)){ctx=null;callUI('connected');log('call',`Video call with ${c.who} (simulated)`);return say(`Connecting you to ${c.who}. Enjoy your chat.`,'happy')}}
   if(c.type==='call-offer'){if(NO.test(t)){ctx=null;return say("Okay. I'm right here if you want to talk.")}if(YES.test(t)){ctx=null;askCaregiver(`${P()} would like ${c.who} to call her`,'call');return say(`I've asked ${c.who} to call you. She'll be in touch soon.`,'happy')}}
   if(c.type==='start-offer'){if(NO.test(t)){ctx=null;return say("Okay. I'll remind you when it's time.")}if(YES.test(t))return runRoutine(c.r,'voice')}
   if(c.type==='photos'){if(YES.test(t)||/another|more|next/.test(t)){photoI=(photoI+1)%PHOTOS.length;log('engage','Looked at family photos');return say(`Here's another: ${PHOTOS[photoI]}. Would you like to see one more?`,'happy')}if(NO.test(t)){ctx=null;return say('Those are lovely memories.','happy')}}
