@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sam robot companion</title>
+<meta name="claude:search" content="An interactive desk-robot companion with animated pixel robot eyes on a small OLED-style screen, modelled on the RoboEyes Arduino library. You talk to it by voice or text; it answers aloud, runs reminders, messages, calls, a memory game and room controls, and keeps a family-facing activity feed. A face panel tunes eye shape, mood, position, blinking, curiosity, cyclops mode and colours. Like a voice assistant or a Cozmo-style robot face.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm: a toy-like companion for an older adult and the family around them
+   IDEA the 3D-printed desk robot itself: a cube body with a tiny OLED face running RoboEyes
+   PICTURE the robot, large, its 128x64 screen rendered pixel for pixel, reacting to listening/thinking/speaking
+   COLOUR stone ground, robot-red body colour as a field behind it, OLED ice-blue for the eyes and listening state
+   TYPE Fredoka (rounded, toy lettering) + Atkinson Hyperlegible (built for low-vision readers)
+   LAYOUT laptop: robot + talk controls left, Day/Face panel right; phone: robot, mic, chips, then panel */
+:root{color-scheme:light dark;--bg:light-dark(#f1f0ee,#111215);--surface:light-dark(#ffffff,#1b1d21);--ink:light-dark(#17181b,#ecebe7);--muted:light-dark(#5a5d65,#a3a7ae);--line:light-dark(#e2e0dc,#2c2f34);--body:#e2412f;--ice:#8ff0ff;--amber:#f0a500;--field:color-mix(in srgb,var(--body) 17%,var(--bg));--chip:light-dark(#ffffff,#22252a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:Fredoka,"Atkinson Hyperlegible",sans-serif;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.1}
+.wrap{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px 12px}
+header h1{font-size:clamp(30px,4vw,42px)}
+header p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:15px}
+.status i{width:10px;height:10px;border-radius:50%;background:#9aa0a6}
+.status[data-m=listening] i{background:var(--ice);box-shadow:0 0 0 4px color-mix(in srgb,var(--ice) 35%,transparent)}
+.status[data-m=thinking] i{background:var(--amber)}
+.status[data-m=speaking] i{background:var(--body)}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;padding-bottom:24px;align-items:start}
+.stage{background:var(--field);border-radius:28px;padding:20px clamp(16px,3vw,32px) 22px;display:grid;gap:16px}
+.robot{position:relative;width:clamp(220px,42vh,370px);aspect-ratio:1;margin:0 auto;cursor:pointer;transition:transform .3s}
+.robot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.robot canvas{position:absolute;left:24%;top:33.5%;width:52%;height:26%;image-rendering:pixelated;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--eye) 55%,transparent))}
+.robot .glass{position:absolute;left:24%;top:33.5%;width:52%;height:26%;border-radius:6px;background:linear-gradient(160deg,rgba(255,255,255,.09),transparent 38%);pointer-events:none}
+.robot.bob{animation:bob 1.6s ease-in-out infinite}
+.robot.listen .ear{animation:perk .5s ease-out}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes perk{40%{transform:rotate(-6deg)}}
+.ear{transform-box:fill-box}
+.ear.l{transform-origin:100% 50%}.ear.r{transform-origin:0 50%}
+.convo{display:grid;gap:8px;min-height:92px}
+.bub{max-width:88%;padding:10px 14px;border-radius:18px;font-size:17px;line-height:1.4}
+.bub small{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.you{justify-self:end;background:var(--surface);border-bottom-right-radius:6px}
+.sam{justify-self:start;background:var(--ink);color:var(--bg);border-bottom-left-radius:6px}
+.sam small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.you.prov span{color:var(--muted);font-style:italic}
+.talk{display:flex;gap:12px;align-items:center}
+.mic{flex:none;width:72px;height:72px;border-radius:50%;border:0;background:var(--body);color:#fff;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.mic svg{width:30px;height:30px}
+.mic.on{background:#0d1014;color:var(--ice);box-shadow:0 0 0 6px color-mix(in srgb,var(--ice) 40%,transparent)}
+.mic:focus-visible,.chips button:focus-visible,.tab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.talk form{flex:1;display:flex;gap:8px}
+.talk input{flex:1;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:0 14px;font-size:16px}
+.talk form button{height:52px;padding:0 18px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
+.hint{font-size:14px;color:var(--muted);margin:-6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 14px;font-size:15px}
+.chips button:hover{border-color:var(--ink)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100svh - 110px);position:sticky;top:12px}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tab{flex:1;border:0;background:none;padding:14px 8px;font-family:Fredoka,sans-serif;font-size:18px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--body)}
+.pane{overflow-y:auto;padding:18px 20px 22px;display:grid;gap:20px;align-content:start}
+.pane h3{font-size:18px;margin-bottom:8px}
+.read h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
+.read p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats div{background:var(--bg);border-radius:14px;padding:10px}
+.stats b{display:block;font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;line-height:1.1;white-space:nowrap}
+.stats span{font-size:13px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.tog{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 13px;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+.tog::before{content:"";width:10px;height:10px;border-radius:50%;background:#b6b9be}
+.tog[aria-pressed=true]{border-color:var(--ink)}
+.tog[aria-pressed=true]::before{background:#2fb35a}
+.nudge{border:0;background:var(--ink);color:var(--bg);border-radius:12px;padding:9px 13px;font-size:15px}
+.feed{list-style:none;margin:0;padding:0;display:grid}
+.feed li{display:grid;grid-template-columns:52px 12px minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.feed time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.feed i{width:9px;height:9px;border-radius:50%;background:#9aa0a6;transform:translateY(1px)}
+.feed .sample{color:var(--muted)}
+.k-voice i{background:var(--ice)!important}.k-reminder i{background:#2fb35a!important}.k-mood i{background:var(--amber)!important}.k-nudge i{background:var(--body)!important}.k-alert i{background:#d1242f!important}.k-game i{background:#7b61ff!important}
+.k-alert span{color:#d1242f;font-weight:700}
+.field{display:flex;gap:10px;align-items:center;font-size:15px}
+.field input{height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;width:10em}
+.note{font-size:13px;color:var(--muted);margin:0}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:10px 4px;font-size:15px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.expr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.expr button{border:0;background:none;padding:0;display:grid;gap:4px;font-size:13px;line-height:1.2;color:var(--muted);text-align:center}
+.expr svg{width:100%;aspect-ratio:2;background:#07080a;border-radius:8px;border:1px solid #2a3340}
+.expr button:hover svg,.expr button:focus-visible svg{border-color:var(--eye)}
+.facegrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.pad{display:grid;grid-template-columns:repeat(3,44px);gap:4px}
+.pad button{height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-size:13px;font-weight:700}
+.pad button:hover{border-color:var(--ink)}
+.acts{display:grid;gap:6px}
+.acts button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;font-size:15px;text-align:left}
+.sl{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px;padding:3px 0}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--body);height:28px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line)}
+.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--surface)}
+.sw.eyes button{border-radius:8px;background-clip:content-box;padding:5px;background-color:#0b0c0f}
+.ghost{border:1px solid var(--line);background:none;border-radius:10px;padding:8px 12px;font-size:14px;color:var(--muted)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mic{width:64px;height:64px}.facegrid{grid-template-columns:minmax(0,1fr)}.sl{grid-template-columns:6.5em minmax(0,1fr) 2.4em}}
+@media(prefers-reduced-motion:reduce){.robot.bob,.robot.listen .ear{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div><h1>Sam</h1><p>A voice companion with RoboEyes. Talk to it, or tune its face.</p></div>
+  <div class="status" id="status" data-m="idle" role="status"><i></i><span id="statusText">Tap the mic or press Space</span></div>
+</header>
+
+<main>
+<section class="stage" aria-label="Sam">
+  <div class="robot" id="robot" title="Poke Sam">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <clipPath id="bc"><path id="bp" d="M104 40H296Q340 40 340 84V336Q340 372 304 372H252Q242 372 238 362Q224 334 200 334Q176 334 162 362Q158 372 148 372H96Q60 372 60 336V84Q60 40 104 40Z"/></clipPath>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".1" stop-color="#fff" stop-opacity=".05"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+        <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".14" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+      </defs>
+      <ellipse cx="200" cy="384" rx="150" ry="11" fill="#000" opacity=".14"/>
+      <g class="ear l"><path d="M70 152A60 60 0 0 0 70 272Z" fill="var(--body)"/><path d="M70 152A60 60 0 0 0 70 272Z" fill="#000" opacity=".16"/></g>
+      <g class="ear r"><path d="M330 152A60 60 0 0 1 330 272Z" fill="var(--body)"/><path d="M330 152A60 60 0 0 1 330 272Z" fill="#000" opacity=".24"/></g>
+      <use href="#bp" fill="var(--body)"/>
+      <g clip-path="url(#bc)">
+        <rect width="400" height="400" fill="url(#g1)"/>
+        <rect width="400" height="400" fill="url(#g2)"/>
+        <line x1="60" y1="318" x2="340" y2="318" stroke="#000" stroke-opacity=".14" stroke-width="2"/>
+        <line x1="60" y1="320" x2="340" y2="320" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
+      </g>
+      <g fill="#000" opacity=".28"><circle cx="186" cy="56" r="2.6"/><circle cx="200" cy="56" r="2.6"/><circle cx="214" cy="56" r="2.6"/></g>
+      <rect x="88" y="126" width="224" height="120" rx="20" fill="#0a0b0e"/>
+      <rect x="88" y="126" width="224" height="120" rx="20" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+    </svg>
+    <canvas id="face" width="128" height="64" aria-label="Sam's face"></canvas>
+    <div class="glass"></div>
+  </div>
+
+  <div class="convo" aria-live="polite">
+    <div class="bub you" id="youB" hidden><small>You</small><span id="youT"></span></div>
+    <div class="bub sam" id="samB"><small>Sam</small><span id="samT">Hi! I'm Sam. Tap the red button and say hello, or tap one of the ideas below.</span></div>
+  </div>
+
+  <div class="talk">
+    <button class="mic" id="mic" aria-label="Talk to Sam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <form id="typeForm" autocomplete="off"><input id="typeIn" aria-label="Type to Sam" placeholder="Or type to Sam"><button>Send</button></form>
+  </div>
+  <p class="hint" id="hint">Each turn: tap the mic (or press Space), speak, then pause. Sam answers out loud.</p>
+  <div class="chips" id="chips"></div>
+</section>
+
+<aside class="panel">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="day" id="t-day">Day</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="face" id="t-face">Face</button>
+  </div>
+
+  <div class="pane" id="p-day" role="tabpanel">
+    <div class="read"><h2 id="readHead">Steady day so far</h2><p id="readSub"></p>
+      <div class="stats" id="stats"></div></div>
+    <div><h3>Room</h3><div class="row" id="room"></div></div>
+    <div><h3>Send a nudge through Sam</h3><div class="row" id="nudges"></div>
+      <p class="note" style="margin-top:8px">These play what a care platform like Care Daily would push back to the device in the room.</p></div>
+    <div><h3>What the family sees</h3>
+      <div class="row" style="margin-bottom:8px;align-items:center;justify-content:space-between">
+        <label class="field">Resident <input id="resName" value="Nainai"></label>
+        <button class="tog" id="privacy" aria-pressed="false">Privacy mode</button>
+      </div>
+      <ul class="feed" id="feed"></ul>
+      <p class="note">Grey rows are sample morning events. Calls, messages and alerts here are simulated.</p></div>
+  </div>
+
+  <div class="pane" id="p-face" role="tabpanel" hidden>
+    <div><h3>Expressions</h3><div class="expr" id="expr"></div></div>
+    <div class="facegrid">
+      <div><h3>Look</h3><div class="pad" id="pad"></div></div>
+      <div><h3>Animate</h3><div class="acts"><button data-act="tired">Tired (library mood)</button><button data-act="laugh">Laugh</button><button data-act="confused">Confused</button></div></div>
+    </div>
+    <div><h3>Eye shape</h3><div id="sliders"></div></div>
+    <div><h3>Behaviour</h3><div class="row" id="toggles"></div></div>
+    <div><h3>Body colour</h3><div class="sw" id="bodySw"></div></div>
+    <div><h3>Screen colour</h3><div class="sw eyes" id="eyeSw"></div></div>
+    <div><button class="ghost" id="reset">Reset face</button></div>
+  </div>
+</aside>
+</main>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const W=128,H=64;
+const cv=$('#face'),g=cv.getContext('2d',{willReadFrequently:true});
+const DEF={w:30,h:28,r:8,space:14,cyclops:false,curious:true,mouth:true,autoblink:true,idle:true,hAmp:0,vAmp:0,body:'#e2412f',eye:'#c9f6ff'};
+let cfg={...DEF};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem('sam-face')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sam-face',JSON.stringify(cfg))}catch(e){}};
+
+/* ---------- RoboEyes port (FluxGarage logic: tweened halves, eyelid triangles, happy offset) ---------- */
+const S={lh:1,rh:1,x:40,y:10,fx:.5,fy:.5,lo:0,ro:0,tL:0,tR:0,aL:0,aR:0,hL:0,hR:0,closing:false,wL:0,wR:0,fh:false,fv:false,laugh:0,conf:0,nb:0,ni:0,boost:0,mo:0,mood:'default',hold:false,speaking:false,L:{m:null,k:1},R:{m:null,k:1}};
+const POS={NW:[0,0],N:[.5,0],NE:[1,0],W:[0,.5],C:[.5,.5],E:[1,.5],SW:[0,1],S:[.5,1],SE:[1,1]};
+const blink=()=>{S.closing=true};
+const laugh=()=>{S.laugh=performance.now()+600};
+const confused=()=>{S.conf=performance.now()+600};
+function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill()}
+function tri(a,b,c,d,e,f){g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.lineTo(e,f);g.closePath();g.fill()}
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+let last=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  if(now-last<20)return; last=now;
+  const c=cfg,areaH=c.mouth?H-16:H,base=c.h+S.boost,w=c.w;
+  const kL=S.L.k,kR=c.cyclops?kL:S.R.k;
+  const dh=Math.min(areaH,base*Math.max(kL,kR)),hLt=Math.min(areaH,base*kL),hRt=Math.min(areaH,base*kR);
+  const cx=Math.max(0,W-w-(c.cyclops?0:c.space+w)),cy=Math.max(0,areaH-dh);
+  if(c.autoblink&&now>S.nb){blink();S.nb=now+3000+Math.random()*2000}
+  if(c.idle&&!S.hold&&now>S.ni){S.fx=Math.random();S.fy=Math.random();S.ni=now+1000+Math.random()*3000}
+  if(S.closing&&S.lh<=2&&S.rh<=2)S.closing=false;
+  const xN=S.fx*cx,yN=S.fy*cy;
+  let lo=0,ro=0;
+  if(c.curious&&!S.closing){if(xN<=10)lo=8;if(xN>=cx-10){if(c.cyclops)lo=8;else ro=8}}
+  const tgL=S.closing||now<S.wL?1:hLt+lo,tgR=S.closing||now<S.wR?1:hRt+ro;
+  S.lh=(S.lh+tgL)/2;S.rh=(S.rh+tgR)/2;S.lo=(S.lo+lo)/2;S.ro=(S.ro+ro)/2;
+  S.x=(S.x+xN)/2;S.y=(S.y+yN)/2;
+  const mL=S.L.m||S.mood,mR=(c.cyclops?S.L.m:S.R.m)||S.mood;
+  S.tL=(S.tL+(mL==='tired'?S.lh/2:0))/2;S.tR=(S.tR+(mR==='tired'?S.rh/2:0))/2;
+  S.aL=(S.aL+(mL==='angry'?S.lh/2:0))/2;S.aR=(S.aR+(mR==='angry'?S.rh/2:0))/2;
+  S.hL=(S.hL+(mL==='happy'?S.lh/2:0))/2;S.hR=(S.hR+(mR==='happy'?S.rh/2:0))/2;
+  const ha=now<S.conf?20:c.hAmp,va=now<S.laugh?5:c.vAmp;
+  let hx=0,vx=0;
+  if(ha){S.fh=!S.fh;hx=S.fh?ha:-ha}
+  if(va){S.fv=!S.fv;vx=S.fv?va:-va}
+  const lx=S.x+hx,ly=S.y+(dh-S.lh)/2-S.lo/2+vx;
+  const rx=lx+w+c.space,ry=S.y+(dh-S.rh)/2-S.ro/2+vx;
+  g.fillStyle='#000';g.fillRect(0,0,W,H);
+  g.fillStyle='#fff';rr(lx,ly,w,S.lh,c.r);if(!c.cyclops)rr(rx,ry,w,S.rh,c.r);
+  g.fillStyle='#000';
+  if(c.cyclops){
+    if(S.tL>.4){tri(lx,ly-1,lx+w/2,ly-1,lx,ly+S.tL-1);tri(lx+w/2,ly-1,lx+w,ly-1,lx+w,ly+S.tL-1)}
+    if(S.aL>.4){tri(lx,ly-1,lx+w/2,ly-1,lx+w/2,ly+S.aL-1);tri(lx+w/2,ly-1,lx+w,ly-1,lx+w/2,ly+S.aL-1)}
+  }else{
+    if(S.tL>.4)tri(lx,ly-1,lx+w,ly-1,lx,ly+S.tL-1);
+    if(S.tR>.4)tri(rx,ry-1,rx+w,ry-1,rx+w,ry+S.tR-1);
+    if(S.aL>.4)tri(lx,ly-1,lx+w,ly-1,lx+w,ly+S.aL-1);
+    if(S.aR>.4)tri(rx,ry-1,rx+w,ry-1,rx,ry+S.aR-1);
+  }
+  const arc=(x,y,h,hp)=>{rr(x-1,y+h-hp+1,w+2,dh,c.r);if(hp>h*.3&&h>12)rr(x+5,y+5,w-10,h,Math.max(1,c.r-3))};
+  if(S.hL>.4)arc(lx,ly,S.lh,S.hL);
+  if(!c.cyclops&&S.hR>.4)arc(rx,ry,S.rh,S.hR);
+  if(c.mouth){
+    const mx=lx+(c.cyclops?w:2*w+c.space)/2,my=Math.min(H-5,S.y+dh+8+vx/2);
+    g.fillStyle=g.strokeStyle='#fff';g.lineWidth=2;g.lineCap='round';
+    const q=(a,b,cx2,cy2,e,f)=>{g.beginPath();g.moveTo(a,b);g.quadraticCurveTo(cx2,cy2,e,f);g.stroke()};
+    if(S.speaking){S.mo+=((.3+.7*Math.abs(Math.sin(now/90)*Math.sin(now/163)))-S.mo)*.55;g.beginPath();g.ellipse(mx,my,6,1+S.mo*3.5,0,0,Math.PI*2);g.fill()}
+    else if(now<S.laugh){g.beginPath();g.moveTo(mx-8,my-2);g.quadraticCurveTo(mx,my+10,mx+8,my-2);g.closePath();g.fill()}
+    else if(now<S.conf){g.beginPath();g.moveTo(mx-8,my);for(let i=1;i<=4;i++)g.lineTo(mx-8+i*4,my+(i%2?-2:2));g.stroke()}
+    else if(S.mood==='happy')q(mx-9,my-2,mx,my+7,mx+9,my-2);
+    else if(S.mood==='tired')q(mx-6,my+3,mx,my-1,mx+6,my+3);
+    else if(S.mood==='angry')q(mx-7,my+3,mx,my-3,mx+7,my+3);
+    else q(mx-7,my,mx,my+5,mx+7,my);
+  }
+  const img=g.getImageData(0,0,W,H),d=img.data,[er,eg,eb]=hex(cfg.eye);
+  for(let i=0;i<d.length;i+=4){const on=d[i]>110;d[i]=on?er:0;d[i+1]=on?eg:0;d[i+2]=on?eb:0;d[i+3]=255}
+  g.putImageData(img,0,0);
+}
+requestAnimationFrame(frame);
+
+/* ---------- face controls ---------- */
+const robot=$('#robot');
+function applyColours(){const r=document.documentElement.style;r.setProperty('--body',cfg.body);r.setProperty('--eye',cfg.eye)}
+let moodTimer;
+function setMood(m,temp){S.mood=m;clearTimeout(moodTimer);if(temp){S.L={m:null,k:1};S.R={m:null,k:1};moodTimer=setTimeout(()=>setMood('default'),9000)}}
+/* expression sheet: [name, left eye, right eye, dx, dy]  n normal, h happy, a angry, s surprised, z sleep/closed */
+const EXPR=[['Normal','n','n'],['Happy','h','h'],['Angry','a','a'],['Surprised','s','s'],['Sleep','z','z'],['Look left','n','n',-7,0],['Look right','n','n',7,0],['Look up','n','n',0,-6],['Look down','n','n',0,6],['Blink','z','z'],['Wink left','z','n'],['Wink right','n','z'],['Happy left','h','n'],['Happy right','n','h'],['Angry left','a','n'],['Angry right','n','a'],['Surprised left','s','n'],['Surprised right','n','s'],['Sleep left','z','n'],['Sleep right','n','z']];
+function glyph(t,c,side,dx,dy){const x=c+dx,y=dy;
+  if(t==='h')return `<path d="M${x-7} ${20+y}A7 7 0 0 1 ${x+7} ${20+y}" fill="none" stroke="var(--eye)" stroke-width="4" stroke-linecap="round"/>`;
+  if(t==='a')return side?`<path d="M${x-7} ${15+y}L${x+7} ${10+y}V${22+y}H${x-7}Z" fill="var(--eye)" stroke="var(--eye)" stroke-linejoin="round" stroke-width="2"/>`:`<path d="M${x-7} ${10+y}L${x+7} ${15+y}V${22+y}H${x-7}Z" fill="var(--eye)" stroke="var(--eye)" stroke-linejoin="round" stroke-width="2"/>`;
+  if(t==='s')return `<rect x="${x-6}" y="${7+y}" width="12" height="18" rx="3" fill="var(--eye)"/>`;
+  if(t==='z')return `<rect x="${x-7}" y="${15+y}" width="14" height="3" rx="1.5" fill="var(--eye)"/>`;
+  return `<rect x="${x-7}" y="${10+y}" width="14" height="12" rx="3" fill="var(--eye)"/>`}
+$('#expr').innerHTML=EXPR.map(([n,l,r,dx=0,dy=0],i)=>`<button data-i="${i}"><svg viewBox="0 0 64 32" aria-hidden="true">${glyph(l,20,0,dx,dy)}${glyph(r,44,1,dx,dy)}</svg><span>${n}</span></button>`).join('');
+const K={n:1,h:1,a:1,s:1.4,z:.14};
+function applyExpr(i){
+  const [n,l,r,dx=0,dy=0]=EXPR[i],now=performance.now();
+  clearTimeout(moodTimer);S.mood='default';
+  if(n==='Blink'){blink();return}
+  if(n==='Wink left'){S.wL=now+450;return}
+  if(n==='Wink right'){S.wR=now+450;return}
+  const m=t=>t==='h'?'happy':t==='a'?'angry':null;
+  S.L={m:m(l),k:K[l]};S.R={m:m(r),k:K[r]};
+  if(cfg.idle&&(dx||dy||n==='Sleep')){cfg.idle=false;renderToggles();save()}
+  if(dx||dy){S.fx=dx<0?0:dx>0?1:.5;S.fy=dy<0?0:dy>0?1:.5}
+  if(n==='Sleep'||n==='Normal'){S.fx=.5;S.fy=.5}
+}
+$('#expr').onclick=e=>{const b=e.target.closest('button');if(b)applyExpr(+b.dataset.i)};
+$('#pad').innerHTML=Object.keys(POS).map(k=>`<button data-pos="${k}" aria-label="Look ${k}">${k==='C'?'•':k}</button>`).join('');
+$('#pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;[S.fx,S.fy]=POS[b.dataset.pos];if(cfg.idle){cfg.idle=false;renderToggles();save()}};
+document.querySelector('.acts').onclick=e=>{const a=e.target.closest('button')?.dataset.act;if(a==='tired'){S.L={m:null,k:1};S.R={m:null,k:1};setMood('tired')}if(a==='laugh')laugh();if(a==='confused')confused()};
+const SL=[['w','Width',12,44],['h','Height',8,44],['r','Border radius',0,20],['space','Space between',-12,40],['hAmp','H flicker',0,4],['vAmp','V flicker',0,4]];
+$('#sliders').innerHTML=SL.map(([k,l,a,b])=>`<label class="sl">${l}<input type="range" id="s-${k}" min="${a}" max="${b}" value="${cfg[k]}"><output id="o-${k}">${cfg[k]}</output></label>`).join('');
+SL.forEach(([k])=>{$('#s-'+k).oninput=e=>{cfg[k]=+e.target.value;$('#o-'+k).textContent=cfg[k];save()}});
+const TG=[['autoblink','Auto blinker'],['idle','Idle mode'],['curious','Curious'],['cyclops','Cyclops'],['mouth','Mouth']];
+function renderToggles(){$('#toggles').innerHTML=TG.map(([k,l])=>`<button class="tog" data-k="${k}" aria-pressed="${cfg[k]}">${l}</button>`).join('')}
+$('#toggles').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;cfg[k]=!cfg[k];if(k==='idle'&&!cfg.idle){S.fx=.5;S.fy=.5}renderToggles();save()};
+const BODY=[['#e2412f','Red'],['#6cc644','Green'],['#f0b429','Yellow'],['#e9e7e3','White'],['#3d7be0','Blue']];
+const EYE=[['#c9f6ff','Ice'],['#39e1ff','Cyan'],['#ffffff','White'],['#ffb648','Amber'],['#7dff9a','Green']];
+function renderSw(){
+  $('#bodySw').innerHTML=BODY.map(([c,n])=>`<button style="background:${c}" data-c="${c}" aria-label="${n} body" aria-pressed="${cfg.body===c}"></button>`).join('');
+  $('#eyeSw').innerHTML=EYE.map(([c,n])=>`<button style="background-image:linear-gradient(${c},${c})" data-c="${c}" aria-label="${n} screen" aria-pressed="${cfg.eye===c}"></button>`).join('');
+}
+$('#bodySw').onclick=e=>{const b=e.target.closest('button');if(b){cfg.body=b.dataset.c;applyColours();renderSw();save()}};
+$('#eyeSw').onclick=e=>{const b=e.target.closest('button');if(b){cfg.eye=b.dataset.c;applyColours();renderSw();save()}};
+$('#reset').onclick=()=>{cfg={...DEF};SL.forEach(([k])=>{$('#s-'+k).value=cfg[k];$('#o-'+k).textContent=cfg[k]});renderToggles();renderSw();applyColours();setMood('default');save()};
+renderToggles();renderSw();applyColours();setMood('default');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$('#p-day').hidden=t.dataset.tab!=='day';$('#p-face').hidden=t.dataset.tab!=='face'});
+
+/* ---------- day state ---------- */
+const clock=(d=new Date())=>d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,m=>m.trim().toLowerCase()[0]);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const name=()=>($('#resName').value.trim()||'there');
+const feed=[
+  {t:'10:30a',k:'game',x:'Memory game: 3 of 3 words',s:1},
+  {t:'9:02a',k:'reminder',x:'Morning medication: completed',s:1},
+  {t:'8:05a',k:'mood',x:'Morning check-in, mood: rested',s:1},
+  {t:'8:04a',k:'voice',x:'Voice interaction',s:1},
+  {t:'7:42a',k:'device',x:'Coffee machine plug on, morning routine started',s:1}];
+const reminders=[{label:'take your morning medication',done:true}];
+const room={lights:false,blinds:true,coffee:false};
+let lastMood='rested',lastGame='3/3',alerts=0,privacy=false;
+function log(k,x){feed.unshift({t:clock(),k,x});renderFeed();renderRead()}
+function renderFeed(){
+  const ul=$('#feed');ul.textContent='';
+  feed.slice(0,40).forEach(f=>{const li=document.createElement('li');li.className='k-'+f.k+(f.s?' sample':'');
+    const t=document.createElement('time');t.textContent=f.t;const i=document.createElement('i');const sp=document.createElement('span');sp.textContent=f.x;li.append(t,i,sp);ul.append(li)});
+}
+function renderRead(){
+  const done=reminders.filter(r=>r.done).length,tot=reminders.length,open=reminders.find(r=>!r.done);
+  const talks=feed.filter(f=>f.k==='voice').length;
+  $('#readHead').textContent=alerts?'Needs attention: alert sent':open?'One reminder still open':'Steady day so far';
+  $('#readSub').textContent=open?`Waiting on: ${open.label}.`:`Last mood: ${lastMood}. Everything due is done.`;
+  $('#stats').innerHTML=[[talks,'Conversations'],[`${done}/${tot}`,'Reminders'],[lastMood,'Mood'],[lastGame,'Memory game']].map(([b,s])=>`<div><b>${String(b).replace(/[<>&]/g,'')}</b><span>${s}</span></div>`).join('');
+}
+function renderRoom(){
+  const L={lights:'Lights',blinds:'Blinds open',coffee:'Coffee plug'};
+  $('#room').innerHTML=Object.keys(L).map(k=>`<button class="tog" data-r="${k}" aria-pressed="${room[k]}">${L[k]}</button>`).join('');
+}
+function setRoom(k,v,how){room[k]=v;renderRoom();const L={lights:['Lights on','Lights off'],blinds:['Blinds opened','Blinds closed'],coffee:['Coffee plug on','Coffee plug off']};log('device',`${L[k][v?0:1]} (${how})`)}
+$('#room').onclick=e=>{const b=e.target.closest('button');if(b)setRoom(b.dataset.r,!room[b.dataset.r],'touch')};
+$('#privacy').onclick=e=>{privacy=!privacy;e.currentTarget.setAttribute('aria-pressed',privacy);log('nudge',privacy?'Privacy mode on: conversations hidden from family':'Privacy mode off')};
+renderFeed();renderRead();renderRoom();
+
+/* ---------- voice I/O ---------- */
+const statusEl=$('#status'),statusText=$('#statusText'),mic=$('#mic');
+const STAT={idle:'Tap the mic or press Space',listening:'Listening…',thinking:'Thinking…',speaking:'Speaking'};
+let mode='idle';
+function setMode(m){mode=m;statusEl.dataset.m=m;statusText.textContent=STAT[m];
+  S.boost=m==='listening'?4:0;S.hold=m!=='idle';
+  if(m==='listening'){S.fx=.5;S.fy=.5;robot.classList.remove('listen');void robot.offsetWidth;robot.classList.add('listen')}
+  if(m==='thinking'){S.fx=.9;S.fy=0}
+  if(m==='speaking'){S.fx=.5;S.fy=.4}
+  robot.classList.toggle('bob',m==='speaking');mic.classList.toggle('on',m==='listening')}
+let tts=null,dict=null,sample=null,ttsOff=false,dictState='loading';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const cl=window.claude;
+if(cl&&cl.use){
+  cl.use('tts').then(t=>{tts=t;if(t){t.onState(({state})=>{if(mode==='speaking')S.speaking=state==='speaking'||state==='starting'})}}).catch(()=>{});
+  cl.use('sample').then(s=>{sample=s}).catch(()=>{});
+  cl.use('dictation').then(d=>{dict=d;dictState=d?'ready':'none';if(d)wireDict(d);else noVoice()}).catch(()=>{dictState='none';noVoice()});
+}else{dictState='none';noVoice()}
+function noVoice(){$('#hint').textContent='Voice input needs Chrome or the Claude desktop app. Type below or tap an idea; Sam still answers out loud where it can.'}
+function synth(text){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(text);u.rate=.92;u.onend=u.onerror=()=>res();speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(res,16000)}catch(e){res()}})}
+let sayId=0;
+async function say(text,mood,anim){
+  const id=++sayId;
+  $('#samT').textContent=text;turns.push({role:'assistant',content:text});
+  if(mood)setMood(mood,true);if(anim==='laugh')laugh();if(anim==='confused')confused();
+  setMode('speaking');S.speaking=true;
+  try{
+    if(tts&&!ttsOff)await tts.speak(text,{voice:'rounded',rate:.92});
+    else if(!tts&&'speechSynthesis' in window)await synth(text);
+    else await wait(Math.min(6000,900+text.length*45));
+  }catch(e){
+    if(e&&(e.code==='not_granted'||e.code==='unavailable')){ttsOff=true;$('#hint').textContent='Reading aloud is off for this page, so Sam shows replies as text.'}
+    if(e&&e.code!=='stopped'&&id===sayId)await wait(Math.min(5000,800+text.length*40));
+  }
+  if(id===sayId&&mode==='speaking'){S.speaking=false;setMode('idle')}
+}
+
+let heard='',partial='',silT;
+function wireDict(d){
+  d.onPartial(({text})=>{partial=text;showYou(heard+text,true);arm()});
+  d.onFinal(({text})=>{heard+=text;partial='';showYou(heard,true);arm()});
+  d.onState(({state,reason})=>{
+    if(state==='listening'||state==='starting')setMode('listening');
+    if(state==='idle'){
+      clearTimeout(silT);const t=(heard||partial).trim();heard='';partial='';
+      if(t)handle(t);else if(mode==='listening')setMode('idle');
+      if(reason==='not_granted'||reason==='unavailable'){dictState='none';noVoice()}
+    }
+  });
+}
+function arm(){clearTimeout(silT);silT=setTimeout(()=>{if((heard+partial).trim()&&dict)dict.stop().catch(()=>{})},1500)}
+function micToggle(){
+  if(!dict){$('#typeIn').focus();if(dictState==='none')noVoice();else $('#hint').textContent='Voice is still starting. You can type in the meantime.';return}
+  if(dict.active()){dict.stop().catch(()=>{});return}
+  sayId++;S.speaking=false;heard='';partial='';
+  dict.start().catch(e=>{
+    setMode('idle');
+    if(e.code==='not_granted'||e.code==='unavailable'){dictState='none';noVoice()}
+    else if(e.code==='rate_limited')$('#hint').textContent='The microphone is busy. Try again in a moment.';
+  });
+}
+mic.onclick=micToggle;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();micToggle()}});
+function showYou(t,prov){$('#youB').hidden=false;$('#youT').textContent=t;$('#youB').classList.toggle('prov',!!prov)}
+$('#typeForm').onsubmit=e=>{e.preventDefault();const v=$('#typeIn').value.trim();if(!v)return;$('#typeIn').value='';handle(v)};
+robot.onclick=()=>{laugh();setMood('happy',true);if(mode==='idle')say(['Hehe, that tickles!','Boop! Hello there.','Hi! I was just watching the room.'][Math.floor(Math.random()*3)],'happy','laugh')};
+
+/* ---------- brain ---------- */
+const turns=[];let ctx=null;
+const YES=/\b(yes|yeah|yep|sure|ok|okay|please|send it|go ahead|hear it|read it|pick up|answer)\b/,NO=/\b(no|nope|not now|cancel|don'?t|ignore|decline|never ?mind)\b/;
+const FAM={mei:'Mei',daughter:'Mei',kai:'Kai',grandson:'Kai'};
+const who=t=>{for(const k in FAM)if(t.includes(k))return FAM[k];return null};
+const NUM={a:1,one:1,two:2,three:3,five:5,ten:10,fifteen:15,twenty:20,thirty:30};
+const WORDS=['apple','river','chair','garden','penny','violet','candle','bridge','orange','piano','window','teacup'];
+const JOKES=['Why did the robot go on holiday? It needed to recharge its batteries.','What do you call a sleeping dinosaur? A dino-snore.','Why did the cookie go to the doctor? It was feeling crumby.','What does a robot do at lunchtime? It has a byte.'];
+const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
+const inbox=[];
+function fireReminder(r){ctx={type:'reminder',r};log('nudge',`Reminder sent: ${r.label}`);say(`Reminder to ${r.label}. Say completed when finished, or let me know if you need more time.`,'default')}
+function summary(){const done=reminders.filter(r=>r.done).length,open=reminders.find(r=>!r.done),n=feed.filter(f=>f.k==='voice').length;
+  return `Today we've talked ${n} times, and you've finished ${done} of ${reminders.length} reminders. ${open?`You still have one to do: ${open.label}.`:'Everything is done.'} You told me you felt ${lastMood}.`}
+function moodReply(t){
+  if(/\b(pain|hurt|hurts|ache|dizzy|sick|unwell)\b/.test(t)){lastMood='unwell';log('mood','Mood check-in: unwell, family notified');return say("I'm sorry you're not feeling well. I've let Mei know so she can check in. If it gets worse, tell me and I'll alert your care team.",'tired')}
+  if(/\b(not (good|great|well|fine|so good)|sad|lonely|down|miss|bored|upset|blue)\b/.test(t)){lastMood='low';log('mood','Mood check-in: low');ctx={type:'call',who:'Mei',offer:true};return say("I'm sorry you're feeling that way. Would you like me to call Mei for a chat?",'tired')}
+  if(/\b(tired|sleepy|exhausted|didn'?t sleep)\b/.test(t)){lastMood='tired';log('mood','Mood check-in: tired');return say('A short rest after lunch might help. I can remind you if you like.','tired')}
+  if(/\b(good|great|wonderful|happy|fine|well|lovely|excited|alright|okay)\b/.test(t)){lastMood='cheerful';log('mood','Mood check-in: cheerful');return say("That's lovely to hear. What would you like to do today?",'happy')}
+  return null;
+}
+function onCtx(t,raw){
+  const c=ctx;
+  if(c.type==='reminder'){
+    if(/\b(complete|completed|done|finished|took (it|them)|did it)\b/.test(t)){c.r.done=true;ctx=null;log('reminder',`${cap(c.r.label)}: completed`);return say('Reminder marked as done. Nice work.','happy')}
+    if(/more time|not yet|later|wait|a minute/.test(t)){log('reminder',`${cap(c.r.label)}: asked for more time`);return say("Sounds good. I'll wait here. Let me know when it's complete.")}
+    return null;
+  }
+  if(c.type==='msg-hear'){if(NO.test(t)){ctx=null;return say("Okay, I'll keep it for later.")}if(YES.test(t)){ctx={type:'msg-ask',to:c.m.from};return say(`${c.m.from} says: ${c.m.text} Would you like to respond?`,'happy')}}
+  if(c.type==='msg-ask'){if(NO.test(t)){ctx=null;return say('Okay. Just ask me if you change your mind.')}if(YES.test(t)){ctx={type:'msg-reply',to:c.to};return say("Say your reply aloud, and I'll send it.")}}
+  if(c.type==='msg-reply'){ctx={type:'msg-confirm',to:c.to,text:raw};return say(`You are replying: ${raw}. Would you like to send it?`)}
+  if(c.type==='msg-confirm'){if(NO.test(t)){ctx={type:'msg-reply',to:c.to};return say('Okay. What would you like to say instead?')}if(YES.test(t)){ctx=null;log('message',`Message sent to ${c.to}`+(privacy?'':`: "${c.text}"`));return say('Your message has been sent.','happy')}}
+  if(c.type==='call'){if(NO.test(t)){ctx=null;log('call',`Call with ${c.who} declined`);return say(c.offer?"Okay. I'm right here if you want to talk.":`I'll let ${c.who} know you'll call back.`)}if(YES.test(t)||/pick|answer|call/.test(t)){ctx=null;log('call',`Video call with ${c.who} (simulated)`);return say(`Connecting you to ${c.who}. Enjoy your chat.`,'happy')}}
+  if(c.type==='game'){ctx=null;const got=c.words.filter(w=>t.includes(w)).length;lastGame=`${got}/3`;log('game',`Memory game: ${got} of 3 words`);
+    if(got===3)return say('Wonderful, you got all three!','happy','laugh');
+    if(got===2)return say(`Two out of three, very good. The words were ${c.words.join(', ')}.`,'happy');
+    return say(`That's alright. The words were ${c.words.join(', ')}. We'll try again later.`)}
+  if(c.type==='mood'){ctx=null;return moodReply(t)}
+  return null;
+}
+const INTENTS=[
+  [/\b(help me|i fell|i'?ve fallen|fallen|emergency|can'?t breathe|chest pain|call 911|ambulance)\b/,()=>{alerts++;ctx=null;log('alert','Alert sent to care team and Mei (demo)');S.mood='tired';cfg.hAmp=1;setTimeout(()=>{cfg.hAmp=0},4000);return say("I'm letting your care team and Mei know right now. Stay where you are. Someone is on the way.",'tired')}],
+  [/\b(what time|the time|what day|today'?s date|what'?s the date)\b/,t=>{const d=new Date();return say(/day|date/.test(t)?`Today is ${d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}.`:`It's ${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}.`)}],
+  [/\b(light|lights|lamp)\b/,t=>{const on=!/\boff\b/.test(t);setRoom('lights',on,'voice');return say(on?'Lights are on.':'Lights are off.')}],
+  [/\b(blind|blinds|curtain|curtains)\b/,t=>{const op=!/\b(close|shut|down)\b/.test(t);setRoom('blinds',op,'voice');return say(op?'Opening the blinds.':'Closing the blinds.')}],
+  [/\bcoffee\b/,t=>{const on=!/\boff\b/.test(t);setRoom('coffee',on,'voice');return say(on?'The coffee machine is on.':'Coffee machine off.','happy')}],
+  [/\bremind me\b/,t=>{const m=t.match(/remind me (?:to )?(.+?)(?: in (\d+|a|one|two|five|ten|fifteen|twenty|thirty) minutes?)?$/);const label=(m&&m[1]||'check in').trim(),mins=m&&m[2]?(NUM[m[2]]||+m[2]):60;const r={label,done:false};reminders.push(r);setTimeout(()=>fireReminder(r),mins*60000);log('reminder',`Reminder set: ${label} (in ${mins} min)`);return say(`Okay, I'll remind you to ${label} in ${mins===60?'an hour':mins+' minute'+(mins>1?'s':'')}.`)}],
+  [/\b(any messages|my messages|read (my )?message|new message)\b/,()=>{const m=inbox.shift();if(!m)return say('No new messages right now.');ctx={type:'msg-hear',m};return say(`You have a message from ${m.from}. Would you like to hear it?`)}],
+  [/\b(send|text|message|tell)\b/,t=>{const p=who(t);if(!p)return null;ctx={type:'msg-reply',to:p};return say(`What would you like to say to ${p}?`)}],
+  [/\bcall\b/,t=>{const p=who(t)||'Mei';log('call',`Video call to ${p} (simulated)`);return say(`Calling ${p} now.`,'happy')}],
+  [/\b(game|memory|brain|play)\b/,()=>{const w=[...WORDS].sort(()=>Math.random()-.5).slice(0,3);ctx={type:'game',words:w};return say(`Let's play. Listen to three words: ${w.join(', ')}. Now say them back to me.`,'happy')}],
+  [/\b(how('?s| is| has) my day|summary|how am i doing|my day been)\b/,()=>say(summary())],
+  [/\b(joke|funny|make me laugh)\b/,()=>say(JOKES[Math.floor(Math.random()*JOKES.length)],'happy','laugh')],
+  [/\b(how are you|how'?re you)\b/,()=>{ctx={type:'mood'};return say(`I'm great, thank you. How are you feeling, ${name()}?`,'happy')}],
+  [/\b(good ?night|bed ?time|going to sleep)\b/,()=>say(`Good night, ${name()}. Sleep well. I'll be here in the morning.`,'tired')],
+  [/\b(thank|thanks)\b/,()=>say('Anytime. That is what I am here for.','happy')],
+  [/^(hi|hey|hello|good (morning|afternoon|evening))\b/,()=>{ctx={type:'mood'};return say(`${greet()}, ${name()}! How are you feeling today?`,'happy')}]
+];
+async function handle(raw){
+  showYou(raw,false);
+  const t=raw.toLowerCase().replace(/[^\w\s']/g,' ').replace(/\s+/g,' ').trim().replace(/^(ok |okay )?(hey |hi )?sam\b ?/,m=>/hi|hey/.test(m)&&raw.trim().split(/\s+/).length<=3?'hi ':'');
+  turns.push({role:'user',content:raw});
+  log('voice',privacy?'Voice interaction':`Voice: "${raw.length>80?raw.slice(0,80)+'…':raw}"`);
+  if(ctx){const r=onCtx(t,raw);if(r)return r}
+  for(const [re,fn] of INTENTS){if(re.test(t)){const r=fn(t);if(r)return r}}
+  if(/^(hi|hey|hello)\b/.test(t)||t===''){ctx={type:'mood'};return say(`${greet()}, ${name()}! How are you feeling today?`,'happy')}
+  const m=moodReply(t);if(m)return m;
+  return askClaude();
+}
+async function askClaude(){
+  if(!sample)return say("I'm not sure about that one, but I'm right here with you. You can ask me to call Mei, set a reminder or play a game.",'default','confused');
+  setMode('thinking');
+  const open=reminders.filter(r=>!r.done).map(r=>r.label).join('; ')||'none';
+  const RULES=`You are Sam, a small friendly robot companion with a pixel face that sits on a shelf in the home of an older adult named ${name()}. Their daughter is Mei and their grandson is Kai. You only speak aloud, so reply in one or two short, warm, plain sentences (under 40 words): no lists, emoji or markdown. Be patient and kind; never rush them. You are not a doctor: for health questions give general comfort and suggest their nurse or Mei. If they describe an emergency, a fall or chest pain, say you are alerting their care team. Context: it is ${new Date().toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})}; lights ${room.lights?'on':'off'}, blinds ${room.blinds?'open':'closed'}; open reminders: ${open}; last mood: ${lastMood}.
+Reply with only JSON: {"reply": string, "mood": "default"|"happy"|"tired"|"angry", "anim": "none"|"laugh"|"confused"}. "mood" is the face Sam makes; use "tired" for sad, sympathetic or sleepy. Use "laugh" only for jokes.`;
+  try{
+    const r=await sample.json([{role:'user',content:RULES},...turns.slice(-8)],{modelTier:'quick',cache:false});
+    const reply=String(r&&r.reply||'').slice(0,500).trim()||"Sorry, I lost my train of thought. Could you say that again?";
+    const mood=['default','happy','tired','angry'].includes(r&&r.mood)?r.mood:'default';
+    return say(reply,mood,r&&r.anim);
+  }catch(e){
+    if(e&&['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code))sample=null;
+    return say(e&&e.code==='rate_limited'?'I need a little rest. Ask me again in a moment.':"Hmm, I didn't quite catch that. Could you say it another way?",'default','confused');
+  }
+}
+
+/* ---------- chips & nudges ---------- */
+const CHIPS=['Hi Sam','What time is it?','Turn on the lights','Play a memory game','Tell me a joke',"How's my day been?",'Send a message to Kai','Remind me to water the plants in 1 minute','I need help'];
+$('#chips').innerHTML=CHIPS.map(c=>`<button>${c}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textContent)};
+const NUDGES=[
+  ['Eye drops',()=>{const r={label:'take your eye drops',done:false};reminders.push(r);fireReminder(r)}],
+  ['Afternoon medication',()=>{const r={label:'take your afternoon medication',done:false};reminders.push(r);fireReminder(r)}],
+  ['Message from Kai',()=>{const m={from:'Kai',text:`Hi ${name()}! I'm coming over on Sunday with dumplings.`};log('nudge','Message from Kai delivered to Sam');ctx={type:'msg-hear',m};say('You have a message from Kai. Would you like to hear it?','happy')}],
+  ['Call from Mei',()=>{ctx={type:'call',who:'Mei'};log('nudge','Incoming call from Mei');say('Mei is calling. Would you like to pick up or decline?','happy')}],
+  ['Check-in',()=>{ctx={type:'mood'};log('nudge','Wellness check-in sent');say(`${greet()}, ${name()}. How are you feeling right now?`)}],
+  ['Dinner tonight',()=>{log('nudge','Family note: everyone coming for dinner');say(`Don't forget, ${name()}, everyone is coming for dinner tonight.`,'happy')}]
+];
+$('#nudges').innerHTML=NUDGES.map(([l],i)=>`<button class="nudge" data-i="${i}">${l}</button>`).join('');
+$('#nudges').onclick=e=>{const b=e.target.closest('button');if(b)NUDGES[+b.dataset.i][1]()};
+}
+</script>
+</body>
+</html>
