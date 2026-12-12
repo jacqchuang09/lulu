@@ -232,8 +232,8 @@ details.fine[open] summary{margin-bottom:4px}
 .heart{position:relative;display:grid;place-items:center;margin:6px 0 4px}
 .heart svg{width:86%;height:auto;filter:drop-shadow(0 18px 40px rgba(229,72,58,.45))}
 .heart .n{position:absolute;top:28%;text-align:center}
-.heart .n b{display:block;font-size:78px;font-weight:800;letter-spacing:-.05em;line-height:1}
-.heart .n span{display:block;font-size:14px;font-weight:600;color:#8d1f16;letter-spacing:.02em}
+.heart .n b{display:block;font-size:84px;font-weight:800;letter-spacing:-.05em;line-height:1;color:#fff}
+.heart .n span{display:block;font-size:15px;font-weight:600;color:rgba(255,255,255,.92);line-height:1.25;margin-top:2px}
 .mini2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .mini2 small{display:flex;align-items:center;gap:2px;color:var(--brand);font-size:15px;font-weight:600}
 .mini2 small svg{width:12px;height:12px;flex:none}
@@ -609,7 +609,8 @@ day:st=>`${chips('day')}
     ${[['Morning check-in','"I slept alright. A bit stiff."','8:01 AM'],['After music','"That was lovely. Play it again tomorrow."','10:45 AM'],['Asked for you','"Can I talk to Sarah?" You called back in 6 min.','3:10 PM']].map(([t,q,s])=>`<div class="lr" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${t}</b><small style="color:#3a3a3c;font-size:14px">${q}</small></span><span class="st" style="color:#8a8a8e;font-weight:500">${s}</span></div>`).join('')}
     <p class="fine">Lulu shares what Mary says, not a mood score.</p></div>`,
 connection:()=>`${chips('connection')}
-  <div class="heart" data-n="c-heart"><svg viewBox="0 0 100 92" aria-hidden="true"><defs><radialGradient id="hg" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#ff7a6e"/><stop offset=".7" stop-color="#ef3b35"/><stop offset="1" stop-color="#d82a2a"/></radialGradient></defs><path d="M50 88C20 66 3 50 3 29 3 14 14 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c14 0 25 10 25 25 0 21-17 37-47 59z" fill="url(#hg)"/></svg><div class="n"><b>4</b><span>CALLS + VISITS</span><em>Usually 2 a week</em></div></div>
+  <div class="heart" data-n="c-heart"><svg viewBox="0 0 100 92" aria-hidden="true"><defs><radialGradient id="hg" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#ff7a6e"/><stop offset=".7" stop-color="#ef3b35"/><stop offset="1" stop-color="#d82a2a"/></radialGradient></defs><path d="M50 88C20 66 3 50 3 29 3 14 14 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c14 0 25 10 25 25 0 21-17 37-47 59z" fill="url(#hg)"/></svg><div class="n"><b>4</b><span>calls and visits<br>this week</span></div></div>
+  <div class="gcmp" style="margin:0 0 8px"><span><i class="me" style="background:#e5483a"></i>This week<b>4</b></span><span><i class="us"></i>Her usual<b>2</b></span><span class="up" style="background:#fdeceb;color:#c8392b">+2</span></div>
   <div data-n="c-sum"><div class="big">Connection<br>Trending Up</div>
   <p class="lead">Mary talked with family four times this week, up from her usual two. After Leo's call on Thursday she told Lulu, "That made my day."</p></div>
   <div data-n="c-bars"><div style="font-size:15px;font-weight:600;margin:0 0 6px">Calls and messages, last 14 days</div>
@@ -675,7 +676,7 @@ const NOTES={
  'i-disc':['Disclaimer','keep',"Says this comes from Lulu use and is not a clinical assessment.","Keeps the claim honest.","Keep."],
  'd-routines':['Routines and help','new',"Today's ring by help level, plus a calendar of the week colored by the most help Lulu gave each day.","Shows help rising only on harder days (Wednesday and today were appointments).","Changed: timeline and note removed, week calendar added."],
  'd-words':["In Mary's words",'new',"What Mary actually said at check-ins and when she asked for Sarah.","Replaces a mood label, which can worry caregivers and over-claim what Lulu knows.","Changed: quotes instead of a mood score."],
- 'c-heart':['Connection count','new',"4 calls and visits this week, next to her usual 2.","A number only means something next to a baseline.","Changed: added 'Usually 2 a week'."],
+ 'c-heart':['Connection count','new',"4 calls and visits this week, next to her usual 2.","A number only means something next to a baseline.","Changed: white text on the heart, and the comparison sits below it like the gauge."],
  'c-sum':['Summary','new',"Who Mary talked to, compared to usual, and what she said about it.","Reports what Mary said instead of guessing her mood.","Changed: uses her own words, not 'lifted her mood'."],
  'c-bars':['14-day chart','new',"Calls and messages per day for two weeks.","Shows the upward trend.","Changed: spans the full width."],
  'c-mini':['Messages and answers','keep',"12 messages, 11 questions Lulu answered.","Shows Lulu taking load off Sarah.","Keep."],
