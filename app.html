@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lulu Care app designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE product showcase: polished, current iOS health-app look for a caregiver
+   IDEA Lulu Care as if shipped next to Apple Health: metric chips, gauges, plain-language insight, glass tab bar
+   PICTURE a row of iPhones, each a live screen you can tap through
+   COLOUR coral-to-ice gradient stage from Lulu's red body and OLED screen; level colours green, blue, amber, violet
+   TYPE system SF (Inter fallback) in the phones; Fredoka only for the Lulu wordmark
+   LAYOUT laptop: title band, phones in a snap row; phone: one phone per screen, swipe */
+:root{--brand:#e5483a;--ice:#8ff0ff;--l0:#2f9e6b;--l1:#3b82c4;--l2:#d99a1e;--l3:#8a5cc4;--ink:#1c1c1e;--mut:#8a8a8e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:#fff;background:#d9566f;background:linear-gradient(120deg,#f05a6a 0%,#d8608f 35%,#8f86d8 70%,#5aa9f0 100%);min-height:100svh;overflow-x:clip}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding:clamp(24px,4vw,44px) max(5vw,16px,env(safe-area-inset-right,0px)) 8px max(5vw,16px,env(safe-area-inset-left,0px))}
+.top h1{margin:0;font:600 clamp(34px,4.6vw,52px)/1.05 Fredoka,Inter,sans-serif;letter-spacing:-.01em}
+.top p{margin:6px 0 0;max-width:54ch;font-size:17px;color:rgba(255,255,255,.9)}
+.ctl{display:flex;gap:8px;align-items:center}
+.ctl a,.ctl button{font:600 15px/1 inherit;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:11px 16px;text-decoration:none;cursor:pointer;backdrop-filter:blur(10px)}
+.ctl button{width:44px;height:44px;padding:0;font-size:20px}
+.rail{display:flex;gap:clamp(18px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:24px max(5vw,16px) 28px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.slot{flex:none;scroll-snap-align:center;display:grid;justify-items:center;gap:14px}
+.cap{margin:0;font-weight:700;font-size:15px;color:rgba(255,255,255,.95)}
+.foot{margin:0;padding:0 max(5vw,16px) 32px;font-size:14px;color:rgba(255,255,255,.85)}
+/* phone */
+.iphone{width:min(340px,86vw);aspect-ratio:340/736;border-radius:58px;padding:11px;background:linear-gradient(140deg,#e7e8eb,#9a9ca2 30%,#f1f2f4 55%,#7e8086 80%,#d5d6da);box-shadow:inset 0 0 0 1.5px #3a3b3f,0 50px 80px -40px rgba(40,0,50,.55),0 10px 30px rgba(40,0,50,.18);color:var(--ink)}
+.screen{position:relative;height:100%;border-radius:48px;overflow:hidden;background:#f2f2f7;box-shadow:0 0 0 3px #0b0b0c;color-scheme:light}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:98px;height:29px;border-radius:20px;background:#000;z-index:4}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px;font-weight:600;font-size:15px;z-index:3;letter-spacing:-.01em}
+.sbar svg{width:66px;height:13px}
+.sc{position:absolute;inset:0;overflow-y:auto;padding:58px 16px 112px;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+.wash{position:absolute;inset:0 0 auto 0;height:300px;background:radial-gradient(120% 90% at 0% 0%,#ffb9ae 0%,rgba(255,185,174,0) 60%),radial-gradient(110% 80% at 100% 0%,#b8efff 0%,rgba(184,239,255,0) 60%);pointer-events:none}
+/* chips */
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border:0;border-radius:16px;padding:8px 12px 8px 9px;font:inherit;text-align:left;color:var(--ink);box-shadow:0 0 0 .5px rgba(0,0,0,.06);cursor:pointer}
+.chip.on{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.chip svg{width:26px;height:26px;flex:none}
+.chip small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
+.chip b{display:block;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap}
+.chip.icon{padding:8px 12px}
+/* type */
+.big{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:14px 0 8px}
+.lead{font-size:17px;color:#8a8a8e;line-height:1.35;margin:0 0 18px;letter-spacing:-.01em}
+.h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:22px 0 10px}
+.title{display:flex;justify-content:space-between;align-items:end;margin:6px 0 14px}
+.title h2{margin:0;font-size:34px;font-weight:700;letter-spacing:-.03em}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#f37a6e,#e5483a);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 0 0 2px #fff}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px}
+.sech b{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.sech span{font-size:16px;color:var(--brand)}
+/* cards */
+.card{background:#fff;border-radius:16px;padding:13px 15px;margin-bottom:10px;position:relative}
+.chd{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.chd svg{width:18px;height:18px;flex:none}
+.chd time{margin-left:auto;color:#8e8e93;font-weight:400;font-size:14px;display:flex;align-items:center;gap:3px}
+.chd time svg{width:12px;height:12px}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin-top:12px}
+.cbody b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.cbody span{font-size:14px;color:#8a8a8e}
+.trip{display:grid;grid-template-columns:repeat(3,auto);gap:0;margin-top:12px}
+.trip div{padding:0 12px;border-left:1px solid #e5e5ea}
+.trip div:first-child{padding-left:0;border-left:0}
+.trip small{display:block;font-size:14px;font-weight:600}
+.trip b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.trip em{font-style:normal;font-size:14px;color:#8a8a8e;font-weight:600;margin-left:2px}
+.glass{background:rgba(255,255,255,.6);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+/* gauge screen */
+.gauge{display:block;width:100%;height:auto;margin:8px 0 0}
+.checks{display:flex;justify-content:center;gap:22px;margin:0 0 6px;color:#9a9aa0}
+.checks span{display:flex;align-items:center;gap:6px}
+.checks svg{width:20px;height:20px}
+.rowlink{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;padding:12px 0;border-top:.5px solid #d8d8dc}
+.rowlink:first-of-type{border-top:0}
+.rl small{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:600;color:#2f80ed}
+.rl small svg{width:16px;height:16px}
+.rl small.warn{color:#d1851a}
+.rl b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+/* stages */
+.stage-grid{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 14px;align-items:center;margin-top:10px;padding-top:12px;border-top:.5px solid #e5e5ea}
+.stage-grid .lab{font-size:15px;font-weight:600}
+.stage-grid .val{font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.stage-grid svg{grid-column:3;grid-row:1/span 4;width:100%;height:96px}
+.note{font-size:15px;line-height:1.4;margin:12px 0 0;padding-top:12px;border-top:.5px solid #e5e5ea}
+/* heart */
+.heart{position:relative;display:grid;place-items:center;margin:6px 0 4px}
+.heart svg{width:86%;height:auto;filter:drop-shadow(0 18px 40px rgba(229,72,58,.45))}
+.heart .n{position:absolute;top:28%;text-align:center}
+.heart .n b{display:block;font-size:78px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.heart .n span{display:block;font-size:14px;font-weight:600;color:#8d1f16;letter-spacing:.02em}
+.mini2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mini2 small{display:flex;align-items:center;gap:2px;color:var(--brand);font-size:15px;font-weight:600}
+.mini2 b{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.mini2 em{font-style:normal;font-size:14px;color:#8a8a8e;font-weight:600}
+/* circle */
+.person{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:.5px solid #e5e5ea}
+.person:first-child{border-top:0}
+.pa{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.person b{display:block;font-size:16px;font-weight:600}
+.person small{color:#8a8a8e;font-size:13px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;background:#fdeceb;color:#c0392b;white-space:nowrap}
+.tag.ice{background:#e1f8fb;color:#0e6774}
+.tag.grey{background:#efeff2;color:#6e6e73}
+.tgl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:.5px solid #e5e5ea;font-size:15px}
+.tgl:first-child{border-top:0}
+.tgl small{display:block;color:#8a8a8e;font-size:13px}
+.sw{width:50px;height:30px;border-radius:999px;background:#34c759;position:relative;border:0;cursor:pointer}
+.sw::after{content:"";position:absolute;top:2px;left:22px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-pressed=false]{background:#e5e5ea}
+.sw[aria-pressed=false]::after{left:2px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:600 16px/1 inherit;color:var(--brand);background:#fff;margin-top:4px;cursor:pointer}
+.disc{font-size:12px;color:#8a8a8e;margin:14px 2px 0;line-height:1.4}
+/* tab bar */
+.tabs{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.12);z-index:5}
+.tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 14px;border-radius:999px;font:600 11px/1.1 inherit;color:#1c1c1e;cursor:pointer;min-width:74px}
+.tabs svg{width:24px;height:24px}
+.tabs button[aria-current=true]{background:rgba(229,72,58,.12);color:var(--brand)}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:#111;z-index:6}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+@media(max-width:600px){.ctl .tx{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Lulu Care</h1><p>The caregiver app for Lulu, shown on five screens. Tap the chips and tabs on any phone to move around. Sample data for Mary and her daughter Sarah.</p></div>
+  <div class="ctl"><a href="index.html">← <span class="tx">Back to Lulu</span></a><button id="prev" aria-label="Previous phone">‹</button><button id="next" aria-label="Next phone">›</button></div>
+</header>
+<div class="rail" id="rail"></div>
+<p class="foot">Concept mockups. Mary, Sarah and all figures are fictional. Insights describe how Mary uses Lulu, not a clinical assessment.</p>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const C={l0:'#2f9e6b',l1:'#3b82c4',l2:'#d99a1e',l3:'#8a5cc4',brand:'#e5483a',teal:'#14a0a8',blue:'#2f80ed'};
+const LV=[['Independent',C.l0],['Supported',C.l1],['Guided',C.l2],['Assisted',C.l3]];
+const I={
+  heart:'<path d="M12 20.5s-7.5-4.6-9.6-9.4A5.3 5.3 0 0 1 12 5.6a5.3 5.3 0 0 1 9.6 5.5c-2.1 4.8-9.6 9.4-9.6 9.4z" fill="currentColor"/>',
+  spark:'<path d="M12 2.5l2.4 6.1 6.1 2.4-6.1 2.4L12 19.5l-2.4-6.1L3.5 11l6.1-2.4z" fill="currentColor"/>',
+  people:'<circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 19c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5zM15 13.8c2.8-.4 5.6 1 6.4 4.7h-4.6" fill="currentColor"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/>',
+  robot:'<rect x="3" y="7" width="18" height="13" rx="4" fill="currentColor"/><rect x="7" y="11" width="3.4" height="3.4" rx="1" fill="#fff"/><rect x="13.6" y="11" width="3.4" height="3.4" rx="1" fill="#fff"/><path d="M12 7V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  pills:'<rect x="2.5" y="9" width="11" height="6" rx="3" transform="rotate(-35 8 12)" fill="currentColor"/><circle cx="17" cy="15.5" r="4.5" fill="currentColor"/>',
+  face:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/>',
+  steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="12" r="2.2" fill="currentColor"/>',
+  check:'<circle cx="12" cy="12" r="10" fill="#2f80ed"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  dot:'<circle cx="12" cy="12" r="10" fill="#f0a30a"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  chev:'<path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.7A8.5 8.5 0 1 1 21 11.5z" fill="currentColor"/>'
+};
+const ic=(k,c,extra='')=>`<svg viewBox="0 0 24 24" style="color:${c||'currentColor'}" ${extra} aria-hidden="true">${I[k]}</svg>`;
+const chev=`<svg viewBox="0 0 24 24" aria-hidden="true">${I.chev}</svg>`;
+const chd=(k,label,c,right)=>`<div class="chd" style="color:${c}">${ic(k,c)}${label}${right?`<time>${right}${chev}</time>`:''}</div>`;
+/* small ring for chips: pct 0..1 */
+function ring(p,color,size=26,w=4,label=''){const r=(size-w)/2,cx=size/2,L=2*Math.PI*r;return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#e8e8ed" stroke-width="${w}"/><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L*p} ${L}" transform="rotate(-90 ${cx} ${cx})"/>${label?`<text x="${cx}" y="${cx+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1c1e">${label}</text>`:''}</svg>`}
+/* segmented score ring, like a sleep score */
+function segRing(parts,center,size=120){const w=14,r=(size-w)/2-2,cx=size/2,L=2*Math.PI*r,tot=parts.reduce((a,b)=>a+b[0],0),gap=6;let off=0;
+  const segs=parts.filter(p=>p[0]).map(([v,c])=>{const len=Math.max(0,L*v/tot-gap);const s=`<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len} ${L}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cx})"/>`;off+=L*v/tot;return s}).join('');
+  return `<svg viewBox="0 0 ${size} ${size}" style="width:${size}px;height:${size}px" aria-hidden="true"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#f0f0f3" stroke-width="${w}"/>${segs}<text x="${cx}" y="${cx+10}" text-anchor="middle" font-size="30" font-weight="800" fill="#1c1c1e" letter-spacing="-1">${center}</text></svg>`}
+/* triple activity-style rings */
+function triRing(vals){const size=64,cols=[C.l0,C.l1,C.l2];return `<svg viewBox="0 0 ${size} ${size}" style="width:58px;height:58px" aria-hidden="true"><rect width="64" height="64" rx="32" fill="#111"/>${vals.map((p,i)=>{const r=27-i*8.5,L=2*Math.PI*r;return `<circle cx="32" cy="32" r="${r}" fill="none" stroke="${cols[i]}" stroke-opacity=".25" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${cols[i]}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L*p} ${L}" transform="rotate(-90 32 32)"/>`}).join('')}</svg>`}
+/* big semicircle gauge, value 0..1 */
+function gauge(v,num){const cx=150,cy=150,r=112,a0=Math.PI*1.15,a1=-Math.PI*.15,pt=a=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];const [x0,y0]=pt(a0),[x1,y1]=pt(a1),av=a0+(a1-a0)*v,[xv,yv]=pt(av),[xs,ys]=pt(av+.42);
+  return `<svg class="gauge" viewBox="0 0 300 220" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#b9d8f7"/><stop offset="1" stop-color="#8dc0f2"/></linearGradient></defs>
+  <path d="M${x0} ${y0}A${r} ${r} 0 1 1 ${x1} ${y1}" fill="none" stroke="#e3e3e8" stroke-width="34" stroke-linecap="round"/>
+  <path d="M${xs} ${ys}A${r} ${r} 0 0 1 ${xv} ${yv}" fill="none" stroke="url(#gg)" stroke-width="34" stroke-linecap="round" opacity=".75"/>
+  <circle cx="${xv}" cy="${yv}" r="13" fill="#2f80ed"/>
+  <text x="150" y="172" text-anchor="middle" font-size="96" font-weight="700" fill="#2f80ed" letter-spacing="-4">${num}</text></svg>`}
+/* daily timeline of routines by help level, like sleep stages */
+const DAY=[[8,1],[9,0],[11,0],[12.5,1],[13,2],[14,0],[15.2,3]];
+function stages(){const W=160,H=96,x=h=>(h-7)/(21-7)*W,rowY=i=>6+i*24;
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
+  for(let i=0;i<4;i++)s+=`<line x1="0" x2="${W}" y1="${rowY(i)+7}" y2="${rowY(i)+7}" stroke="#ececf0" stroke-dasharray="2 3"/>`;
+  DAY.forEach(([h,l],k)=>{const xx=x(h);s+=`<rect x="${xx}" y="${rowY(l)}" width="${l>1?11:7}" height="14" rx="2.5" fill="${LV[l][1]}"/>`;if(k){const [ph,pl]=DAY[k-1];if(pl!==l)s+=`<line x1="${xx+2}" x2="${xx+2}" y1="${rowY(Math.min(pl,l))+7}" y2="${rowY(Math.max(pl,l))+7}" stroke="${LV[l][1]}" stroke-opacity=".35" stroke-width="2"/>`}});
+  return s+'</svg>'}
+/* bars, like a heart-rate strip */
+function bars(vals,color,hi){const W=180,H=46,bw=W/vals.length;const m=Math.max(...vals);return `<svg viewBox="0 0 ${W} ${H+14}" style="width:100%;height:60px" aria-hidden="true">${vals.map((v,i)=>`<rect x="${i*bw+2}" y="${H-v/m*H}" width="${bw-4}" height="${Math.max(3,v/m*H)}" rx="2" fill="${color}" opacity="${i===hi?1:.45}"/>`).join('')}<line x1="0" x2="${W}" y1="${H+2}" y2="${H+2}" stroke="#d8d8dc"/><text x="0" y="${H+13}" font-size="8" fill="#8a8a8e">2 WEEKS AGO</text><text x="${W}" y="${H+13}" font-size="8" fill="#8a8a8e" text-anchor="end">TODAY</text></svg>`}
+const dots=`<svg viewBox="0 0 120 44" style="width:110px;height:40px" aria-hidden="true"><rect x="0" y="6" width="120" height="32" rx="5" fill="#dfeafb"/><rect x="0" y="0" width="120" height="3" rx="1.5" fill="#e8e8ed"/><rect x="0" y="41" width="120" height="3" rx="1.5" fill="#e8e8ed"/>${[[12,26],[30,16],[50,22],[70,14],[88,24],[106,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="#2f80ed" stroke-width="2.2"/>`).join('')}</svg>`;
+const blob=`<svg viewBox="0 0 80 80" style="width:66px;height:66px" aria-hidden="true"><defs><radialGradient id="bl" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#f4ffb0"/><stop offset=".55" stop-color="#b9e35a"/><stop offset="1" stop-color="#7fc34a"/></radialGradient></defs><path d="M40 6c7 9 13 7 22 6-1 9 3 15 12 21-8 5-9 12-6 21-10-1-15 3-21 12-5-8-12-9-21-6 1-10-3-15-12-21 8-5 9-12 6-21 10 1 15-3 20-12z" fill="url(#bl)" opacity=".9"/><circle cx="40" cy="40" r="7" fill="#fff" opacity=".7"/></svg>`;
+const eyes=`<svg viewBox="0 0 70 40" style="width:70px;height:40px" aria-hidden="true"><rect width="70" height="40" rx="9" fill="#0a0b0e"/><rect x="15" y="11" width="15" height="13" rx="4" fill="#c9f6ff"/><rect x="40" y="11" width="15" height="13" rx="4" fill="#c9f6ff"/><path d="M29 30q6 4 12 0" stroke="#c9f6ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+
+/* screens */
+const CHIPS=[['independence',ring(.82,C.l0,26,4),'Independence','Steady'],['day',ring(5/6,C.blue,26,4),'Routines','5 of 6'],['mood',`<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#d8f0a8"/><circle cx="13" cy="13" r="5" fill="#8ccf4c"/></svg>`,'Mood','Content'],['connection',`<svg viewBox="0 0 24 24" style="color:${C.brand}">${I.heart}</svg>`,'Connection','4 this week']];
+const chips=on=>`<div class="chips"><button class="chip icon" data-go="summary" aria-label="Summary">${ic('heart',C.brand,'style="width:22px;height:22px;color:#e5483a"')}</button>${CHIPS.map(([k,svg,s,b])=>`<button class="chip${k===on?' on':''}" data-go="${k==='mood'?'day':k}">${svg}<span><small>${s}</small><b>${b}</b></span></button>`).join('')}</div>`;
+const S={
+independence:()=>`${chips('independence')}
+  ${gauge(.82,'82')}
+  <div class="checks"><span>${ic('list','#8a8a8e')}${ic('check')}</span><span>${ic('face','#8a8a8e')}${ic('check')}</span><span>${ic('chat','#8a8a8e')}${ic('check')}</span></div>
+  <div class="big">Steady</div>
+  <p class="lead">Mary did 82% of this week's routines with just a reminder or a hint. Getting ready for appointments took more help, which is new.</p>
+  <div class="h3">What shaped this</div>
+  <div class="rowlink"><div class="rl"><small>${ic('check')}Routines, This week${chev}</small><b>On track</b></div>${dots}</div>
+  <div class="rowlink"><div class="rl"><small>${ic('check')}Level of help${chev}</small><b>Mostly reminders</b></div><div style="justify-self:end">${segRing([[19,C.l0],[11,C.l1],[4,C.l2],[0,C.l3]],'34',70)}</div></div>
+  <div class="rowlink"><div class="rl"><small class="warn">${ic('dot')}Appointment prep${chev}</small><b>More guidance</b></div><div style="justify-self:end;font-size:13px;color:#8a8a8e;text-align:right">Step-by-step<br>2 of 2 days</div></div>
+  <p class="disc">Based on how Mary uses Lulu. Not a clinical assessment of memory or proof a task was done.</p>`,
+day:()=>`${chips('day')}
+  <div class="big" style="margin-top:22px">A Calm, Capable Day</div>
+  <p class="lead">Mary finished five of six routines. She asked for one hint at lunch and walked through getting ready for Dr. Reyes one step at a time.</p>
+  <div class="card"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center"><div><div style="font-size:15px;color:#8a8a8e">Routines</div><div style="font-size:19px;font-weight:700;letter-spacing:-.02em">On Track</div><div style="font-size:15px;color:#8a8a8e;margin-top:10px">Done</div><div style="font-size:16px;font-weight:600">5 of 6</div></div>${segRing([[3,C.l0],[1,C.l1],[1,C.l2],[1,'#ececf0']],'5/6',104)}</div>
+    <div class="stage-grid">${LV.map(([n,c],i)=>`<span class="lab" style="color:${c}">${n}</span><span class="val">${[4,1,1,1][i]}</span>`).join('')}${stages()}</div>
+    <p class="note">Lulu only stepped up when Mary asked. She said "where is it?" once, and Lulu gave her the hint.</p></div>
+  <div class="card"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center"><div><div style="font-size:15px;color:#8a8a8e">Mood</div><div style="font-size:19px;font-weight:700;letter-spacing:-.02em">Content</div></div>${blob}</div>
+    <p class="note">Morning check-in: rested. Afternoon: cheerful after music. Mary asked to talk to you at 3:10 PM, and you called back in 6 minutes.</p></div>`,
+connection:()=>`${chips('connection')}
+  <div class="heart"><svg viewBox="0 0 100 92" aria-hidden="true"><defs><radialGradient id="hg" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#ff7a6e"/><stop offset=".7" stop-color="#ef3b35"/><stop offset="1" stop-color="#d82a2a"/></radialGradient></defs><path d="M50 88C20 66 3 50 3 29 3 14 14 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c14 0 25 10 25 25 0 21-17 37-47 59z" fill="url(#hg)"/></svg><div class="n"><b>4</b><span>CALLS + VISITS</span></div></div>
+  <div class="big" style="font-size:30px">Connection<br>Trending Up</div>
+  <p class="lead">Mary talked with family four times this week, up from two. Hearing from Leo on Thursday lifted her mood.</p>
+  <div style="font-size:15px;font-weight:600;margin:0 0 4px">Calls and messages, last 14 days</div>
+  ${bars([1,0,2,1,1,0,1,2,1,3,2,1,2,3],C.brand,13)}
+  <div class="mini2"><div><small>Messages${chev}</small><b>12</b> <em>this week</em></div><div><small>Questions answered${chev}</small><b>11</b> <em>by Lulu</em></div></div>`,
+summary:()=>`<div class="title"><h2>Summary</h2><span class="avatar" aria-label="Sarah">S</span></div>
+  <div class="sech"><b>Pinned</b><span>Edit</span></div>
+  <div class="card">${chd('list','Routines',C.l0,'9:41 AM')}<div class="cbody"><div class="trip"><div><small style="color:${C.l0}">Done</small><b>5</b><em>of 6</em></div><div><small style="color:${C.l1}">Hints</small><b>1</b></div><div><small style="color:${C.l2}">Steps</small><b>1</b></div></div>${triRing([5/6,.55,.35])}</div></div>
+  <div class="card">${chd('face','State of Mind','#14a0a8','9:12 AM')}<div class="cbody"><div><b>A Calm, Content Morning</b><span>Rested, cheerful</span></div>${blob}</div></div>
+  <div class="card">${chd('pills','Medications',C.blue,'Today')}<div class="cbody"><div><b>Morning pills taken</b><span>Afternoon due at 2:00 PM</span></div></div></div>
+  <div class="card">${chd('robot','Lulu',C.brand,'Now')}<div class="cbody"><div><b>Mary is listening to Frank Sinatra</b><span>Last check-in 8:05 AM</span></div>${eyes}</div></div>
+  <div class="card">${chd('steth','Care Team','#0e6774','Dec 18')}<div class="cbody"><div><b>Visit summary ready</b><span>Shared with Dr. Reyes</span></div></div></div>`,
+circle:()=>`<div class="title"><h2>Care Circle</h2><span class="avatar">S</span></div>
+  <div class="card">${[['S','Sarah (you)','Edits routines and profile','Owner','',C.brand],['L','Leo','Messages and photos','Family','grey','#f59e5b'],['R','Dr. Reyes','Riverside Memory Clinic','Summary only','ice','#14a0a8'],['J','James Lee, RN','Dementia care navigator','Summary only','ice','#3b82c4']].map(([a,n,d,t,cl,bg])=>`<div class="person"><span class="pa" style="background:${bg}">${a}</span><span><b>${n}</b><small>${d}</small></span><span class="tag ${cl}">${t}</span></div>`).join('')}</div>
+  <div class="sech" style="margin-top:14px"><b>Sharing</b></div>
+  <div class="card"><div class="tgl"><span>Weekly summary to care team<small>With Mary's consent</small></span><button class="sw" aria-pressed="true" aria-label="Weekly summary"></button></div><div class="tgl"><span>Privacy mode<small>Show that Mary talked, not what she said</small></span><button class="sw" aria-pressed="false" aria-label="Privacy mode"></button></div><div class="tgl"><span>Help alerts<small>Sarah and Leo</small></span><button class="sw" aria-pressed="true" aria-label="Help alerts"></button></div></div>
+  <button class="btn">Invite someone</button>
+  <p class="disc">Mary can ask Lulu who can see her information at any time.</p>`
+};
+const TABS=[['independence','Insights','spark'],['summary','Summary','heart'],['circle','Care Circle','people']];
+const tabOf=k=>k==='summary'?'summary':k==='circle'?'circle':'independence';
+const sbar=`<div class="sbar"><span>9:41</span><svg viewBox="0 0 66 13" aria-hidden="true"><g fill="#000"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M29 4.2a9 9 0 0 1 12 0l-1.4 1.5a7 7 0 0 0-9.2 0zM31.4 6.8a5.4 5.4 0 0 1 7.2 0L37.2 8.3a3.3 3.3 0 0 0-4.4 0zM35 12.5l-1.6-1.8a2.3 2.3 0 0 1 3.2 0z"/><rect x="45" y="1" width="18" height="11" rx="3.2" fill="none" stroke="#000" stroke-opacity=".4"/><rect x="47" y="3" width="14" height="7" rx="1.8"/><rect x="64" y="4.5" width="1.6" height="4" rx=".8" fill-opacity=".4"/></g></svg></div>`;
+function phone(start,cap){const el=document.createElement('div');el.className='slot';el.innerHTML=`<div class="iphone"><div class="screen">${start==='summary'?'<div class="wash"></div>':''}<div class="island"></div>${sbar}<div class="sc"></div><nav class="tabs" aria-label="App tabs"></nav><div class="home"></div></div></div><p class="cap">${cap}</p>`;
+  const sc=el.querySelector('.sc'),tabs=el.querySelector('.tabs'),scr=el.querySelector('.screen');
+  function go(k){sc.innerHTML=S[k]();sc.scrollTop=0;sc.classList.remove('fade');void sc.offsetWidth;sc.classList.add('fade');
+    let w=scr.querySelector('.wash');if(k==='summary'&&!w){w=document.createElement('div');w.className='wash';scr.prepend(w)}if(k!=='summary'&&w)w.remove();
+    const t=tabOf(k);tabs.innerHTML=TABS.map(([id,l,i])=>`<button data-go="${id}" aria-current="${t===id}">${ic(i)}${l}</button>`).join('')}
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);return}const s=e.target.closest('.sw');if(s)s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')!=='true')});
+  go(start);return el}
+const rail=$('#rail');
+[['independence','Insights: how independent this week was'],['day','Routines: the day at a glance'],['connection','Connection with family'],['summary','Summary with pinned cards'],['circle','Care circle and sharing']].forEach(([k,c])=>rail.append(phone(k,c)));
+const step=d=>{const s=rail.querySelector('.slot');rail.scrollBy({left:d*(s.offsetWidth+parseFloat(getComputedStyle(rail).columnGap||32)),behavior:'smooth'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+}
+</script>
+</body>
+</html>

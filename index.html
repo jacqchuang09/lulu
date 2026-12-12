@@ -387,7 +387,7 @@ body.clin-on .status{visibility:hidden}
 <div class="wrap">
 <header>
   <div><h1>Lulu</h1><p>An Alzheimer's companion that adapts to you, and an app for the people behind the care.</p></div>
-  <nav class="nav" aria-label="Views"><a href="#home" data-v="home"><span class="lg">Companion + caregiver app</span><span class="sm">Home</span></a><a href="#clinician" data-v="clinician"><span class="lg">Clinician portal</span><span class="sm">Clinician</span></a><a href="#face" data-v="face"><span class="lg">Face studio</span><span class="sm">Face</span></a><a href="#display" data-v="display"><span class="lg">Full screen</span><span class="sm">Screen</span></a></nav>
+  <nav class="nav" aria-label="Views"><a href="#home" data-v="home"><span class="lg">Companion + caregiver app</span><span class="sm">Home</span></a><a href="#clinician" data-v="clinician"><span class="lg">Clinician portal</span><span class="sm">Clinician</span></a><a href="#face" data-v="face"><span class="lg">Face studio</span><span class="sm">Face</span></a><a href="#display" data-v="display"><span class="lg">Full screen</span><span class="sm">Screen</span></a><a href="app.html"><span class="lg">App designs ↗</span><span class="sm">App ↗</span></a></nav>
   <div class="status" id="status" data-m="idle" role="status"><i></i><span id="statusText">Tap the mic or press Space</span></div>
 </header>
 
@@ -884,14 +884,14 @@ async function cloudSpeak(text,id){
   if(!r.ok){cloudVoiceOff=true;const msg=await r.text().catch(()=>'');if(r.status===502){console.warn('Lulu voice:',msg);$('#hint').textContent='The natural voice is not working (check the voice API key in Netlify), so Lulu is using the browser voice.'}throw new Error('tts '+r.status)}
   const blob=await r.blob();
   if(id!==sayId)return;
-  const url=URL.createObjectURL(blob);
+  const url=URL.createObjectURL(blob);let started=false;
   try{
     await new Promise((res,rej)=>{
-      audioEl.onplaying=()=>{S.speaking=true};
+      audioEl.onplaying=()=>{S.speaking=true;started=true};
       audioEl.onended=()=>res();
-      audioEl.onerror=()=>rej(new Error('audio'));
+      audioEl.onerror=()=>started?res():rej(new Error('audio'));
       audioEl.src=url;
-      audioEl.play().catch(rej);
+      audioEl.play().catch(e=>started?res():rej(e));
     });
   }finally{URL.revokeObjectURL(url);audioEl.onplaying=audioEl.onended=audioEl.onerror=null}
 }
@@ -977,6 +977,8 @@ const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$/.test(s)?s:s+'.'};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function askCaregiver(text,kind){store.requests.unshift({id:String(Date.now()+Math.random()),t:clock(),text,kind,done:false});log(kind==='alert'?'alert':'request',text)}
 function upcoming(n){const hm=nowHM();return todayRoutines().filter(r=>!(r.today&&r.today.done)&&r.time>=hm).slice(0,n)}
+let planAt=0;
+function planOnce(){if(Date.now()-planAt<10*60000)return 'What would you like to do now?';planAt=Date.now();return dayPlan()}
 function dayPlan(){const u=upcoming(2);return (u.length?`Coming up: ${u.map(r=>`${r.name.toLowerCase()} at ${t12(r.time)}`).join(', and ')}. `:'')+`${CG()} is visiting ${store.profile.nextVisit}.`}
 
 /* routines at four levels of help */
@@ -1024,7 +1026,7 @@ function moodReply(t){
   if(/\b(pain|hurt|hurts|ache|dizzy|sick|unwell)\b/.test(t)){store.mood='unwell';log('mood','Mood check-in: unwell');askCaregiver(`${P()} said she isn't feeling well`,'call');return say(`I'm sorry you're not feeling well. I've let ${CG()} know so she can check on you. If it gets worse, tell me right away.`,'tired')}
   if(/\b(not (good|great|well|fine|so good)|sad|lonely|down|miss|bored|upset|blue|worried|scared)\b/.test(t)){store.mood='low';log('mood','Mood check-in: low');ctx={type:'call-offer',who:CG()};return say(`I'm sorry you're feeling that way. I'm right here with you. Would you like me to ask ${CG()} to call you?`,'tired')}
   if(/\b(tired|sleepy|exhausted|didn'?t sleep)\b/.test(t)){store.mood='tired';log('mood','Mood check-in: tired');return say('A short rest in the blue chair might help. I can play some soft music if you like.','tired')}
-  if(/\b(good|great|wonderful|happy|fine|well|lovely|excited|alright|okay)\b/.test(t)){store.mood='cheerful';log('mood','Mood check-in: cheerful');return say(`That's lovely to hear. ${dayPlan()}`,'happy')}
+  if(/\b(good|great|wonderful|happy|fine|well|lovely|excited|alright|okay)\b/.test(t)){store.mood='cheerful';log('mood','Mood check-in: cheerful');return say(`That's lovely to hear. ${planOnce()}`,'happy')}
   return null}
 function onCtx(t,raw){
   const c=ctx;
@@ -1059,9 +1061,11 @@ const INTENTS=[
   [/\b(how are you|how'?re you)\b/,()=>{ctx={type:'mood'};return say(`I'm well, thank you. How are you feeling, ${P()}?`,'happy')}],
   [/\b(good ?night|bed ?time|going to sleep)\b/,()=>say(`Good night, ${P()}. Sleep well. I'll be here in the morning.`,'tired')],
   [/\b(thank|thanks)\b/,()=>say("You're welcome. I'm happy to help.",'happy')],
-  [/^(hi|hey|hello|good (morning|afternoon|evening))\b/,()=>{ctx={type:'mood'};return say(`${greet()}, ${P()}. Today is ${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}. ${dayPlan()} How are you feeling today?`,'happy')}]
+  [/^(hi|hey|hello|good (morning|afternoon|evening))\b/,()=>{ctx={type:'mood'};return say(`${greet()}, ${P()}. Today is ${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}. How are you feeling today?`,'happy')}]
 ];
+let lastRaw='',lastRawAt=0;
 async function handle(raw){
+  if(raw.trim().toLowerCase()===lastRaw&&Date.now()-lastRawAt<2500)return;lastRaw=raw.trim().toLowerCase();lastRawAt=Date.now();
   showYou(raw,false);
   const t=raw.toLowerCase().replace(/[^\w\s'?]/g,' ').replace(/\s+/g,' ').trim().replace(/^(ok |okay )?(hey |hi )?lulu\b ?/,m=>/hi|hey/.test(m)&&raw.trim().split(/\s+/).length<=3?'hi ':'');
   turns.push({role:'user',content:raw});
