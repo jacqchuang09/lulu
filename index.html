@@ -148,7 +148,10 @@ body.clin-on .status{visibility:hidden}
 .prow small{display:block;color:var(--mut);font-size:12px}
 .prow.person{grid-template-columns:36px minmax(0,1fr) auto}
 .prow.guide{grid-template-columns:24px minmax(0,1fr)}
-.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:14px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:14px;overflow:hidden}
+.av img,.pf-av img,.me img,.cav{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.cav{width:32px;height:32px;flex:none}
+.who-cell{display:flex;gap:10px;align-items:center}
 .av.ice{background:#e1f8fb;color:#0e6774}
 .pill{font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
 .pill.ice{background:#e1f8fb;color:#0e6774}
@@ -702,13 +705,13 @@ function vProfile(){
   const CHK='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2 4.8-5"/></svg>';
   const NO='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>';
   const sw=(a,on,l)=>`<button class="sw2" data-a="${a}" aria-pressed="${on}" aria-label="${l}"></button>`;
-  return `<div class="pf-hero"><div class="pf-av">MT</div><div><b>${esc(p.full)}</b><span>${p.age} · Alzheimer's disease, early-to-moderate</span></div><div class="eyes" aria-hidden="true"><i></i><i></i></div><div class="pf-meta"><em>Profile kept by ${esc(CG())}</em><em>Lulu since Oct 2026</em></div></div>
+  return `<div class="pf-hero"><div class="pf-av"><img src="assets/avatars/mary.jpg" alt=""></div><div><b>${esc(p.full)}</b><span>${p.age} · Alzheimer's disease, early-to-moderate</span></div><div class="eyes" aria-hidden="true"><i></i><i></i></div><div class="pf-meta"><em>Profile kept by ${esc(CG())}</em><em>Lulu since Oct 2026</em></div></div>
   <section class="grp"><h4>About ${esc(p.name)}</h4><div class="rows">
     <div class="prow"><span><span class="k">Preferred name</span>${esc(p.name)}</span></div>
     <div class="prow"><span><span class="k">Lives</span>At home on her own, 10 minutes from ${esc(CG())}</span></div>
     <div class="prow"><span><span class="k">Best time for activities</span>Mornings, before lunch</span></div>
     <div class="prow"><span><span class="k">Hearing and vision</span>Reading glasses; speak at a calm, even pace</span></div></div></section>
-  <section class="grp"><h4>People Lulu knows</h4><div class="rows">${p.people.map(([i,n,d],k)=>`<div class="prow person"><span class="av${k===2?' ice':''}">${esc(i)}</span><span>${esc(n)}<small>${esc(d)}</small></span><span class="pill${k===2?' ice':''}">${k===0?'Caregiver':k===1?'Family':'Care team'}</span></div>`).join('')}</div></section>
+  <section class="grp"><h4>People Lulu knows</h4><div class="rows">${p.people.map(([i,n,d],k)=>`<div class="prow person"><span class="av"><img src="assets/avatars/${['sarah','leo','reyes'][k]||'sarah'}.jpg" alt=""></span><span>${esc(n)}<small>${esc(d)}</small></span><span class="pill${k===2?' ice':''}">${k===0?'Caregiver':k===1?'Family':'Care team'}</span></div>`).join('')}</div></section>
   <section class="grp"><h4>Interests Lulu draws on</h4><div class="rows"><div class="tags">${p.interests.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><form class="compose" id="intForm"><input id="intIn" placeholder="Add an interest" aria-label="Add an interest" autocomplete="off"><button class="sec">Add</button></form></div></section>
   <section class="grp"><h4>Communication guide</h4><div class="rows">${p.phrases.map(x=>`<div class="prow guide"><span class="ico do">${CHK}</span><span>${esc(x)}</span></div>`).join('')}${p.avoid.map(x=>`<div class="prow guide"><span class="ico no">${NO}</span><span>Avoid: ${esc(x.toLowerCase())}</span></div>`).join('')}</div></section>
   <section class="grp"><h4>How Lulu speaks</h4><div class="rows">
@@ -718,16 +721,16 @@ function vProfile(){
     <div class="prow"><span>Privacy mode<small>Family sees that ${esc(p.name)} talked, not what she said</small></span>${sw('privacy',s.privacy,'Privacy mode')}</div>
     <div class="prow"><span>Share weekly summary with care team<small>Riverside Memory Clinic, with ${esc(p.name)}'s consent</small></span>${sw('share',s.share,'Share with care team')}</div></div></section>
   <section class="grp"><h4>Care circle</h4><div class="rows">
-    <div class="prow person"><span class="av">S</span><span>${esc(CG())} (you)<small>Edits routines and profile</small></span><span class="pill">Owner</span></div>
-    <div class="prow person"><span class="av">L</span><span>${esc(p.grandson)}<small>Sends messages and photos</small></span><span class="pill grey">Family</span></div>
-    <div class="prow person"><span class="av ice">R</span><span>Riverside Memory Clinic<small>${s.share?'Receives the weekly summary':'Sharing paused'}</small></span><span class="pill ${s.share?'ice':'grey'}">${s.share?'Summary only':'Paused'}</span></div></div></section>
+    <div class="prow person"><span class="av"><img src="assets/avatars/sarah.jpg" alt=""></span><span>${esc(CG())} (you)<small>Edits routines and profile</small></span><span class="pill">Owner</span></div>
+    <div class="prow person"><span class="av"><img src="assets/avatars/leo.jpg" alt=""></span><span>${esc(p.grandson)}<small>Sends messages and photos</small></span><span class="pill grey">Family</span></div>
+    <div class="prow person"><span class="av"><img src="assets/avatars/reyes.jpg" alt=""></span><span>Riverside Memory Clinic<small>${s.share?'Receives the weekly summary':'Sharing paused'}</small></span><span class="pill ${s.share?'ice':'grey'}">${s.share?'Summary only':'Paused'}</span></div></div></section>
   <p class="disc">Only people ${esc(CG())} invites can see this profile. ${esc(p.name)} can ask Lulu what it knows about her at any time.</p>`}
 function renderApp(){
   const scr=$('#appBody');
   if(scr.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){appDirty=true;return}
   appDirty=false;
   const T={today:'Summary',routines:'Routines',insights:'Insights',profile:'Care profile'};
-  $('#appHead').innerHTML=appTab==='routines'&&editId?`<button class="back" data-a="back">‹ Routines</button><h2>Edit routine</h2>`:`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div><span class="me" aria-label="Signed in as ${esc(CG())}">${esc(CG()[0])}</span>`;
+  $('#appHead').innerHTML=appTab==='routines'&&editId?`<button class="back" data-a="back">‹ Routines</button><h2>Edit routine</h2>`:`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div><span class="me" aria-label="Signed in as ${esc(CG())}"><img src="assets/avatars/sarah.jpg" alt=""></span>`;
   scr.innerHTML=appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='insights'?vInsights():vProfile();
   $('#tabbar').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${appTab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
   $('#sbTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
@@ -773,14 +776,14 @@ phone.addEventListener('submit',e=>{
 });
 
 /* ---------- clinician portal ---------- */
-const CASE=[{n:'Robert Kim',a:81,dx:"Alzheimer's, moderate",next:'Jan 6',trend:'Stable',flag:0},{n:'Linda Alvarez',a:72,dx:'Mixed dementia, mild',next:'Dec 22',trend:'Two evening routines missed',flag:1},{n:'Harold Brooks',a:79,dx:"Alzheimer's, moderate",next:'Jan 12',trend:'Sharing paused by family',flag:0}];
+const CASE=[{img:'robert',n:'Robert Kim',a:81,dx:"Alzheimer's, moderate",next:'Jan 6',trend:'Stable',flag:0},{img:'linda',n:'Linda Alvarez',a:72,dx:'Mixed dementia, mild',next:'Dec 22',trend:'Two evening routines missed',flag:1},{img:'harold',n:'Harold Brooks',a:79,dx:"Alzheimer's, moderate",next:'Jan 12',trend:'Sharing paused by family',flag:0}];
 function weekTotals(){const t=[0,0,0,0];let done=0,of=0;store.routines.forEach(r=>{const w=weekOf(r);w.d.forEach((v,i)=>t[i]+=v);done+=w.done;of+=w.of});return {t,done,of}}
 function renderClin(){
   const el=$('#clinView'),s=store.settings,W=weekTotals(),p=store.profile;
   const help=store.requests.length+3,eng=6;
-  const rows=[{n:p.full,a:p.age,dx:"Alzheimer's, early-to-moderate",next:'Dec 18',trend:s.share?'More help before appointments':'Sharing paused by family',flag:s.share?1:0,me:1},...CASE];
-  let h=`<div class="cl-top"><div><small>Riverside Memory Clinic · Care team portal</small><h2>Between-visit summaries</h2></div><div class="who">Dr. Ana Reyes, neurologist<br>James Lee, RN, dementia care navigator</div></div>
-  <div class="cpanel"><h3>Caseload</h3><div class="scroll"><table class="ctable"><thead><tr><th>Patient</th><th class="hide-sm">Diagnosis</th><th>Next visit</th><th>This week</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.me?'sel':''}"><td><b>${esc(r.n)}</b><small>${r.a}</small></td><td class="hide-sm">${esc(r.dx)}</td><td style="white-space:nowrap">${esc(r.next)}</td><td>${r.flag?'<span class="flag"></span>':''}${esc(r.trend)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  const rows=[{img:'mary',n:p.full,a:p.age,dx:"Alzheimer's, early-to-moderate",next:'Dec 18',trend:s.share?'More help before appointments':'Sharing paused by family',flag:s.share?1:0,me:1},...CASE];
+  let h=`<div class="cl-top"><div><small>Riverside Memory Clinic · Care team portal</small><h2>Between-visit summaries</h2></div><div class="who" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="who-cell"><img class="cav" src="assets/avatars/reyes.jpg" alt="">Dr. Ana Reyes, neurologist</span><span class="who-cell"><img class="cav" src="assets/avatars/james.jpg" alt="">James Lee, RN, care navigator</span></div></div>
+  <div class="cpanel"><h3>Caseload</h3><div class="scroll"><table class="ctable"><thead><tr><th>Patient</th><th class="hide-sm">Diagnosis</th><th>Next visit</th><th>This week</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.me?'sel':''}"><td><div class="who-cell"><img class="cav" src="assets/avatars/${r.img}.jpg" alt=""><span><b>${esc(r.n)}</b><small>${r.a}</small></span></div></td><td class="hide-sm">${esc(r.dx)}</td><td style="white-space:nowrap">${esc(r.next)}</td><td>${r.flag?'<span class="flag"></span>':''}${esc(r.trend)}</td></tr>`).join('')}</tbody></table></div></div>`;
   if(!s.share){el.innerHTML=h+`<div class="cpanel paused"><h3>${esc(p.full)}: sharing paused</h3><p class="sub" style="margin:0">${esc(CG())} has paused sharing Lulu summaries with the care team. Nothing from this week is shown until she turns it back on in her app.</p></div>`;return}
   const all=[...PAST,{l:'This week',d:W.t}];
   const max=Math.max(...all.map(w=>w.d.reduce((a,b)=>a+b,0)));
@@ -793,7 +796,7 @@ function renderClin(){
     `Mood check-ins: ${store.moods.concat(['Today: '+store.mood]).join(', ')}.`,
     `${help} requests for ${CG()}'s help through Lulu this week.`+(store.alerts?` ${store.alerts} help alert${store.alerts>1?'s':''} today.`:'')];
   h+=`<div class="cgrid"><div class="ccol">
-    <div class="cpanel"><div class="phead"><h3>${esc(p.full)}, ${p.age}</h3><p>Caregiver: ${esc(CG())} Thompson (daughter) · shared by ${esc(CG())}, consent on file</p></div>
+    <div class="cpanel"><div class="phead"><h3 class="who-cell"><img class="cav" style="width:40px;height:40px" src="assets/avatars/mary.jpg" alt="">${esc(p.full)}, ${p.age}</h3><p>Caregiver: ${esc(CG())} Thompson (daughter) · shared by ${esc(CG())}, consent on file</p></div>
       <div class="kpis"><div><b>${pct}%</b><span>Routines completed with Lulu</span></div><div><b class="word">${esc(typical(W.t))}</b><span>Most common level of help</span></div><div><b>${help}</b><span>Requests for family help</span></div><div><b>${eng}/7</b><span>Days with music or reminiscence</span></div></div></div>
     <div class="cpanel"><h3>Step-by-step help is rising, mostly before appointments</h3><p class="sub">Level of help Mary asked for across all routines, last 4 weeks</p>
       ${all.map(w=>{const tot=w.d.reduce((a,b)=>a+b,0);return `<div class="wk"><span>${esc(w.l)}</span><div class="stack" style="width:${tot/max*100}%">${w.d.map((v,i)=>v?`<span style="width:${v/tot*100}%;background:${LV[i].c}" title="${LV[i].n}: ${v}">${v>2?v:''}</span>`:'').join('')}</div><output>${tot}</output></div>`}).join('')}

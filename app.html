@@ -7,36 +7,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@600&display=swap" rel="stylesheet">
 <style>
-/* VOICE product showcase: polished, current iOS health-app look for a caregiver
-   IDEA Lulu Care as if shipped next to Apple Health: metric chips, gauges, plain-language insight, glass tab bar
-   PICTURE a row of iPhones, each a live screen you can tap through
+/* VOICE product showcase: a polished caregiver app in the current iOS health-app style
+   IDEA Lulu Care: Monitor (Today), Personalize (Routines), Connect (Family), plus Insights
+   PICTURE a row of live iPhones; the routine builder adds a photo and previews it on Lulu's screen
    COLOUR coral-to-ice gradient stage from Lulu's red body and OLED screen; level colours green, blue, amber, violet
    TYPE system SF (Inter fallback) in the phones; Fredoka only for the Lulu wordmark
-   LAYOUT laptop: title band, phones in a snap row; phone: one phone per screen, swipe */
+   LAYOUT laptop: title band, phones in a snap row with captions; phone: one phone per screen, swipe */
 :root{--brand:#e5483a;--ice:#8ff0ff;--l0:#2f9e6b;--l1:#3b82c4;--l2:#d99a1e;--l3:#8a5cc4;--ink:#1c1c1e;--mut:#8a8a8e}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:#fff;background:#d9566f;background:linear-gradient(120deg,#f05a6a 0%,#d8608f 35%,#8f86d8 70%,#5aa9f0 100%);min-height:100svh;overflow-x:clip}
 .top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding:clamp(24px,4vw,44px) max(5vw,16px,env(safe-area-inset-right,0px)) 8px max(5vw,16px,env(safe-area-inset-left,0px))}
 .top h1{margin:0;font:600 clamp(34px,4.6vw,52px)/1.05 Fredoka,Inter,sans-serif;letter-spacing:-.01em}
-.top p{margin:6px 0 0;max-width:54ch;font-size:17px;color:rgba(255,255,255,.9)}
-.ctl{display:flex;gap:8px;align-items:center}
-.ctl a,.ctl button{font:600 15px/1 inherit;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:11px 16px;text-decoration:none;cursor:pointer;backdrop-filter:blur(10px)}
-.ctl button{width:44px;height:44px;padding:0;font-size:20px}
+.top p{margin:6px 0 0;max-width:60ch;font-size:17px;color:rgba(255,255,255,.92)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl a,.ctl button{font:600 15px/1 inherit;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:12px 16px;text-decoration:none;cursor:pointer;backdrop-filter:blur(10px)}
+.ctl button.ar{width:44px;height:44px;padding:0;font-size:20px}
+.ctl button.play{background:#fff;color:#c8392b;border-color:#fff}
 .rail{display:flex;gap:clamp(18px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:24px max(5vw,16px) 28px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.slot{flex:none;scroll-snap-align:center;display:grid;justify-items:center;gap:14px}
-.cap{margin:0;font-weight:700;font-size:15px;color:rgba(255,255,255,.95)}
+.slot{flex:none;scroll-snap-align:center;display:grid;justify-items:center;gap:12px}
+.cap{margin:0;text-align:center;color:rgba(255,255,255,.96)}
+.cap b{display:block;font-size:18px;font-weight:700}
+.cap span{font-size:14px;color:rgba(255,255,255,.85)}
 .foot{margin:0;padding:0 max(5vw,16px) 32px;font-size:14px;color:rgba(255,255,255,.85)}
 /* phone */
 .iphone{width:min(340px,86vw);aspect-ratio:340/736;border-radius:58px;padding:11px;background:linear-gradient(140deg,#e7e8eb,#9a9ca2 30%,#f1f2f4 55%,#7e8086 80%,#d5d6da);box-shadow:inset 0 0 0 1.5px #3a3b3f,0 50px 80px -40px rgba(40,0,50,.55),0 10px 30px rgba(40,0,50,.18);color:var(--ink)}
 .screen{position:relative;height:100%;border-radius:48px;overflow:hidden;background:#f2f2f7;box-shadow:0 0 0 3px #0b0b0c;color-scheme:light}
-.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:98px;height:29px;border-radius:20px;background:#000;z-index:4}
-.sbar{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px;font-weight:600;font-size:15px;z-index:3;letter-spacing:-.01em}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:98px;height:29px;border-radius:20px;background:#000;z-index:8}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px;font-weight:600;font-size:15px;z-index:7;letter-spacing:-.01em}
 .sbar svg{width:66px;height:13px}
 .sc{position:absolute;inset:0;overflow-y:auto;padding:58px 16px 112px;scrollbar-width:none}
 .sc::-webkit-scrollbar{display:none}
 .wash{position:absolute;inset:0 0 auto 0;height:300px;background:radial-gradient(120% 90% at 0% 0%,#ffb9ae 0%,rgba(255,185,174,0) 60%),radial-gradient(110% 80% at 100% 0%,#b8efff 0%,rgba(184,239,255,0) 60%);pointer-events:none}
+.av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #fff;background:#ddd}
+.av.s{width:30px;height:30px;box-shadow:none}
+.av.l{width:44px;height:44px;box-shadow:none}
 /* chips */
 .chips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -50,29 +56,117 @@ body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-
 .big{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:14px 0 8px}
 .lead{font-size:17px;color:#8a8a8e;line-height:1.35;margin:0 0 18px;letter-spacing:-.01em}
 .h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:22px 0 10px}
-.title{display:flex;justify-content:space-between;align-items:end;margin:6px 0 14px}
-.title h2{margin:0;font-size:34px;font-weight:700;letter-spacing:-.03em}
-.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#f37a6e,#e5483a);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 0 0 2px #fff}
-.sech{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px}
+.title{display:flex;justify-content:space-between;align-items:end;margin:6px 0 12px;gap:10px}
+.title h2{margin:0;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.title small{display:block;font-size:13px;font-weight:600;color:#8a8a8e;margin-bottom:2px}
+.back{font-size:17px;color:var(--brand);margin:4px 0 2px;display:flex;align-items:center;gap:2px}
+.back svg{width:14px;height:14px;transform:scaleX(-1)}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin:16px 4px 8px}
 .sech b{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .sech span{font-size:16px;color:var(--brand)}
+.glabel{font-size:13px;color:#6e6e73;margin:16px 16px 6px}
 /* cards */
 .card{background:#fff;border-radius:16px;padding:13px 15px;margin-bottom:10px;position:relative}
 .chd{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;letter-spacing:-.01em}
 .chd svg{width:18px;height:18px;flex:none}
 .chd time{margin-left:auto;color:#8e8e93;font-weight:400;font-size:14px;display:flex;align-items:center;gap:3px}
 .chd time svg{width:12px;height:12px}
-.cbody{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin-top:12px}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin-top:10px}
 .cbody b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .cbody span{font-size:14px;color:#8a8a8e}
-.trip{display:grid;grid-template-columns:repeat(3,auto);gap:0;margin-top:12px}
-.trip div{padding:0 12px;border-left:1px solid #e5e5ea}
-.trip div:first-child{padding-left:0;border-left:0}
-.trip small{display:block;font-size:14px;font-weight:600}
-.trip b{font-size:20px;font-weight:700;letter-spacing:-.02em}
-.trip em{font-style:normal;font-size:14px;color:#8a8a8e;font-weight:600;margin-left:2px}
-.glass{background:rgba(255,255,255,.6);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
-/* gauge screen */
+.btns{display:flex;gap:8px;margin-top:12px}
+.pb{flex:1;border:0;border-radius:999px;padding:10px 12px;font:600 15px/1 inherit;cursor:pointer;background:var(--brand);color:#fff}
+.pb.t{background:#fdeceb;color:#c8392b}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.quick button{border:0;background:#fff;border-radius:14px;padding:11px 4px 9px;display:grid;justify-items:center;gap:5px;font:600 13px/1 inherit;color:var(--brand);cursor:pointer}
+.quick svg{width:22px;height:22px}
+.status{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.72);border-radius:16px;padding:10px 12px;margin-bottom:10px;font-size:13px;color:#6e6e73}
+.status b{color:var(--ink);font-size:15px;font-weight:600;display:block}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#34c759;display:inline-block;margin-right:4px}
+.status .bat{margin-left:auto;display:flex;align-items:center;gap:4px;font-weight:600;color:#1c1c1e;white-space:nowrap}
+.status .bat svg{width:26px;height:13px}
+.lulu{width:40px;height:40px;border-radius:11px;background:var(--brand);display:grid;place-items:center;flex:none}
+.lulu svg{width:30px;height:18px}
+/* list rows */
+.lr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:.5px solid #e5e5ea;font-size:15px}
+.lr:first-of-type{border-top:0}
+.lr svg{width:22px;height:22px}
+.lr b{display:block;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.lr small{display:block;color:#8a8a8e;font-size:13px;line-height:1.3}
+.st{font-size:13px;font-weight:600;white-space:nowrap;text-align:right}
+.fine{font-size:12px;color:#8a8a8e;line-height:1.4;margin:8px 0 0;padding-top:8px;border-top:.5px solid #e5e5ea}
+/* grouped settings */
+.grp{background:#fff;border-radius:14px;overflow:hidden;margin-bottom:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 14px;border-top:.5px solid #e5e5ea;font-size:15px}
+.row:first-child{border-top:0}
+.row .v{color:#8a8a8e;display:flex;align-items:center;gap:3px;font-size:15px;text-align:right}
+.row .v svg{width:12px;height:12px;flex:none}
+.row small{display:block;color:#8a8a8e;font-size:12px}
+.lvl{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:#eeeef0;border-radius:10px;padding:3px}
+.lvl button{border:0;background:none;border-radius:8px;padding:8px 4px;font:600 12px/1.15 inherit;letter-spacing:-.02em;color:#3a3a3c;cursor:pointer}
+.lvl button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.lvl i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.say{background:#111214;color:#e9fbff;border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.35;margin-top:8px}
+.say small{display:block;color:#8ff0ff;font-size:12px;font-weight:700;margin-bottom:2px}
+.steps{counter-reset:s}
+.steps .row{grid-template-columns:24px minmax(0,1fr)}
+.steps .row::before{counter-increment:s;content:counter(s);width:22px;height:22px;border-radius:50%;background:#fdeceb;color:#c8392b;font-size:12px;font-weight:700;display:grid;place-items:center}
+.photo-slot{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px}
+.addph{width:76px;height:76px;border-radius:12px;border:2px dashed #c7c7cc;background:#f7f7f8;display:grid;place-items:center;color:var(--brand);cursor:pointer;padding:0}
+.addph svg{width:28px;height:28px}
+.ph{width:76px;height:76px;border-radius:12px;overflow:hidden;display:block}
+.ph svg{width:100%;height:100%;display:block}
+.photo-slot b{display:block;font-size:15px;font-weight:600}
+.photo-slot small{display:block;color:#8a8a8e;font-size:13px;line-height:1.3}
+.prev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.oled{width:128px;height:64px;padding:6px;border-radius:12px;background:var(--brand);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.oled canvas{width:116px;height:52px;display:block;border-radius:6px;background:#000;image-rendering:pixelated}
+.prev b{font-size:15px;font-weight:600;display:block}
+.prev small{font-size:13px;color:#8a8a8e;display:block;line-height:1.3}
+.toast{position:absolute;left:50%;top:58px;transform:translate(-50%,-140%);background:rgba(28,28,30,.92);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;white-space:nowrap;z-index:9;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s;display:flex;gap:6px;align-items:center;opacity:0;visibility:hidden}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast svg{width:16px;height:16px}
+/* photo picker sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;height:62%;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);z-index:9;display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.sheet .grab{width:36px;height:5px;border-radius:3px;background:#d1d1d6;margin:6px auto 2px}
+.sheet header{display:flex;justify-content:space-between;align-items:center;padding:6px 16px 10px;font-size:16px}
+.sheet header b{font-weight:600}
+.sheet header button{border:0;background:none;font:inherit;color:var(--brand);cursor:pointer}
+.sheet header button.add{font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;overflow:auto;padding:0 0 20px}
+.pgrid button{border:0;padding:0;aspect-ratio:1;position:relative;cursor:pointer;background:#eee}
+.pgrid svg{width:100%;height:100%;display:block}
+.pgrid button[aria-pressed=true]::after{content:"";position:absolute;right:6px;bottom:6px;width:20px;height:20px;border-radius:50%;background:#0a84ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:0 0 0 2px #fff}
+/* family */
+.lib{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.mem{background:#fff;border-radius:14px;overflow:hidden}
+.mem .img{aspect-ratio:4/3}
+.mem .img svg{width:100%;height:100%;display:block}
+.mem div.t{padding:7px 10px 9px}
+.mem b{display:block;font-size:13px;font-weight:600;line-height:1.25}
+.mem small{display:flex;align-items:center;gap:5px;color:#8a8a8e;font-size:12px;margin-top:3px}
+.mem small img{width:16px;height:16px;border-radius:50%}
+.vm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:.5px solid #e5e5ea}
+.vm:first-of-type{border-top:0}
+.vm b{font-size:15px;font-weight:600;display:block}
+.vm svg.wave{width:100%;height:18px;display:block;margin-top:3px}
+.vm .pl{width:32px;height:32px;border-radius:50%;background:#fdeceb;border:0;display:grid;place-items:center;color:var(--brand);cursor:pointer}
+.vm .pl svg{width:14px;height:14px}
+.person{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:.5px solid #e5e5ea}
+.person:first-of-type{border-top:0}
+.person b{display:block;font-size:16px;font-weight:600}
+.person small{color:#8a8a8e;font-size:13px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;background:#fdeceb;color:#c0392b;white-space:nowrap}
+.tag.ice{background:#e1f8fb;color:#0e6774}
+.tag.grey{background:#efeff2;color:#6e6e73}
+.sw{width:50px;height:30px;border-radius:999px;background:#34c759;position:relative;border:0;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:22px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .15s}
+.sw[aria-pressed=false]{background:#e5e5ea}
+.sw[aria-pressed=false]::after{left:2px}
+.linkrow{color:var(--brand)}
+.disc{font-size:12px;color:#8a8a8e;margin:12px 4px 0;line-height:1.4}
+/* insights */
 .gauge{display:block;width:100%;height:auto;margin:8px 0 0}
 .checks{display:flex;justify-content:center;gap:22px;margin:0 0 6px;color:#9a9aa0}
 .checks span{display:flex;align-items:center;gap:6px}
@@ -83,13 +177,11 @@ body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-
 .rl small svg{width:16px;height:16px}
 .rl small.warn{color:#d1851a}
 .rl b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
-/* stages */
 .stage-grid{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 14px;align-items:center;margin-top:10px;padding-top:12px;border-top:.5px solid #e5e5ea}
 .stage-grid .lab{font-size:15px;font-weight:600}
 .stage-grid .val{font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .stage-grid svg{grid-column:3;grid-row:1/span 4;width:100%;height:96px}
 .note{font-size:15px;line-height:1.4;margin:12px 0 0;padding-top:12px;border-top:.5px solid #e5e5ea}
-/* heart */
 .heart{position:relative;display:grid;place-items:center;margin:6px 0 4px}
 .heart svg{width:86%;height:auto;filter:drop-shadow(0 18px 40px rgba(229,72,58,.45))}
 .heart .n{position:absolute;top:28%;text-align:center}
@@ -99,106 +191,147 @@ body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-
 .mini2 small{display:flex;align-items:center;gap:2px;color:var(--brand);font-size:15px;font-weight:600}
 .mini2 b{font-size:22px;font-weight:700;letter-spacing:-.02em}
 .mini2 em{font-style:normal;font-size:14px;color:#8a8a8e;font-weight:600}
-/* circle */
-.person{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:.5px solid #e5e5ea}
-.person:first-child{border-top:0}
-.pa{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
-.person b{display:block;font-size:16px;font-weight:600}
-.person small{color:#8a8a8e;font-size:13px}
-.tag{font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;background:#fdeceb;color:#c0392b;white-space:nowrap}
-.tag.ice{background:#e1f8fb;color:#0e6774}
-.tag.grey{background:#efeff2;color:#6e6e73}
-.tgl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:.5px solid #e5e5ea;font-size:15px}
-.tgl:first-child{border-top:0}
-.tgl small{display:block;color:#8a8a8e;font-size:13px}
-.sw{width:50px;height:30px;border-radius:999px;background:#34c759;position:relative;border:0;cursor:pointer}
-.sw::after{content:"";position:absolute;top:2px;left:22px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .15s}
-.sw[aria-pressed=false]{background:#e5e5ea}
-.sw[aria-pressed=false]::after{left:2px}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font:600 16px/1 inherit;color:var(--brand);background:#fff;margin-top:4px;cursor:pointer}
-.disc{font-size:12px;color:#8a8a8e;margin:14px 2px 0;line-height:1.4}
 /* tab bar */
-.tabs{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.12);z-index:5}
-.tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 14px;border-radius:999px;font:600 11px/1.1 inherit;color:#1c1c1e;cursor:pointer;min-width:74px}
-.tabs svg{width:24px;height:24px}
+.tabs{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:0;padding:5px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.12);z-index:6}
+.tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 10px;border-radius:999px;font:600 11px/1.1 inherit;color:#1c1c1e;cursor:pointer;min-width:66px}
+.tabs svg{width:23px;height:23px}
 .tabs button[aria-current=true]{background:rgba(229,72,58,.12);color:var(--brand)}
-.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:#111;z-index:6}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:#111;z-index:10}
+.tap{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(120,120,128,.45);box-shadow:0 0 0 2px rgba(255,255,255,.7);pointer-events:none;z-index:20;transform:scale(.4);opacity:0;transition:transform .25s,opacity .25s}
+.tap.on{transform:scale(1);opacity:1}
 .fade{animation:fade .25s ease}
 @keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.sheet,.toast{transition:none}}
 @media(max-width:600px){.ctl .tx{display:none}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div><h1>Lulu Care</h1><p>The caregiver app for Lulu, shown on five screens. Tap the chips and tabs on any phone to move around. Sample data for Mary and her daughter Sarah.</p></div>
-  <div class="ctl"><a href="index.html">← <span class="tx">Back to Lulu</span></a><button id="prev" aria-label="Previous phone">‹</button><button id="next" aria-label="Next phone">›</button></div>
+  <div><h1>Lulu Care</h1><p>The caregiver app for Lulu. Monitor the day, personalize routines and connect the family. Tap the chips and tabs on any phone, or play the photo demo.</p></div>
+  <div class="ctl"><a href="index.html">← <span class="tx">Back to Lulu</span></a><button class="play" id="demo">▶ Photo demo</button><button class="ar" id="prev" aria-label="Previous phone">‹</button><button class="ar" id="next" aria-label="Next phone">›</button></div>
 </header>
 <div class="rail" id="rail"></div>
-<p class="foot">Concept mockups. Mary, Sarah and all figures are fictional. Insights describe how Mary uses Lulu, not a clinical assessment.</p>
+<p class="foot">Concept mockups. Mary, Sarah, the care team and all figures are fictional. Insights describe how Mary uses Lulu, not a clinical assessment.</p>
 
 <script>
 {
 const $=s=>document.querySelector(s);
 const C={l0:'#2f9e6b',l1:'#3b82c4',l2:'#d99a1e',l3:'#8a5cc4',brand:'#e5483a',teal:'#14a0a8',blue:'#2f80ed'};
-const LV=[['Independent',C.l0],['Supported',C.l1],['Guided',C.l2],['Assisted',C.l3]];
+const LV=[['Independent',C.l0,'Reminder'],['Supported',C.l1,'Hint'],['Guided',C.l2,'Steps'],['Assisted',C.l3,'Sarah joins']];
+const A=n=>`assets/avatars/${n}.jpg`;
+const av=(n,cls='',alt='')=>`<img class="av ${cls}" src="${A(n)}" alt="${alt}">`;
 const I={
   heart:'<path d="M12 20.5s-7.5-4.6-9.6-9.4A5.3 5.3 0 0 1 12 5.6a5.3 5.3 0 0 1 9.6 5.5c-2.1 4.8-9.6 9.4-9.6 9.4z" fill="currentColor"/>',
+  home:'<path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>',
   spark:'<path d="M12 2.5l2.4 6.1 6.1 2.4-6.1 2.4L12 19.5l-2.4-6.1L3.5 11l6.1-2.4z" fill="currentColor"/>',
   people:'<circle cx="9" cy="8" r="3.4" fill="currentColor"/><circle cx="17" cy="9" r="2.6" fill="currentColor"/><path d="M2.5 19c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5zM15 13.8c2.8-.4 5.6 1 6.4 4.7h-4.6" fill="currentColor"/>',
   list:'<path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/>',
   robot:'<rect x="3" y="7" width="18" height="13" rx="4" fill="currentColor"/><rect x="7" y="11" width="3.4" height="3.4" rx="1" fill="#fff"/><rect x="13.6" y="11" width="3.4" height="3.4" rx="1" fill="#fff"/><path d="M12 7V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-  pills:'<rect x="2.5" y="9" width="11" height="6" rx="3" transform="rotate(-35 8 12)" fill="currentColor"/><circle cx="17" cy="15.5" r="4.5" fill="currentColor"/>',
   face:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14.5q3.5 3 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/>',
-  steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="12" r="2.2" fill="currentColor"/>',
-  check:'<circle cx="12" cy="12" r="10" fill="#2f80ed"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 19.5a2.2 2.2 0 0 0 4 0" fill="currentColor"/>',
+  phone:'<path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/>',
+  chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.7A8.5 8.5 0 1 1 21 11.5z" fill="currentColor"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  check:'<circle cx="12" cy="12" r="10" fill="#34c759"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  bcheck:'<circle cx="12" cy="12" r="10" fill="#2f80ed"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  ack:'<circle cx="12" cy="12" r="9" fill="none" stroke="#aeaeb2" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#aeaeb2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  later:'<circle cx="12" cy="12" r="10" fill="#ff9f0a"/><path d="M12 7v5.2l3.2 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  up:'<circle cx="12" cy="12" r="9" fill="none" stroke="#0a84ff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#0a84ff"/>',
+  engage:'<circle cx="12" cy="12" r="10" fill="#8a5cc4"/><path d="M9.5 8.5v7l6-3.5z" fill="#fff"/>',
+  hand:'<circle cx="12" cy="12" r="10" fill="#e5483a"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
   dot:'<circle cx="12" cy="12" r="10" fill="#f0a30a"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>',
+  plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
   chev:'<path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
-  chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.7A8.5 8.5 0 1 1 21 11.5z" fill="currentColor"/>'
+  steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="12" r="2.2" fill="currentColor"/>',
+  photo:'<rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
 };
 const ic=(k,c,extra='')=>`<svg viewBox="0 0 24 24" style="color:${c||'currentColor'}" ${extra} aria-hidden="true">${I[k]}</svg>`;
 const chev=`<svg viewBox="0 0 24 24" aria-hidden="true">${I.chev}</svg>`;
 const chd=(k,label,c,right)=>`<div class="chd" style="color:${c}">${ic(k,c)}${label}${right?`<time>${right}${chev}</time>`:''}</div>`;
-/* small ring for chips: pct 0..1 */
-function ring(p,color,size=26,w=4,label=''){const r=(size-w)/2,cx=size/2,L=2*Math.PI*r;return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#e8e8ed" stroke-width="${w}"/><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L*p} ${L}" transform="rotate(-90 ${cx} ${cx})"/>${label?`<text x="${cx}" y="${cx+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1c1e">${label}</text>`:''}</svg>`}
-/* segmented score ring, like a sleep score */
+const eyes=`<svg viewBox="0 0 30 18" aria-hidden="true"><rect x="5" y="4" width="8" height="7" rx="2.2" fill="#c9f6ff"/><rect x="17" y="4" width="8" height="7" rx="2.2" fill="#c9f6ff"/><path d="M12 14q3 2 6 0" stroke="#c9f6ff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+
+/* illustrated "photos" for the memory library and picker */
+const PH={
+ window:`<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#f3e3cf"/><rect x="18" y="10" width="84" height="70" rx="3" fill="#fff"/><rect x="23" y="15" width="35" height="60" fill="#b9e1fb"/><rect x="62" y="15" width="35" height="60" fill="#b9e1fb"/><circle cx="84" cy="30" r="7" fill="#fff4b8"/><path d="M23 62q12-8 24-2t26 0t24-4v19H23z" fill="#a8d88c" opacity=".8"/><rect x="10" y="80" width="100" height="8" rx="2" fill="#c99a6b"/><rect x="10" y="88" width="100" height="32" fill="#e8d3bb"/><path d="M28 80l3-14h12l3 14z" fill="#d9734e"/><path d="M37 66c-8-6-9-15-3-20 1 8 4 11 3 20zm0 0c6-7 14-8 18-4-7 1-11 2-18 4z" fill="#3f9e6b"/><rect x="62" y="62" width="24" height="18" rx="4" fill="#2f9e6b"/><path d="M86 66l14-9" stroke="#2f9e6b" stroke-width="4" stroke-linecap="round"/><path d="M66 62q8-14 16 0" fill="none" stroke="#257d55" stroke-width="3.5"/><path d="M99 55l4-3" stroke="#257d55" stroke-width="4" stroke-linecap="round"/></svg>`,
+ beach:`<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb48a"/><stop offset="1" stop-color="#ff7f9b"/></linearGradient></defs><rect width="120" height="70" fill="url(#bs)"/><circle cx="60" cy="62" r="16" fill="#ffe08a"/><rect y="62" width="120" height="22" fill="#3d8fd6"/><path d="M0 70q15-4 30 0t30 0t30 0t30 0" stroke="#9cd2ff" stroke-width="2" fill="none"/><rect y="84" width="120" height="36" fill="#f4d7a6"/><circle cx="44" cy="80" r="5" fill="#5a3a2e"/><rect x="39" y="85" width="10" height="18" rx="4" fill="#e5483a"/><circle cx="62" cy="83" r="4" fill="#7a4a2e"/><rect x="58" y="87" width="8" height="14" rx="3" fill="#2f80ed"/><path d="M68 94l5-4" stroke="#f0c" stroke-width="0"/><path d="M50 96l7-2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+ cat:`<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#efe6da"/><rect x="18" y="28" width="84" height="66" rx="14" fill="#3b6fb6"/><rect x="10" y="58" width="100" height="38" rx="12" fill="#4a83cf"/><rect x="22" y="96" width="8" height="16" fill="#7a5a3a"/><rect x="90" y="96" width="8" height="16" fill="#7a5a3a"/><ellipse cx="60" cy="62" rx="28" ry="15" fill="#f0a04b"/><circle cx="82" cy="54" r="10" fill="#f0a04b"/><path d="M76 46l3-8 4 7zM86 45l4-7 2 9z" fill="#f0a04b"/><path d="M78 56q2 1.5 4 0M84 56q2 1.5 4 0" stroke="#5a3a1e" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M36 66q-10 2-8 10" stroke="#f0a04b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M48 58q4 4 0 8M58 56q4 4 0 8" stroke="#d9822e" stroke-width="2" fill="none"/></svg>`,
+ roses:`<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#9fd08a"/><rect y="78" width="120" height="42" fill="#6fae5c"/>${[[22,40],[52,30],[84,44],[36,66],[70,62],[100,70],[16,86],[56,90],[92,96]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${9+i%3*2}" fill="${i%2?'#ffd34d':'#ffe680'}"/><circle cx="${x}" cy="${y}" r="${3+i%3}" fill="#e8a800"/>`).join('')}</svg>`,
+ grad:`<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#c9d9f2"/><rect y="90" width="120" height="30" fill="#7fa86a"/><path d="M34 120l8-44h36l8 44z" fill="#2457a8"/><circle cx="60" cy="58" r="15" fill="#f2c7a5"/><path d="M45 52q15-14 30 0" fill="#2a1d18"/><path d="M38 44l22-9 22 9-22 9z" fill="#1c2a44"/><path d="M78 45v10" stroke="#f0c040" stroke-width="2"/><path d="M54 62q6 4 12 0" stroke="#7a3a2a" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="52" y="82" width="16" height="6" rx="2" fill="#fff"/></svg>`,
+ dinner:`<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#f6d9b8"/><rect x="0" y="0" width="120" height="44" fill="#e9b98a"/><circle cx="96" cy="18" r="8" fill="#fff2c4"/><ellipse cx="60" cy="86" rx="58" ry="30" fill="#fff"/>${[[30,80],[60,74],[90,80],[45,98],[76,98]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#f2f2f2" stroke="#ddd"/><circle cx="${x}" cy="${y}" r="5" fill="${['#e5483a','#5aa05a','#f0a04b','#8a5cc4','#e5483a'][x%5]}"/>`).join('')}<rect x="56" y="84" width="8" height="14" rx="2" fill="#e8c35a"/><circle cx="20" cy="50" r="9" fill="#7a4a2e"/><circle cx="100" cy="50" r="9" fill="#3a2a1e"/><circle cx="60" cy="44" r="9" fill="#c98a5a"/></svg>`
+};
+const phImg=k=>PH[k];
+
+/* small charts reused from the insights screens */
+function ring(p,color,size=26,w=4){const r=(size-w)/2,cx=size/2,L=2*Math.PI*r;return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#e8e8ed" stroke-width="${w}"/><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L*p} ${L}" transform="rotate(-90 ${cx} ${cx})"/></svg>`}
 function segRing(parts,center,size=120){const w=14,r=(size-w)/2-2,cx=size/2,L=2*Math.PI*r,tot=parts.reduce((a,b)=>a+b[0],0),gap=6;let off=0;
   const segs=parts.filter(p=>p[0]).map(([v,c])=>{const len=Math.max(0,L*v/tot-gap);const s=`<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len} ${L}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cx})"/>`;off+=L*v/tot;return s}).join('');
   return `<svg viewBox="0 0 ${size} ${size}" style="width:${size}px;height:${size}px" aria-hidden="true"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#f0f0f3" stroke-width="${w}"/>${segs}<text x="${cx}" y="${cx+10}" text-anchor="middle" font-size="30" font-weight="800" fill="#1c1c1e" letter-spacing="-1">${center}</text></svg>`}
-/* triple activity-style rings */
-function triRing(vals){const size=64,cols=[C.l0,C.l1,C.l2];return `<svg viewBox="0 0 ${size} ${size}" style="width:58px;height:58px" aria-hidden="true"><rect width="64" height="64" rx="32" fill="#111"/>${vals.map((p,i)=>{const r=27-i*8.5,L=2*Math.PI*r;return `<circle cx="32" cy="32" r="${r}" fill="none" stroke="${cols[i]}" stroke-opacity=".25" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${cols[i]}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L*p} ${L}" transform="rotate(-90 32 32)"/>`}).join('')}</svg>`}
-/* big semicircle gauge, value 0..1 */
 function gauge(v,num){const cx=150,cy=150,r=112,a0=Math.PI*1.15,a1=-Math.PI*.15,pt=a=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];const [x0,y0]=pt(a0),[x1,y1]=pt(a1),av=a0+(a1-a0)*v,[xv,yv]=pt(av),[xs,ys]=pt(av+.42);
-  return `<svg class="gauge" viewBox="0 0 300 220" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#b9d8f7"/><stop offset="1" stop-color="#8dc0f2"/></linearGradient></defs>
-  <path d="M${x0} ${y0}A${r} ${r} 0 1 1 ${x1} ${y1}" fill="none" stroke="#e3e3e8" stroke-width="34" stroke-linecap="round"/>
-  <path d="M${xs} ${ys}A${r} ${r} 0 0 1 ${xv} ${yv}" fill="none" stroke="url(#gg)" stroke-width="34" stroke-linecap="round" opacity=".75"/>
-  <circle cx="${xv}" cy="${yv}" r="13" fill="#2f80ed"/>
-  <text x="150" y="172" text-anchor="middle" font-size="96" font-weight="700" fill="#2f80ed" letter-spacing="-4">${num}</text></svg>`}
-/* daily timeline of routines by help level, like sleep stages */
+  return `<svg class="gauge" viewBox="0 0 300 220" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#b9d8f7"/><stop offset="1" stop-color="#8dc0f2"/></linearGradient></defs><path d="M${x0} ${y0}A${r} ${r} 0 1 1 ${x1} ${y1}" fill="none" stroke="#e3e3e8" stroke-width="34" stroke-linecap="round"/><path d="M${xs} ${ys}A${r} ${r} 0 0 1 ${xv} ${yv}" fill="none" stroke="url(#gg)" stroke-width="34" stroke-linecap="round" opacity=".75"/><circle cx="${xv}" cy="${yv}" r="13" fill="#2f80ed"/><text x="150" y="172" text-anchor="middle" font-size="96" font-weight="700" fill="#2f80ed" letter-spacing="-4">${num}</text></svg>`}
 const DAY=[[8,1],[9,0],[11,0],[12.5,1],[13,2],[14,0],[15.2,3]];
-function stages(){const W=160,H=96,x=h=>(h-7)/(21-7)*W,rowY=i=>6+i*24;
-  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
+function stages(){const W=160,H=96,x=h=>(h-7)/(21-7)*W,rowY=i=>6+i*24;let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
   for(let i=0;i<4;i++)s+=`<line x1="0" x2="${W}" y1="${rowY(i)+7}" y2="${rowY(i)+7}" stroke="#ececf0" stroke-dasharray="2 3"/>`;
-  DAY.forEach(([h,l],k)=>{const xx=x(h);s+=`<rect x="${xx}" y="${rowY(l)}" width="${l>1?11:7}" height="14" rx="2.5" fill="${LV[l][1]}"/>`;if(k){const [ph,pl]=DAY[k-1];if(pl!==l)s+=`<line x1="${xx+2}" x2="${xx+2}" y1="${rowY(Math.min(pl,l))+7}" y2="${rowY(Math.max(pl,l))+7}" stroke="${LV[l][1]}" stroke-opacity=".35" stroke-width="2"/>`}});
+  DAY.forEach(([h,l],k)=>{const xx=x(h);s+=`<rect x="${xx}" y="${rowY(l)}" width="${l>1?11:7}" height="14" rx="2.5" fill="${LV[l][1]}"/>`;if(k){const [,pl]=DAY[k-1];if(pl!==l)s+=`<line x1="${xx+2}" x2="${xx+2}" y1="${rowY(Math.min(pl,l))+7}" y2="${rowY(Math.max(pl,l))+7}" stroke="${LV[l][1]}" stroke-opacity=".35" stroke-width="2"/>`}});
   return s+'</svg>'}
-/* bars, like a heart-rate strip */
-function bars(vals,color,hi){const W=180,H=46,bw=W/vals.length;const m=Math.max(...vals);return `<svg viewBox="0 0 ${W} ${H+14}" style="width:100%;height:60px" aria-hidden="true">${vals.map((v,i)=>`<rect x="${i*bw+2}" y="${H-v/m*H}" width="${bw-4}" height="${Math.max(3,v/m*H)}" rx="2" fill="${color}" opacity="${i===hi?1:.45}"/>`).join('')}<line x1="0" x2="${W}" y1="${H+2}" y2="${H+2}" stroke="#d8d8dc"/><text x="0" y="${H+13}" font-size="8" fill="#8a8a8e">2 WEEKS AGO</text><text x="${W}" y="${H+13}" font-size="8" fill="#8a8a8e" text-anchor="end">TODAY</text></svg>`}
-const dots=`<svg viewBox="0 0 120 44" style="width:110px;height:40px" aria-hidden="true"><rect x="0" y="6" width="120" height="32" rx="5" fill="#dfeafb"/><rect x="0" y="0" width="120" height="3" rx="1.5" fill="#e8e8ed"/><rect x="0" y="41" width="120" height="3" rx="1.5" fill="#e8e8ed"/>${[[12,26],[30,16],[50,22],[70,14],[88,24],[106,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="#2f80ed" stroke-width="2.2"/>`).join('')}</svg>`;
-const blob=`<svg viewBox="0 0 80 80" style="width:66px;height:66px" aria-hidden="true"><defs><radialGradient id="bl" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#f4ffb0"/><stop offset=".55" stop-color="#b9e35a"/><stop offset="1" stop-color="#7fc34a"/></radialGradient></defs><path d="M40 6c7 9 13 7 22 6-1 9 3 15 12 21-8 5-9 12-6 21-10-1-15 3-21 12-5-8-12-9-21-6 1-10-3-15-12-21 8-5 9-12 6-21 10 1 15-3 20-12z" fill="url(#bl)" opacity=".9"/><circle cx="40" cy="40" r="7" fill="#fff" opacity=".7"/></svg>`;
-const eyes=`<svg viewBox="0 0 70 40" style="width:70px;height:40px" aria-hidden="true"><rect width="70" height="40" rx="9" fill="#0a0b0e"/><rect x="15" y="11" width="15" height="13" rx="4" fill="#c9f6ff"/><rect x="40" y="11" width="15" height="13" rx="4" fill="#c9f6ff"/><path d="M29 30q6 4 12 0" stroke="#c9f6ff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+function bars(vals,color,hi){const W=180,H=46,bw=W/vals.length,m=Math.max(...vals);return `<svg viewBox="0 0 ${W} ${H+14}" style="width:100%;height:60px" aria-hidden="true">${vals.map((v,i)=>`<rect x="${i*bw+2}" y="${H-v/m*H}" width="${bw-4}" height="${Math.max(3,v/m*H)}" rx="2" fill="${color}" opacity="${i===hi?1:.45}"/>`).join('')}<line x1="0" x2="${W}" y1="${H+2}" y2="${H+2}" stroke="#d8d8dc"/><text x="0" y="${H+13}" font-size="8" fill="#8a8a8e">2 WEEKS AGO</text><text x="${W}" y="${H+13}" font-size="8" fill="#8a8a8e" text-anchor="end">TODAY</text></svg>`}
+const dots=`<svg viewBox="0 0 120 44" style="width:110px;height:40px" aria-hidden="true"><rect x="0" y="6" width="120" height="32" rx="5" fill="#dfeafb"/>${[[12,26],[30,16],[50,22],[70,14],[88,24],[106,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="#2f80ed" stroke-width="2.2"/>`).join('')}</svg>`;
+const blob=`<svg viewBox="0 0 80 80" style="width:66px;height:66px" aria-hidden="true"><defs><radialGradient id="bl" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#f4ffb0"/><stop offset=".55" stop-color="#b9e35a"/><stop offset="1" stop-color="#7fc34a"/></radialGradient></defs><path d="M40 6c7 9 13 7 22 6-1 9 3 15 12 21-8 5-9 12-6 21-10-1-15 3-21 12-5-8-12-9-21-6 1-10-3-15-12-21 8-5 9-12 6-21 10 1 15-3 20-12z" fill="url(#bl)" opacity=".9"/></svg>`;
+const wave=n=>`<svg class="wave" viewBox="0 0 120 18" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:30},(_,i)=>{const h=4+Math.abs(Math.sin(i*1.7+n)*12);return `<rect x="${i*4}" y="${9-h/2}" width="2.2" height="${h}" rx="1" fill="#e5483a" opacity=".7"/>`}).join('')}</svg>`;
 
-/* screens */
-const CHIPS=[['independence',ring(.82,C.l0,26,4),'Independence','Steady'],['day',ring(5/6,C.blue,26,4),'Routines','5 of 6'],['mood',`<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#d8f0a8"/><circle cx="13" cy="13" r="5" fill="#8ccf4c"/></svg>`,'Mood','Content'],['connection',`<svg viewBox="0 0 24 24" style="color:${C.brand}">${I.heart}</svg>`,'Connection','4 this week']];
-const chips=on=>`<div class="chips"><button class="chip icon" data-go="summary" aria-label="Summary">${ic('heart',C.brand,'style="width:22px;height:22px;color:#e5483a"')}</button>${CHIPS.map(([k,svg,s,b])=>`<button class="chip${k===on?' on':''}" data-go="${k==='mood'?'day':k}">${svg}<span><small>${s}</small><b>${b}</b></span></button>`).join('')}</div>`;
+/* ---------- screens ---------- */
+const CHIPS=[['independence',ring(.82,C.l0),'Independence','Steady'],['day',ring(5/6,C.blue),'Routines','5 of 6'],['connection',`<svg viewBox="0 0 24 24" style="color:${C.brand}">${I.heart}</svg>`,'Connection','4 this week']];
+const chips=on=>`<div class="chips">${CHIPS.map(([k,svg,s,b])=>`<button class="chip${k===on?' on':''}" data-go="${k}">${svg}<span><small>${s}</small><b>${b}</b></span></button>`).join('')}</div>`;
 const S={
+today:()=>`<div class="title"><div><small>Saturday, December 12</small><h2>Today</h2></div>${av('sarah','','Sarah')}</div>
+  <div class="status"><span class="lulu">${eyes}</span><span><b>Mary's Lulu</b><span class="dot"></span>Connected</span><span class="bat"><svg viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#8a8a8e"/><rect x="2.5" y="2.5" width="18" height="8" rx="2" fill="#34c759"/><rect x="23.5" y="4" width="2" height="5" rx="1" fill="#8a8a8e"/></svg>100%</span></div>
+  <div class="card">${chd('bell','Needs you',C.brand,'9:32 AM')}<div class="cbody" style="grid-template-columns:auto minmax(0,1fr);align-items:center">${av('mary','l','Mary')}<div><b>Mary would like help getting ready</b><span>Asked through Lulu · sent right away</span></div></div><div class="btns"><button class="pb">Call Mary</button><button class="pb t">Message</button></div></div>
+  <div class="card">${chd('list',"Mary's day",C.l0,'5 of 6')}
+    ${[['check','Morning check-in','8:01 AM','Responded','#1f8a4c'],['ack','Breakfast reminder','8:30 AM','Acknowledged','#8a8a8e'],['later','Morning walk','9:00 AM · ask again at 9:30, as agreed','Postponed','#c97a00'],['engage','Family photo activity','10:05 AM','Engaged 12 min','#7a4fc0'],['up','Appointment with Dr. Reyes','3:00 PM · Sarah driving','Upcoming','#0a72e0'],['hand','Help getting ready','9:32 AM','1 new request','#c8392b']].map(([i,t,s,st,c])=>`<div class="lr">${ic(i)}<span><b>${t}</b><small>${s}</small></span><span class="st" style="color:${c}">${st}</span></div>`).join('')}
+    <p class="fine">Acknowledged means Mary answered the reminder. Lulu can't confirm she ate breakfast, so it's never shown as done.</p></div>
+  <div class="quick"><button>${ic('phone')}Call</button><button>${ic('chat')}Message</button><button>${ic('cal')}Plan a visit</button></div>
+  <div class="card">${chd('spark','Suggestion','#c97a00')}<div class="cbody" style="grid-template-columns:minmax(0,1fr) 64px;align-items:center"><div><b style="font-size:16px">Mary asked for help finding her appointment folder twice this week.</b><span>Add a photo of where it's kept? Ask Mary before changing her routine.</span></div><div class="ph" style="width:64px;height:64px">${phImg('window')}</div></div><div class="btns"><button class="pb t">Ask Mary first</button><button class="pb t" style="background:#f2f2f7;color:#3a3a3c">Not now</button></div></div>
+  <div class="card">${chd('chat','Recent',C.l1,'See all')}${[['mary','Listened to Frank Sinatra','10:32 AM'],['leo','Leo sent a voice message','9:50 AM'],['mary','"When is Sarah visiting?" answered','9:14 AM']].map(([a,t,s])=>`<div class="lr" style="grid-template-columns:30px minmax(0,1fr)">${av(a,'s')}<span><b style="font-weight:500">${t}</b><small>${s}</small></span></div>`).join('')}</div>
+  <p class="disc">Your daily summary arrives at 7:00 PM. Only requests for help come through right away.</p>`,
+routine:(st)=>`<div class="back">${chev}Routines</div>
+  <div class="title" style="margin-top:2px"><h2 style="font-size:30px">Water the Plants</h2></div>
+  <div class="glabel">Schedule</div>
+  <div class="grp"><div class="row">Time<span class="v">11:00 AM${chev}</span></div><div class="row">Repeat<span class="v">Every day${chev}</span></div><div class="row">Quiet hours<span class="v">9 PM to 7 AM${chev}</span></div></div>
+  <div class="glabel">How much help Lulu gives first</div>
+  <div class="grp" style="padding:10px"><div class="lvl">${LV.map(([n,c,d],i)=>`<button data-lv="${i}" aria-pressed="${st.lv===i}"><i style="background:${c}"></i>${n} <span style="font-weight:500;color:#8a8a8e">· ${d}</span></button>`).join('')}</div>
+    <div class="say"><small>Lulu will say</small>${["It's time to water your plants.","It's time to water your plants. Your watering can is by the kitchen window.","Let's water the plants together. First, find your watering can by the kitchen window.","It's time to water your plants. Would you like me to ask Sarah to help?"][st.lv]}</div></div>
+  <div class="glabel">Where things are</div>
+  <div class="grp"><div class="photo-slot">${st.photo?`<span class="ph">${phImg(st.photo)}</span><span><b>${st.photo==='window'?'Watering can, by the kitchen window':'Photo from Sarah'}</b><small>Lulu shows this when Mary asks "where is it?"</small></span>`:`<button class="addph" data-act="pick" aria-label="Add a photo">${ic('plus')}</button><span><b>Add a photo</b><small>Show Mary where the watering can is. Lulu uses it only when she asks.</small></span>`}</div></div>
+  <div class="glabel">Steps, one at a time</div>
+  <div class="grp steps">${['Find your watering can by the kitchen window','Fill it halfway at the sink','Water the plants on the windowsill','Put the can back by the window'].map(s=>`<div class="row"><span>${s}</span></div>`).join('')}</div>
+  <div class="glabel">Personal touches</div>
+  <div class="grp"><div class="row">Voice<span class="v">Sarah's recording${chev}</span></div><div class="row">Afterwards<span class="v">Play gardening songs${chev}</span></div><div class="row">Speech speed<span class="v">Gentle${chev}</span></div><div class="row">Language<span class="v">English${chev}</span></div></div>
+  <div class="glabel">If something changes</div>
+  <div class="grp"><div class="row"><span>If Mary asks for help</span><span class="v">Notify Sarah${chev}</span></div><div class="row"><span>If Mary postpones<small>Only if Mary agrees</small></span><span class="v">Ask again in 30 min${chev}</span></div></div>
+  <div class="glabel">On Mary's Lulu</div>
+  <div class="grp" style="padding:12px 14px"><div class="prev"><span class="oled"><canvas width="128" height="64" data-oled></canvas></span><span><b>${st.photo?'Photo ready':'Eyes only'}</b><small>${st.photo?'Shows when Mary asks "where is it?" during this routine.':'Add a photo to show Mary where things are.'}</small></span></div></div>
+  <p class="disc">Changes sync to Lulu right away. Mary can always say "not now."</p>`,
+family:()=>`<div class="title"><div><small>Shared with 4 people</small><h2>Family</h2></div>${av('sarah','','Sarah')}</div>
+  <div class="sech" style="margin-top:4px"><b>Memory library</b><span>Add</span></div>
+  <div class="lib">${[['beach','Santa Cruz, summer 1998','sarah','Sarah'],['grad',"Leo's graduation",'leo','Leo'],['cat','Biscuit on the blue chair','sarah','Sarah'],['roses','Mary\'s yellow roses','leo','Leo']].map(([p,t,a,n])=>`<div class="mem"><div class="img">${phImg(p)}</div><div class="t"><b>${t}</b><small><img src="${A(a)}" alt="">${n}</small></div></div>`).join('')}</div>
+  <p class="disc" style="margin:0 4px 10px">Lulu uses photos to start a familiar conversation, never to test Mary's memory.</p>
+  <div class="card">${chd('chat','Voice messages',C.l1,'3 new')}${[['leo','Leo','"Grandma, I made the dean\'s list!"','0:24',1],['sarah','Sarah','"See you Sunday, Mom."','0:11',2]].map(([a,n,q,d,k])=>`<div class="vm">${av(a,'s')}<span><b>${n} <span style="font-weight:400;color:#8a8a8e;font-size:13px">${d}</span></b><span style="font-size:13px;color:#3a3a3c">${q}</span>${wave(k)}</span><button class="pl" aria-label="Play">${ic('play')}</button></div>`).join('')}</div>
+  <div class="card">${chd('cal','Visits and appointments',C.l1)}${[['sarah','Sarah visits','Sunday · 2:00 PM'],['reyes','Dr. Reyes','Thursday · 3:00 PM · Sarah driving'],['leo','Leo video call','Next Saturday · 11:00 AM']].map(([a,t,s])=>`<div class="lr" style="grid-template-columns:30px minmax(0,1fr)">${av(a,'s')}<span><b>${t}</b><small>${s}</small></span></div>`).join('')}</div>
+  <div class="sech"><b>People</b><span>Invite</span></div>
+  <div class="card">${[['sarah','Sarah (you)','Daughter · edits routines','Owner',''],['leo','Leo','Grandson · photos and messages','Family','grey'],['kim','Grace Park','Neighbor · visit schedule only','Visits','grey'],['reyes','Dr. Ana Reyes','Riverside Memory Clinic','Weekly summary','ice']].map(([a,n,d,t,c])=>`<div class="person">${av(a,'l')}<span><b>${n}</b><small>${d}</small></span><span class="tag ${c}">${t}</span></div>`).join('')}</div>
+  <div class="glabel">Notifications</div>
+  <div class="grp">${[['Help requests','Mary would like help getting ready','Right away'],['Routine updates','Mary listened to music this afternoon','Daily summary'],['Routine changes','Morning walk postponed 3 times','Weekly summary'],['Lulu problems','Lulu lost its connection','Device alert']].map(([t,e,d])=>`<div class="row"><span>${t}<small>${e}</small></span><span class="v">${d}${chev}</span></div>`).join('')}</div>
+  <div class="glabel">Mary's sharing choices</div>
+  <div class="grp"><div class="row"><span>Keep conversations private<small>Family sees summaries, not transcripts</small></span><button class="sw" aria-pressed="true" aria-label="Keep conversations private"></button></div><div class="row"><span>Pause reminders<small>Mary can say "Lulu, take a break"</small></span><button class="sw" aria-pressed="false" aria-label="Pause reminders"></button></div><div class="row linkrow">Change who can see updates</div></div>
+  <p class="disc">Mary chooses who gets updates and can take access back at any time.</p>`,
 independence:()=>`${chips('independence')}
   ${gauge(.82,'82')}
-  <div class="checks"><span>${ic('list','#8a8a8e')}${ic('check')}</span><span>${ic('face','#8a8a8e')}${ic('check')}</span><span>${ic('chat','#8a8a8e')}${ic('check')}</span></div>
+  <div class="checks"><span>${ic('list','#8a8a8e')}${ic('bcheck')}</span><span>${ic('face','#8a8a8e')}${ic('bcheck')}</span><span>${ic('chat','#8a8a8e')}${ic('bcheck')}</span></div>
   <div class="big">Steady</div>
   <p class="lead">Mary did 82% of this week's routines with just a reminder or a hint. Getting ready for appointments took more help, which is new.</p>
   <div class="h3">What shaped this</div>
-  <div class="rowlink"><div class="rl"><small>${ic('check')}Routines, This week${chev}</small><b>On track</b></div>${dots}</div>
-  <div class="rowlink"><div class="rl"><small>${ic('check')}Level of help${chev}</small><b>Mostly reminders</b></div><div style="justify-self:end">${segRing([[19,C.l0],[11,C.l1],[4,C.l2],[0,C.l3]],'34',70)}</div></div>
+  <div class="rowlink"><div class="rl"><small>${ic('bcheck')}Routines, This week${chev}</small><b>On track</b></div>${dots}</div>
+  <div class="rowlink"><div class="rl"><small>${ic('bcheck')}Level of help${chev}</small><b>Mostly reminders</b></div><div style="justify-self:end">${segRing([[19,C.l0],[11,C.l1],[4,C.l2],[0,C.l3]],'34',70)}</div></div>
   <div class="rowlink"><div class="rl"><small class="warn">${ic('dot')}Appointment prep${chev}</small><b>More guidance</b></div><div style="justify-self:end;font-size:13px;color:#8a8a8e;text-align:right">Step-by-step<br>2 of 2 days</div></div>
   <p class="disc">Based on how Mary uses Lulu. Not a clinical assessment of memory or proof a task was done.</p>`,
 day:()=>`${chips('day')}
@@ -206,43 +339,75 @@ day:()=>`${chips('day')}
   <p class="lead">Mary finished five of six routines. She asked for one hint at lunch and walked through getting ready for Dr. Reyes one step at a time.</p>
   <div class="card"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center"><div><div style="font-size:15px;color:#8a8a8e">Routines</div><div style="font-size:19px;font-weight:700;letter-spacing:-.02em">On Track</div><div style="font-size:15px;color:#8a8a8e;margin-top:10px">Done</div><div style="font-size:16px;font-weight:600">5 of 6</div></div>${segRing([[3,C.l0],[1,C.l1],[1,C.l2],[1,'#ececf0']],'5/6',104)}</div>
     <div class="stage-grid">${LV.map(([n,c],i)=>`<span class="lab" style="color:${c}">${n}</span><span class="val">${[4,1,1,1][i]}</span>`).join('')}${stages()}</div>
-    <p class="note">Lulu only stepped up when Mary asked. She said "where is it?" once, and Lulu gave her the hint.</p></div>
+    <p class="note">Lulu only stepped up when Mary asked. She said "where is it?" once, and Lulu showed her the photo of the watering can.</p></div>
   <div class="card"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center"><div><div style="font-size:15px;color:#8a8a8e">Mood</div><div style="font-size:19px;font-weight:700;letter-spacing:-.02em">Content</div></div>${blob}</div>
     <p class="note">Morning check-in: rested. Afternoon: cheerful after music. Mary asked to talk to you at 3:10 PM, and you called back in 6 minutes.</p></div>`,
 connection:()=>`${chips('connection')}
   <div class="heart"><svg viewBox="0 0 100 92" aria-hidden="true"><defs><radialGradient id="hg" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#ff7a6e"/><stop offset=".7" stop-color="#ef3b35"/><stop offset="1" stop-color="#d82a2a"/></radialGradient></defs><path d="M50 88C20 66 3 50 3 29 3 14 14 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c14 0 25 10 25 25 0 21-17 37-47 59z" fill="url(#hg)"/></svg><div class="n"><b>4</b><span>CALLS + VISITS</span></div></div>
-  <div class="big" style="font-size:30px">Connection<br>Trending Up</div>
+  <div class="big">Connection<br>Trending Up</div>
   <p class="lead">Mary talked with family four times this week, up from two. Hearing from Leo on Thursday lifted her mood.</p>
   <div style="font-size:15px;font-weight:600;margin:0 0 4px">Calls and messages, last 14 days</div>
   ${bars([1,0,2,1,1,0,1,2,1,3,2,1,2,3],C.brand,13)}
-  <div class="mini2"><div><small>Messages${chev}</small><b>12</b> <em>this week</em></div><div><small>Questions answered${chev}</small><b>11</b> <em>by Lulu</em></div></div>`,
-summary:()=>`<div class="title"><h2>Summary</h2><span class="avatar" aria-label="Sarah">S</span></div>
-  <div class="sech"><b>Pinned</b><span>Edit</span></div>
-  <div class="card">${chd('list','Routines',C.l0,'9:41 AM')}<div class="cbody"><div class="trip"><div><small style="color:${C.l0}">Done</small><b>5</b><em>of 6</em></div><div><small style="color:${C.l1}">Hints</small><b>1</b></div><div><small style="color:${C.l2}">Steps</small><b>1</b></div></div>${triRing([5/6,.55,.35])}</div></div>
-  <div class="card">${chd('face','State of Mind','#14a0a8','9:12 AM')}<div class="cbody"><div><b>A Calm, Content Morning</b><span>Rested, cheerful</span></div>${blob}</div></div>
-  <div class="card">${chd('pills','Medications',C.blue,'Today')}<div class="cbody"><div><b>Morning pills taken</b><span>Afternoon due at 2:00 PM</span></div></div></div>
-  <div class="card">${chd('robot','Lulu',C.brand,'Now')}<div class="cbody"><div><b>Mary is listening to Frank Sinatra</b><span>Last check-in 8:05 AM</span></div>${eyes}</div></div>
-  <div class="card">${chd('steth','Care Team','#0e6774','Dec 18')}<div class="cbody"><div><b>Visit summary ready</b><span>Shared with Dr. Reyes</span></div></div></div>`,
-circle:()=>`<div class="title"><h2>Care Circle</h2><span class="avatar">S</span></div>
-  <div class="card">${[['S','Sarah (you)','Edits routines and profile','Owner','',C.brand],['L','Leo','Messages and photos','Family','grey','#f59e5b'],['R','Dr. Reyes','Riverside Memory Clinic','Summary only','ice','#14a0a8'],['J','James Lee, RN','Dementia care navigator','Summary only','ice','#3b82c4']].map(([a,n,d,t,cl,bg])=>`<div class="person"><span class="pa" style="background:${bg}">${a}</span><span><b>${n}</b><small>${d}</small></span><span class="tag ${cl}">${t}</span></div>`).join('')}</div>
-  <div class="sech" style="margin-top:14px"><b>Sharing</b></div>
-  <div class="card"><div class="tgl"><span>Weekly summary to care team<small>With Mary's consent</small></span><button class="sw" aria-pressed="true" aria-label="Weekly summary"></button></div><div class="tgl"><span>Privacy mode<small>Show that Mary talked, not what she said</small></span><button class="sw" aria-pressed="false" aria-label="Privacy mode"></button></div><div class="tgl"><span>Help alerts<small>Sarah and Leo</small></span><button class="sw" aria-pressed="true" aria-label="Help alerts"></button></div></div>
-  <button class="btn">Invite someone</button>
-  <p class="disc">Mary can ask Lulu who can see her information at any time.</p>`
+  <div class="mini2"><div><small>Messages${chev}</small><b>12</b> <em>this week</em></div><div><small>Questions answered${chev}</small><b>11</b> <em>by Lulu</em></div></div>`
 };
-const TABS=[['independence','Insights','spark'],['summary','Summary','heart'],['circle','Care Circle','people']];
-const tabOf=k=>k==='summary'?'summary':k==='circle'?'circle':'independence';
+const TABS=[['today','Today','home'],['routine','Routines','list'],['family','Family','people'],['independence','Insights','spark']];
+const tabOf=k=>['today','routine','family'].includes(k)?k:'independence';
 const sbar=`<div class="sbar"><span>9:41</span><svg viewBox="0 0 66 13" aria-hidden="true"><g fill="#000"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M29 4.2a9 9 0 0 1 12 0l-1.4 1.5a7 7 0 0 0-9.2 0zM31.4 6.8a5.4 5.4 0 0 1 7.2 0L37.2 8.3a3.3 3.3 0 0 0-4.4 0zM35 12.5l-1.6-1.8a2.3 2.3 0 0 1 3.2 0z"/><rect x="45" y="1" width="18" height="11" rx="3.2" fill="none" stroke="#000" stroke-opacity=".4"/><rect x="47" y="3" width="14" height="7" rx="1.8"/><rect x="64" y="4.5" width="1.6" height="4" rx=".8" fill-opacity=".4"/></g></svg></div>`;
-function phone(start,cap){const el=document.createElement('div');el.className='slot';el.innerHTML=`<div class="iphone"><div class="screen">${start==='summary'?'<div class="wash"></div>':''}<div class="island"></div>${sbar}<div class="sc"></div><nav class="tabs" aria-label="App tabs"></nav><div class="home"></div></div></div><p class="cap">${cap}</p>`;
-  const sc=el.querySelector('.sc'),tabs=el.querySelector('.tabs'),scr=el.querySelector('.screen');
-  function go(k){sc.innerHTML=S[k]();sc.scrollTop=0;sc.classList.remove('fade');void sc.offsetWidth;sc.classList.add('fade');
-    let w=scr.querySelector('.wash');if(k==='summary'&&!w){w=document.createElement('div');w.className='wash';scr.prepend(w)}if(k!=='summary'&&w)w.remove();
-    const t=tabOf(k);tabs.innerHTML=TABS.map(([id,l,i])=>`<button data-go="${id}" aria-current="${t===id}">${ic(i)}${l}</button>`).join('')}
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);return}const s=e.target.closest('.sw');if(s)s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')!=='true')});
-  go(start);return el}
+
+/* ---------- Lulu's OLED preview (1-bit, like the real screen) ---------- */
+function drawOled(cv,mode,t){const g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,128,64);g.fillStyle=g.strokeStyle='#fff';g.lineWidth=2;g.lineCap='round';
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill()};
+  if(mode==='photo'){ // window, sill, plant and watering can as pixel art
+    g.strokeRect(8,4,52,40);g.beginPath();g.moveTo(34,4);g.lineTo(34,44);g.moveTo(8,24);g.lineTo(60,24);g.stroke();
+    g.fillRect(2,45,124,3);
+    g.beginPath();g.moveTo(14,45);g.lineTo(16,36);g.lineTo(24,36);g.lineTo(26,45);g.fill();
+    g.beginPath();g.moveTo(20,36);g.quadraticCurveTo(12,28,15,20);g.moveTo(20,36);g.quadraticCurveTo(28,26,32,28);g.stroke();
+    rr(70,30,24,15,3);g.beginPath();g.moveTo(94,34);g.lineTo(108,24);g.stroke();g.fillRect(105,20,6,4);
+    g.beginPath();g.arc(82,30,8,Math.PI,0);g.stroke();
+    g.beginPath();g.moveTo(112,30);g.lineTo(115,34);g.moveTo(116,26);g.lineTo(120,28);g.stroke();
+    g.font='bold 8px sans-serif';g.fillText('BY THE WINDOW',30,60);
+  }else{const blink=(t%3200)<140,h=blink?2:22,lx=34+Math.sin(t/1400)*6;rr(lx,6+(22-h)/2,24,h,6);rr(lx+36,6+(22-h)/2,24,h,6);
+    g.beginPath();g.moveTo(lx+22,42);g.quadraticCurveTo(lx+30,49,lx+38,42);g.stroke()}
+  const im=g.getImageData(0,0,128,64),d=im.data;for(let i=0;i<d.length;i+=4){const on=d[i]>110;d[i]=on?201:0;d[i+1]=on?246:0;d[i+2]=on?255:0;d[i+3]=255}g.putImageData(im,0,0)}
+
+/* ---------- phones ---------- */
+const phones=[];
+function phone(start,title,sub){const el=document.createElement('div');el.className='slot';
+  el.innerHTML=`<div class="iphone"><div class="screen"><div class="island"></div>${sbar}<div class="sc"></div><div class="toast">${ic('check')}<span></span></div><div class="sheet" aria-hidden="true"><div class="grab"></div><header><button data-act="cancel">Cancel</button><b>Photos</b><button class="add" data-act="add">Add</button></header><div class="pgrid">${['window','beach','cat','roses','grad','dinner','window','roses','beach'].map((p,i)=>`<button data-ph="${p}" data-i="${i}" aria-pressed="false" aria-label="Photo">${phImg(p)}</button>`).join('')}</div></div><nav class="tabs" aria-label="App tabs"></nav><div class="home"></div><div class="tap"></div></div></div><p class="cap"><b>${title}</b><span>${sub}</span></p>`;
+  const P={el,sc:el.querySelector('.sc'),tabs:el.querySelector('.tabs'),scr:el.querySelector('.screen'),sheet:el.querySelector('.sheet'),toast:el.querySelector('.toast'),tapEl:el.querySelector('.tap'),view:start,st:{lv:1,photo:null},pick:null};
+  P.go=k=>{P.view=k;P.sc.innerHTML=S[k](P.st);P.sc.classList.remove('fade');void P.sc.offsetWidth;P.sc.classList.add('fade');
+    let w=P.scr.querySelector('.wash');if(k==='today'&&!w){w=document.createElement('div');w.className='wash';P.scr.prepend(w)}if(k!=='today'&&w)w.remove();
+    const t=tabOf(k);P.tabs.innerHTML=TABS.map(([id,l,i])=>`<button data-go="${id}" aria-current="${t===id}">${ic(i)}${l}</button>`).join('')};
+  P.toastMsg=m=>{P.toast.querySelector('span').textContent=m;P.toast.classList.add('on');clearTimeout(P.th);P.th=setTimeout(()=>P.toast.classList.remove('on'),2200)};
+  P.openSheet=()=>{P.sheet.classList.add('on');P.sheet.setAttribute('aria-hidden','false')};
+  P.closeSheet=()=>{P.sheet.classList.remove('on');P.sheet.setAttribute('aria-hidden','true')};
+  P.addPhoto=()=>{if(!P.pick)return;P.st.photo=P.pick;P.closeSheet();P.go('routine');P.sc.scrollTop=P.sc.scrollHeight;P.toastMsg('Saved · sent to Lulu')};
+  el.addEventListener('click',e=>{
+    const g=e.target.closest('[data-go]');if(g){P.go(g.dataset.go);return}
+    const lv=e.target.closest('[data-lv]');if(lv){P.st.lv=+lv.dataset.lv;const y=P.sc.scrollTop;P.go('routine');P.sc.scrollTop=y;return}
+    const ph=e.target.closest('[data-ph]');if(ph){P.sheet.querySelectorAll('[data-ph]').forEach(b=>b.setAttribute('aria-pressed',b===ph));P.pick=ph.dataset.ph;return}
+    const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='pick')P.openSheet();if(a.dataset.act==='cancel')P.closeSheet();if(a.dataset.act==='add')P.addPhoto();return}
+    const s=e.target.closest('.sw');if(s)s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')!=='true')});
+  P.go(start);phones.push(P);return el}
 const rail=$('#rail');
-[['independence','Insights: how independent this week was'],['day','Routines: the day at a glance'],['connection','Connection with family'],['summary','Summary with pinned cards'],['circle','Care circle and sharing']].forEach(([k,c])=>rail.append(phone(k,c)));
-const step=d=>{const s=rail.querySelector('.slot');rail.scrollBy({left:d*(s.offsetWidth+parseFloat(getComputedStyle(rail).columnGap||32)),behavior:'smooth'})};
+[['today','Monitor','Daily dashboard · meaningful updates · assistance requests'],['routine','Personalize','Routine builder · adjustable guidance · individual preferences'],['family','Connect','Memory library · photos and voice messages · shared caregiving'],['independence','Insights','How much help Mary asked for this week'],['day','Insights','The day at a glance']].forEach(([k,t,s])=>rail.append(phone(k,t,s)));
+/* animate every OLED preview on screen */
+(function loop(t){requestAnimationFrame(loop);phones.forEach(P=>{const cv=P.sc.querySelector('[data-oled]');if(cv)drawOled(cv,P.st.photo&&(t%6000)>2500?'photo':'eyes',t)})})(0);
+
+/* ---------- photo demo: Sarah adds a photo to the plant routine, it appears on Lulu ---------- */
+const R=phones[1];let demoOn=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function tapOn(target){if(!target)return;const s=R.scr.getBoundingClientRect(),b=target.getBoundingClientRect(),k=s.width/R.scr.offsetWidth;
+  R.tapEl.style.left=(b.left+b.width/2-s.left)/k+'px';R.tapEl.style.top=(b.top+b.height/2-s.top)/k+'px';R.tapEl.classList.add('on');await wait(300);R.tapEl.classList.remove('on');target.click();await wait(250)}
+$('#demo').onclick=async()=>{if(demoOn)return;demoOn=true;
+  R.el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  R.st={lv:1,photo:null};R.pick=null;R.sheet.querySelectorAll('[data-ph]').forEach(b=>b.setAttribute('aria-pressed','false'));R.go('routine');await wait(700);
+  const slot=R.sc.querySelector('.photo-slot');R.sc.scrollTo({top:slot.offsetTop-160,behavior:'smooth'});await wait(800);
+  await tapOn(R.sc.querySelector('[data-act=pick]'));await wait(700);
+  await tapOn(R.sheet.querySelector('[data-ph=window]'));await wait(500);
+  await tapOn(R.sheet.querySelector('[data-act=add]'));await wait(1200);
+  demoOn=false};
+const step=d=>{const s=rail.querySelector('.slot');rail.scrollBy({left:d*(s.offsetWidth+40),behavior:'smooth'})};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 }
