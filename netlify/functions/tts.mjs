@@ -17,7 +17,7 @@ export default async (req) => {
         headers: { "xi-api-key": eleven, "content-type": "application/json", accept: "audio/mpeg" },
         body: JSON.stringify({
           text,
-          model_id: process.env.ELEVENLABS_MODEL || "eleven_turbo_v2_5",
+          model_id: process.env.ELEVENLABS_MODEL || "eleven_flash_v2_5",
           voice_settings: { stability: 0.6, similarity_boost: 0.8 },
         }),
       });
