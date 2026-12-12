@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sam robot companion</title>
-<meta name="claude:search" content="An interactive desk-robot companion with animated pixel robot eyes on a small OLED-style screen, modelled on the RoboEyes Arduino library. You talk to it by voice or text; it answers aloud, runs reminders, messages, calls, a memory game and room controls, and keeps a family-facing activity feed. A face panel tunes eye shape, mood, position, blinking, curiosity, cyclops mode and colours. Like a voice assistant or a Cozmo-style robot face.">
+<title>Lulu companion prototype</title>
+<meta name="claude:search" content="A prototype of Lulu, a tabletop robot companion for people living with Alzheimer's disease, with animated pixel robot eyes, voice conversation, routines with four adjustable levels of help, a caregiver phone app mockup and a clinician care-team portal. Like a social robot, a dementia care app and a care dashboard in one page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -116,19 +116,175 @@ input[type=range]{width:100%;accent-color:var(--body);height:28px}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}}
 @media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mic{width:64px;height:64px}.facegrid{grid-template-columns:minmax(0,1fr)}.sl{grid-template-columns:6.5em minmax(0,1fr) 2.4em}}
 @media(prefers-reduced-motion:reduce){.robot.bob,.robot.listen .ear{animation:none}}
+/* ---------- views, caregiver phone app, clinician portal ---------- */
+:root{--app:light-dark(#2b6f6a,#7fd0c6);--l0:#2f9e6b;--l1:#3b82c4;--l2:#d99a1e;--l3:#8a5cc4}
+.nav{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap}
+.nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:700;font-size:15px;white-space:nowrap}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.nav .sm{display:none}
+@media(max-width:600px){.nav .lg{display:none}.nav .sm{display:inline}.hide-sm{display:none}}
+main{grid-template-columns:minmax(0,1fr) auto}
+.side{min-width:0;width:392px;max-width:100%}
+main.face .side{width:420px}
+.side .panel{width:100%}
+body.clin-on .status{visibility:hidden}
+.kpis b.word{font-size:20px;white-space:normal;padding-top:6px}
+.phone{width:min(392px,100%);height:clamp(660px,calc(100svh - 120px),830px);background:#111214;border-radius:50px;padding:11px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);position:sticky;top:12px;margin:0 auto}
+.scr{height:100%;border-radius:40px;overflow:hidden;background:#f5f5f2;color:#1b1c1e;display:flex;flex-direction:column;font-size:15px;color-scheme:light;--ink2:#1b1c1e;--mut:#62666d;--ln:#e4e3de}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:14px 28px 4px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.sbar svg{width:44px;height:12px}
+.ah{padding:6px 18px 10px;display:grid;gap:2px}
+.ah small{color:var(--mut);font-size:13px;font-weight:700}
+.ah h2{font-size:28px;color:var(--ink2)}
+.ab{flex:1;overflow-y:auto;padding:2px 14px 18px;display:grid;gap:12px;align-content:start}
+.card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:14px;display:grid;gap:8px;min-width:0}
+.card h3{font-size:17px;color:var(--ink2)}
+.card p{margin:0;color:var(--mut);font-size:14px;line-height:1.4}
+.st{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
+.st b{display:block}
+.st span{color:var(--mut);font-size:14px}
+.mini{width:58px;height:58px;border-radius:16px;background:var(--body);display:grid;place-items:center}
+.mini svg{width:42px;height:24px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trio div{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px}
+.trio b{display:block;font-family:Fredoka,sans-serif;font-size:22px;line-height:1.1;white-space:nowrap}
+.trio span{font-size:12px;color:var(--mut)}
+.req{border-left:5px solid var(--l3)}
+.req.call{border-left-color:var(--app)}
+.req.alert{border-left-color:#d1242f}
+.note-card{background:#eef6f5;border-color:#cfe4e1}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.pri,.sec{border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;border:1px solid transparent}
+.pri{background:var(--app);color:#fff}
+.scr .pri{background:#2b6f6a}
+.sec{background:#fff;border-color:var(--ln);color:var(--ink2)}
+.rlist{display:grid}
+.rrow{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
+.rrow:first-child{border-top:0}
+.rrow time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;white-space:nowrap}
+.rrow b{display:block;font-size:15px}
+.rrow small{font-size:13px;color:var(--mut)}
+.mini-btn{border:1px solid var(--ln);background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;color:#2b6f6a}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#f0f0ec;color:var(--ink2);white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%}
+.feed2{list-style:none;margin:0;padding:0}
+.feed2 li{display:grid;grid-template-columns:4.6em 10px minmax(0,1fr);gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--ln);font-size:14px}
+.feed2 li:first-child{border-top:0}
+.feed2 time{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.feed2 i{width:8px;height:8px;border-radius:50%;background:#a5a8ae}
+.feed2 .s{color:var(--mut)}
+.k-voice i{background:#56c3d6}.k-routine i{background:var(--l0)}.k-mood i{background:#e0a21e}.k-request i,.k-message i{background:var(--l3)}.k-alert i{background:#d1242f}.k-game i,.k-engage i{background:#7b61ff}.k-care i,.k-setup i{background:#2b6f6a}
+.compose{display:flex;gap:8px}
+.compose input,.fl input,.fl textarea,.fl select{width:100%;border:1px solid #d6d5cf;border-radius:12px;padding:10px 12px;font-size:16px;background:#fff;color:var(--ink2);font-family:inherit}
+.compose button{flex:none}
+.fl{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lvseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lvseg button{border:1px solid var(--ln);background:#fff;border-radius:12px;padding:8px 10px;text-align:left;display:grid;gap:1px}
+.lvseg button b{font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.lvseg button span{font-size:12px;color:var(--mut);font-weight:400}
+.lvseg button[aria-pressed=true]{border-color:#2b6f6a;box-shadow:inset 0 0 0 1px #2b6f6a;background:#f3faf9}
+.lvseg i{width:9px;height:9px;border-radius:50%}
+.preview{background:#111214;color:#e9fbff;border-radius:14px;padding:12px 14px}
+.preview small{color:#8ff0ff;font-size:12px;font-weight:700}
+.preview p{margin:2px 0 0;color:#e9fbff;font-size:15px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:1.6em minmax(0,1fr) 36px;gap:6px;align-items:center;counter-increment:s}
+.steps li::before{content:counter(s);font-family:Fredoka,sans-serif;font-weight:600;color:#2b6f6a;text-align:center}
+.steps button{height:36px;border:1px solid var(--ln);background:#fff;border-radius:10px;font-size:18px;color:var(--mut)}
+.link{border:0;background:none;color:#2b6f6a;font-weight:700;padding:4px 0;text-align:left;font-size:14px}
+.back{border:0;background:none;color:#2b6f6a;font-weight:700;padding:0;text-align:left;font-size:15px}
+.dist{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#eceae5;min-width:60px}
+.dist span{display:block;height:100%}
+.itab{display:grid;gap:0}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-top:1px solid var(--ln)}
+.irow:first-child{border-top:0}
+.irow b{font-size:15px}
+.irow .meta{font-size:13px;color:var(--mut);grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.irow .obs{font-size:13px;font-weight:700;white-space:nowrap}
+.up{color:#b06a00}.down{color:#2f8a5c}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mut)}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+.legend i{width:9px;height:9px;border-radius:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{border:1px solid var(--ln);background:#f7f7f4;border-radius:999px;padding:5px 10px;font-size:13px}
+.people{display:grid;gap:6px}
+.people div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.people em{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e3efed;color:#2b6f6a;font-style:normal;font-weight:700}
+.people small{display:block;color:var(--mut)}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.set small{display:block;color:var(--mut);font-size:12px}
+.sw2{width:46px;height:28px;border-radius:999px;border:0;background:#cfd1d4;position:relative}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.sw2[aria-pressed=true]{background:#2b6f6a}
+.sw2[aria-pressed=true]::after{left:21px}
+.seg3{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.seg3 button{border:0;background:#fff;padding:6px 10px;font-size:13px}
+.seg3 button[aria-pressed=true]{background:#2b6f6a;color:#fff}
+.scr input[type=range]{accent-color:#2b6f6a;width:120px}
+.tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);background:#fff;padding:6px 6px 20px}
+.tabbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:700;color:#8a8d93;padding:6px 0}
+.tabbar svg{width:24px;height:24px}
+.tabbar button[aria-current=true]{color:#2b6f6a}
+.disc{font-size:12px;color:var(--mut);margin:0;line-height:1.4}
+/* clinician portal */
+.clin{padding-bottom:28px;display:grid;gap:16px}
+.cl-top{display:flex;justify-content:space-between;align-items:end;gap:12px 20px;flex-wrap:wrap}
+.cl-top small{color:var(--muted);font-weight:700;font-size:14px}
+.cl-top h2{font-size:clamp(28px,3.2vw,40px);margin-top:2px}
+.cl-top .who{color:var(--muted);font-size:15px;text-align:right}
+.cpanel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:12px;min-width:0}
+.cpanel h3{font-size:19px}
+.cpanel .sub{color:var(--muted);font-size:14px;margin:-6px 0 0}
+.scroll{overflow-x:auto}
+.ctable{width:100%;border-collapse:collapse;font-size:15px}
+.ctable th{text-align:left;font-size:13px;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ctable td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ctable tr:last-child td{border-bottom:0}
+.ctable tr.sel td{background:color-mix(in srgb,var(--app) 10%,transparent)}
+.ctable td b{display:block}
+.ctable td small{color:var(--muted);font-size:13px}
+.flag{display:inline-block;width:9px;height:9px;border-radius:50%;background:#d99a1e;margin-right:6px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.ccol{display:grid;gap:16px;min-width:0}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
+.phead h3{font-size:24px}
+.phead p{margin:0;color:var(--muted);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpis div{background:var(--bg);border-radius:14px;padding:12px}
+.kpis b{display:block;font-family:Fredoka,sans-serif;font-size:28px;font-weight:600;line-height:1.1;white-space:nowrap}
+.kpis span{font-size:13px;color:var(--muted)}
+.wk{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14px}
+.wk .stack{display:flex;height:24px;border-radius:6px;overflow:hidden;background:var(--bg)}
+.wk .stack span{display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;overflow:hidden}
+.wk output{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.vs{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.vs li{padding-left:14px;border-left:3px solid var(--app)}
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:15px}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--app)}
+.chk small{display:block;color:var(--muted);font-size:13px}
+.cform{display:grid;gap:8px}
+.cform textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);min-height:84px}
+.paused{border-left:5px solid #d99a1e}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:15px;z-index:9;max-width:calc(100vw - 32px)}
+.foot{font-size:13px;color:var(--muted);margin:4px 0 24px}
+@media(max-width:1000px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.phone{position:static}.side,main.face .side{width:100%}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-top .who{text-align:left}.nav{width:100%}.nav a{flex:1;text-align:center;padding:8px 8px;font-size:14px}}
 </style>
 </head>
 <body>
 
 <div class="wrap">
 <header>
-  <div><h1>Sam</h1><p>A voice companion with RoboEyes. Talk to it, or tune its face.</p></div>
+  <div><h1>Lulu</h1><p>An Alzheimer's companion that adapts to you, and an app for the people behind the care.</p></div>
+  <nav class="nav" aria-label="Views"><a href="#home" data-v="home"><span class="lg">Companion + caregiver app</span><span class="sm">Home</span></a><a href="#clinician" data-v="clinician"><span class="lg">Clinician portal</span><span class="sm">Clinician</span></a><a href="#face" data-v="face"><span class="lg">Face studio</span><span class="sm">Face</span></a></nav>
   <div class="status" id="status" data-m="idle" role="status"><i></i><span id="statusText">Tap the mic or press Space</span></div>
 </header>
 
-<main>
-<section class="stage" aria-label="Sam">
-  <div class="robot" id="robot" title="Poke Sam">
+<main id="mainView">
+<section class="stage" aria-label="Lulu">
+  <div class="robot" id="robot" title="Poke Lulu">
     <svg viewBox="0 0 400 400" aria-hidden="true">
       <defs>
         <clipPath id="bc"><path id="bp" d="M104 40H296Q340 40 340 84V336Q340 372 304 372H252Q242 372 238 362Q224 334 200 334Q176 334 162 362Q158 372 148 372H96Q60 372 60 336V84Q60 40 104 40Z"/></clipPath>
@@ -149,45 +305,34 @@ input[type=range]{width:100%;accent-color:var(--body);height:28px}
       <rect x="88" y="126" width="224" height="120" rx="20" fill="#0a0b0e"/>
       <rect x="88" y="126" width="224" height="120" rx="20" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
     </svg>
-    <canvas id="face" width="128" height="64" aria-label="Sam's face"></canvas>
+    <canvas id="face" width="128" height="64" aria-label="Lulu's face"></canvas>
     <div class="glass"></div>
   </div>
 
   <div class="convo" aria-live="polite">
     <div class="bub you" id="youB" hidden><small>You</small><span id="youT"></span></div>
-    <div class="bub sam" id="samB"><small>Sam</small><span id="samT">Hi! I'm Sam. Tap the red button and say hello, or tap one of the ideas below.</span></div>
+    <div class="bub sam" id="samB"><small>Lulu</small><span id="samT">Hi, I'm Lulu. Tap the red button and say good morning, or tap one of the ideas below. The app on the right is what Sarah sees.</span></div>
   </div>
 
   <div class="talk">
-    <button class="mic" id="mic" aria-label="Talk to Sam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-    <form id="typeForm" autocomplete="off"><input id="typeIn" aria-label="Type to Sam" placeholder="Or type to Sam"><button>Send</button></form>
+    <button class="mic" id="mic" aria-label="Talk to Lulu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <form id="typeForm" autocomplete="off"><input id="typeIn" aria-label="Type to Lulu" placeholder="Or type to Lulu"><button>Send</button></form>
   </div>
-  <p class="hint" id="hint">Each turn: tap the mic (or press Space), speak, then pause. Sam answers out loud.</p>
+  <p class="hint" id="hint">Each turn: tap the mic (or press Space), speak, then pause. Lulu answers out loud.</p>
   <div class="chips" id="chips"></div>
 </section>
 
-<aside class="panel">
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-tab="day" id="t-day">Day</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="face" id="t-face">Face</button>
+<div class="side">
+  <div class="phone" id="phone" aria-label="Caregiver app mockup">
+    <div class="scr">
+      <div class="sbar"><span id="sbTime">9:41</span><svg viewBox="0 0 44 12" aria-hidden="true"><g fill="#1b1c1e"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="24" y="1" width="17" height="10" rx="3" fill="none" stroke="#1b1c1e" stroke-width="1.4"/><rect x="26" y="3" width="11" height="6" rx="1.5"/><rect x="42" y="4" width="2" height="4" rx="1"/></g></svg></div>
+      <div class="ah" id="appHead"></div>
+      <div class="ab" id="appBody"></div>
+      <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
+    </div>
   </div>
-
-  <div class="pane" id="p-day" role="tabpanel">
-    <div class="read"><h2 id="readHead">Steady day so far</h2><p id="readSub"></p>
-      <div class="stats" id="stats"></div></div>
-    <div><h3>Room</h3><div class="row" id="room"></div></div>
-    <div><h3>Send a nudge through Sam</h3><div class="row" id="nudges"></div>
-      <p class="note" style="margin-top:8px">These play what a care platform like Care Daily would push back to the device in the room.</p></div>
-    <div><h3>What the family sees</h3>
-      <div class="row" style="margin-bottom:8px;align-items:center;justify-content:space-between">
-        <label class="field">Resident <input id="resName" value="Nainai"></label>
-        <button class="tog" id="privacy" aria-pressed="false">Privacy mode</button>
-      </div>
-      <ul class="feed" id="feed"></ul>
-      <p class="note">Grey rows are sample morning events. Calls, messages and alerts here are simulated.</p></div>
-  </div>
-
-  <div class="pane" id="p-face" role="tabpanel" hidden>
+  <aside class="panel" id="faceCtl" hidden>
+  <div class="pane" id="p-face">
     <div><h3>Expressions</h3><div class="expr" id="expr"></div></div>
     <div class="facegrid">
       <div><h3>Look</h3><div class="pad" id="pad"></div></div>
@@ -199,9 +344,14 @@ input[type=range]{width:100%;accent-color:var(--body);height:28px}
     <div><h3>Screen colour</h3><div class="sw eyes" id="eyeSw"></div></div>
     <div><button class="ghost" id="reset">Reset face</button></div>
   </div>
-</aside>
-</main>
+  </aside>
 </div>
+</main>
+
+<section class="clin" id="clinView" hidden aria-label="Clinician portal"></section>
+<p class="foot">Prototype. Mary, Sarah, the care team and all data are fictional samples; calls, messages and alerts are simulated.</p>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
 
 <script>
 {
@@ -329,42 +479,210 @@ $('#bodySw').onclick=e=>{const b=e.target.closest('button');if(b){cfg.body=b.dat
 $('#eyeSw').onclick=e=>{const b=e.target.closest('button');if(b){cfg.eye=b.dataset.c;applyColours();renderSw();save()}};
 $('#reset').onclick=()=>{cfg={...DEF};SL.forEach(([k])=>{$('#s-'+k).value=cfg[k];$('#o-'+k).textContent=cfg[k]});renderToggles();renderSw();applyColours();setMood('default');save()};
 renderToggles();renderSw();applyColours();setMood('default');
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));$('#p-day').hidden=t.dataset.tab!=='day';$('#p-face').hidden=t.dataset.tab!=='face'});
 
-/* ---------- day state ---------- */
-const clock=(d=new Date())=>d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,m=>m.trim().toLowerCase()[0]);
+/* ---------- care data (fictional sample, kept in memory) ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clock=(d=new Date())=>d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const name=()=>($('#resName').value.trim()||'there');
-const feed=[
-  {t:'10:30a',k:'game',x:'Memory game: 3 of 3 words',s:1},
-  {t:'9:02a',k:'reminder',x:'Morning medication: completed',s:1},
-  {t:'8:05a',k:'mood',x:'Morning check-in, mood: rested',s:1},
-  {t:'8:04a',k:'voice',x:'Voice interaction',s:1},
-  {t:'7:42a',k:'device',x:'Coffee machine plug on, morning routine started',s:1}];
-const reminders=[{label:'take your morning medication',done:true}];
-const room={lights:false,blinds:true,coffee:false};
-let lastMood='rested',lastGame='3/3',alerts=0,privacy=false;
-function log(k,x){feed.unshift({t:clock(),k,x});renderFeed();renderRead()}
-function renderFeed(){
-  const ul=$('#feed');ul.textContent='';
-  feed.slice(0,40).forEach(f=>{const li=document.createElement('li');li.className='k-'+f.k+(f.s?' sample':'');
-    const t=document.createElement('time');t.textContent=f.t;const i=document.createElement('i');const sp=document.createElement('span');sp.textContent=f.x;li.append(t,i,sp);ul.append(li)});
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const t12=hm=>{const [h,m]=String(hm||'00:00').split(':').map(Number);return clock(new Date(2000,0,1,h||0,m||0))};
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const LV=[{n:'Independent',d:'Simple reminder',c:'var(--l0)'},{n:'Supported',d:'Contextual hint',c:'var(--l1)'},{n:'Guided',d:'Step-by-step',c:'var(--l2)'},{n:'Assisted',d:'Caregiver joins',c:'var(--l3)'}];
+const mkR=(id,name,time,days,level,reminder,hint,steps,today)=>({id,name,time,days,level,reminder,hint,steps,today:today||null});
+const store={
+  profile:{name:'Mary',full:'Mary Thompson',age:75,caregiver:'Sarah',grandson:'Leo',doctor:'Dr. Reyes',nextVisit:'Sunday at 2 PM',music:'Frank Sinatra',
+    interests:['Gardening','Frank Sinatra','Crossword puzzles','Her cat, Biscuit'],
+    phrases:['Call her Mary, never "sweetie"','Her reading chair is the blue chair by the window','She likes to know who is visiting and when'],
+    avoid:['Spicy food','Talking about driving'],
+    people:[['S','Sarah','Daughter. Visits Sundays. Main caregiver.'],['L','Leo','Grandson. Studying in Chicago.'],['R','Dr. Reyes','Neurologist, Riverside Memory Clinic']]},
+  settings:{rate:.92,wait:1500,privacy:false,share:true},
+  routines:[
+    mkR('morning','Morning routine','08:00','',1,"Good morning, Mary. It's time to start your morning routine.",'Your clothes for today are laid out on the blue chair.',['Open the bedroom curtains','Wash your face at the bathroom sink','Put on the clothes on the blue chair','Come to the kitchen for breakfast'],{max:1,done:true,t:'8:14 AM',s:1}),
+    mkR('meds-am','Morning medication','09:00','',0,"It's time for your morning pills.","They're in the blue pill organizer next to the kettle.",['Find the blue pill organizer next to the kettle',"Open today's slot",'Take the pills with a full glass of water','Close the organizer'],{max:0,done:true,t:'9:03 AM',s:1}),
+    mkR('plants','Water the plants','11:00','',0,"It's time to water your plants.",'Your watering can is usually by the window.',['Find your watering can by the window','Fill it halfway at the kitchen sink','Water the plants on the windowsill','Put the can back by the window']),
+    mkR('lunch','Lunch','12:30','',1,"It's almost lunchtime.",'Sarah left a sandwich for you on the middle shelf of the fridge.',['Open the fridge','Take the sandwich from the middle shelf','Sit at the kitchen table to eat','Put your plate in the sink when you finish']),
+    mkR('meds-pm','Afternoon medication','14:00','',0,"It's time for your afternoon pills.","They're in the blue organizer, in the afternoon row.",['Find the blue pill organizer','Open the afternoon slot','Take the pills with water']),
+    mkR('appt','Get ready for Dr. Reyes','13:00','Thu',2,'Your appointment with Dr. Reyes is this afternoon. It is time to get ready.','Your coat and the appointment card are on the hook by the front door.',['Put on your shoes by the front door','Take your coat from the hook','Put the appointment card in your purse','Sit in the blue chair. Sarah will pick you up at 1:30']),
+    mkR('evening','Evening wind-down','20:00','',1,"It's time to start getting ready for bed.",'Your pajamas are folded on your pillow.',['Close the curtains','Put on your pajamas from the pillow','Take your evening pills from the blue organizer','Put your glasses on the nightstand'])
+  ],
+  feed:[
+    {t:'10:32 AM',k:'engage',x:'Listened to Frank Sinatra for 20 minutes',s:1},
+    {t:'9:03 AM',k:'routine',x:'Morning medication: done · Independent',s:1},
+    {t:'8:14 AM',k:'routine',x:'Morning routine: done · Supported',s:1},
+    {t:'8:05 AM',k:'mood',x:'Morning check-in, mood: rested',s:1},
+    {t:'8:01 AM',k:'voice',x:'Morning greeting and plan for the day',s:1}],
+  requests:[],notes:[],moods:['Mon: rested','Wed: cheerful','Fri: a little tired'],
+  mood:'rested',repeats:0,repeatsWeek:11,lastGame:'3/3',alerts:0,music:1,lastActive:'8:05 AM',sugDismissed:false,
+  recs:[{text:'Add photo steps to the appointment prep routine',owner:'Sarah',done:false},{text:'Discuss evening routine and sleep at the Dec 18 visit',owner:'Dr. Reyes',done:false},{text:'Share caregiver support group info with Sarah',owner:'James Lee, RN',done:true}]
+};
+/* this week before today, per routine: days done / scheduled, and help level counts [Independent, Supported, Guided, Assisted] */
+const WEEK={morning:{done:5,of:6,d:[2,3,0,0],vs:'Same as last month'},'meds-am':{done:6,of:6,d:[6,0,0,0],vs:'Same'},plants:{done:2,of:2,d:[2,0,0,0],vs:'Fewer hints'},lunch:{done:5,of:6,d:[2,3,0,0],vs:'Same'},'meds-pm':{done:6,of:6,d:[5,1,0,0],vs:'Same'},appt:{done:2,of:2,d:[0,0,2,0],vs:'More guidance'},evening:{done:5,of:6,d:[1,3,1,0],vs:'One guided night'}};
+const PAST=[{l:'3 weeks ago',d:[27,13,2,1]},{l:'2 weeks ago',d:[26,14,3,1]},{l:'Last week',d:[25,13,5,1]}];
+function weekOf(r){const w=WEEK[r.id]||{done:0,of:0,d:[0,0,0,0],vs:'New'};const d=[...w.d];let done=w.done,of=w.of;const T=r.today;if(T&&!T.s){of++;if(T.done){done++;d[T.max]++}}else if(T&&T.s){of++;done++;d[T.max]++}return {done,of,d,vs:w.vs}}
+const typical=d=>{let m=0;d.forEach((v,i)=>{if(v>d[m])m=i});return d.some(v=>v)?LV[m].n:'No data yet'};
+const distBar=d=>{const tot=d.reduce((a,b)=>a+b,0)||1;return `<div class="dist" aria-hidden="true">${d.map((v,i)=>v?`<span style="width:${v/tot*100}%;background:${LV[i].c}"></span>`:'').join('')}</div>`};
+const P=()=>store.profile.name,CG=()=>store.profile.caregiver;
+const todayRoutines=()=>{const dn=DAYS[new Date().getDay()];return store.routines.filter(r=>!r.days||r.days===dn).sort((a,b)=>a.time.localeCompare(b.time))};
+function log(k,x){store.feed.unshift({t:clock(),k,x});if(['voice','routine','mood','engage','game'].includes(k))store.lastActive=clock();renderAll()}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
+
+/* ---------- caregiver phone app ---------- */
+let appTab='today',editId=null,appDirty=false;
+const ICON={today:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',routines:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',insights:'<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
+const TABS=[['today','Today'],['routines','Routines'],['insights','Insights'],['profile','Profile']];
+const miniFace=()=>`<svg viewBox="0 0 42 24"><rect width="42" height="24" rx="5" fill="#0a0b0e"/><rect x="9" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><rect x="24" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><path d="M17 17q4 3 8 0" stroke="${esc(cfg.eye)}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+function statusOf(r){const T=r.today;if(T){if(T.done)return {txt:`Done · ${LV[T.max].n}`,c:LV[T.max].c};if(T.help)return {txt:'Asked for help',c:'var(--l3)'};if(T.postponed)return {txt:'Postponed',c:'#a5a8ae'};return {txt:'In progress',c:'#56c3d6'}}return r.time<=nowHM()?{txt:'Not done yet',c:'#a5a8ae'}:{txt:'Up next',c:'#d6d5cf'}}
+function previewText(r){const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$/.test(s)?s:s+'.'};
+  if(r.level===0)return ok(r.reminder);
+  if(r.level===1)return `${ok(r.reminder)} ${ok(r.hint)}`;
+  if(r.level===2)return r.steps.length?`${ok(r.reminder)} Let's do it together, one step at a time. First: ${ok(r.steps[0])}`:ok(r.reminder);
+  return `${ok(r.reminder)} Would you like me to ask ${CG()} to help?`}
+function vToday(){
+  const rs=todayRoutines(),done=rs.filter(r=>r.today&&r.today.done).length,open=store.requests.filter(q=>!q.done);
+  const talks=store.feed.filter(f=>f.k==='voice').length;
+  let h=`<div class="card st"><div class="mini">${miniFace()}</div><div><b>${esc(P())} is at home with Lulu</b><span>Last active ${esc(store.lastActive)} · Mood: ${esc(store.mood)}</span></div></div>
+  <div class="trio"><div><b>${talks}</b><span>Conversations</span></div><div><b>${done}/${rs.length}</b><span>Routines done</span></div><div><b>${store.requests.length}</b><span>Asked for you</span></div></div>`;
+  store.notes.forEach((n,i)=>{if(!n.done)h+=`<div class="card note-card"><h3>From ${esc(n.from)}</h3><p>${esc(n.text)}</p><div class="btnrow"><button class="sec" data-a="note-ok" data-i="${i}">Got it</button></div></div>`});
+  open.forEach(q=>{h+=`<div class="card req ${q.kind}"><h3>${esc(q.text)}</h3><p>${esc(q.t)}${q.kind==='message'?'':' · through Lulu'}</p><div class="btnrow">${q.kind==='message'?`<button class="pri" data-a="reply" data-id="${q.id}">Reply</button>`:`<button class="pri" data-a="call" data-id="${q.id}">Call ${esc(P())}</button>`}<button class="sec" data-a="handled" data-id="${q.id}">Mark handled</button></div></div>`});
+  h+=`<div class="card"><h3>Today's routines</h3><div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow"><time>${esc(t12(r.time))}</time><div><b>${esc(r.name)}</b><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></div>${r.today&&r.today.done?'':`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>
+  <div class="card"><h3>Send ${esc(P())} a message</h3><p>Lulu reads it aloud and lets her reply by voice.</p><form class="compose" id="msgForm"><input id="msgIn" aria-label="Message for ${esc(P())}" placeholder="I'll see you Sunday, Mom" autocomplete="off"><button class="pri">Send</button></form></div>
+  <div class="card"><h3>Activity</h3><ul class="feed2">${store.feed.slice(0,12).map(f=>`<li class="k-${f.k}${f.s?' s':''}"><time>${esc(f.t)}</time><i></i><span>${esc(f.x)}</span></li>`).join('')}</ul><p class="disc">Grey rows are sample events from this morning.</p></div>`;
+  return h}
+function vRoutines(){
+  return store.routines.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(r=>`<button class="card" style="text-align:left;font:inherit;color:inherit" data-a="edit" data-id="${r.id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3>${esc(r.name)}</h3><span style="color:var(--mut);font-size:14px;white-space:nowrap">${esc(t12(r.time))}${r.days?' · '+esc(r.days):''}</span></div><span class="chip"><i style="background:${LV[r.level].c}"></i>${LV[r.level].n} · ${LV[r.level].d.toLowerCase()}</span><p>${r.steps.length} steps · ${esc(previewText(r))}</p></button>`).join('')+`<button class="pri" data-a="new">+ New routine</button><p class="disc">Start with the least help that works. Mary can always ask Lulu for more, and Lulu steps up one level at a time.</p>`}
+function vEdit(){
+  const r=store.routines.find(x=>x.id===editId);if(!r){editId=null;return vRoutines()}
+  return `<label class="fl">Routine<input data-f="name" value="${esc(r.name)}"></label>
+  <div class="row2"><label class="fl">Time<input type="time" data-f="time" value="${esc(r.time)}"></label><label class="fl">Days<select data-f="days"><option value="">Every day</option>${DAYS.map(d=>`<option${r.days===d?' selected':''}>${d}</option>`).join('')}</select></label></div>
+  <div class="fl">Starting level of help<div class="lvseg">${LV.map((l,i)=>`<button data-a="lv" data-i="${i}" aria-pressed="${r.level===i}"><b><i style="background:${l.c}"></i>${l.n}</b><span>${l.d}</span></button>`).join('')}</div></div>
+  <div class="preview"><small>Lulu will say</small><p id="pv">${esc(previewText(r))}</p></div>
+  <label class="fl">Reminder<textarea rows="2" data-f="reminder">${esc(r.reminder)}</textarea></label>
+  <label class="fl">Hint (where things are)<textarea rows="2" data-f="hint">${esc(r.hint)}</textarea></label>
+  <div class="fl">Steps, one instruction each<ol class="steps">${r.steps.map((s,i)=>`<li><input data-step="${i}" value="${esc(s)}" aria-label="Step ${i+1}"><button data-a="delstep" data-i="${i}" aria-label="Remove step ${i+1}">×</button></li>`).join('')}</ol><button class="link" data-a="addstep">+ Add a step</button></div>
+  <div class="btnrow"><button class="pri" data-a="try">Try it on Lulu</button><button class="sec" data-a="back">Save</button>${r.id.startsWith('new')||r.oneoff?`<button class="sec" data-a="delroutine">Delete</button>`:''}</div>
+  <p class="disc">If Mary says "help" or "how", Lulu moves up a level: hint, then step-by-step, then offers to ask ${esc(CG())}.</p>`}
+function vInsights(){
+  const rows=store.routines.filter(r=>WEEK[r.id]||r.today).map(r=>({r,w:weekOf(r)}));
+  const appt=store.routines.find(r=>r.id==='appt'),aw=weekOf(appt);
+  let h=`<div class="card"><h3>This week</h3><p>How much help ${esc(P())} asked for in each routine.</p><div class="legend">${LV.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join('')}</div><div class="itab">${rows.map(({r,w})=>`<div class="irow"><b>${esc(r.name)}</b><span style="font-size:13px;color:var(--mut);white-space:nowrap">${w.done}/${w.of} days</span><div class="meta">${distBar(w.d)}<span class="obs ${/More|guided/i.test(w.vs)?'up':/Fewer/.test(w.vs)?'down':''}">${esc(w.vs)}</span></div></div>`).join('')}<div class="irow"><b>Music and reminiscence</b><span style="font-size:13px;color:var(--mut)">${5+(store.music>1?1:0)}/7 days</span><div class="meta"><span>Self-initiated</span><span class="obs down">More engagement</span></div></div></div></div>`;
+  if(!store.sugDismissed&&aw.d[2]+aw.d[3]>0)h+=`<div class="card note-card"><h3>Suggestion</h3><p>${esc(P())} asked for step-by-step guidance getting ready for appointments on ${aw.d[2]+aw.d[3]} of ${aw.of} days. Would you like to add a clearer hint or photo steps to this routine?</p><div class="btnrow"><button class="pri" data-a="edit" data-id="appt">Open routine</button><button class="sec" data-a="sug-x">Dismiss</button></div></div>`;
+  h+=`<div class="card"><h3>Questions Lulu answered for you</h3><p>"When is ${esc(CG())} visiting?" was asked ${store.repeatsWeek+store.repeats} times this week (${store.repeats} today). Lulu gave the same calm answer each time.</p></div>
+  <div class="card"><h3>Engagement</h3><p>Memory game: ${esc(store.lastGame)} words last time. Mood check-ins: ${esc(store.moods.concat(store.mood?['Today: '+store.mood]:[]).join(', '))}.</p></div>
+  <p class="disc">These are observations of how ${esc(P())} uses Lulu. They are not a clinical assessment of memory or proof that a task was done.</p>`;
+  return h}
+function vProfile(){
+  const p=store.profile,s=store.settings;
+  return `<div class="card st"><div class="mini" style="background:#e3efed;color:#2b6f6a;font-family:Fredoka,sans-serif;font-size:24px;font-weight:600">MT</div><div><b>${esc(p.full)}, ${p.age}</b><span>Alzheimer's disease, early-to-moderate</span></div></div>
+  <div class="card"><h3>People Lulu knows</h3><div class="people">${p.people.map(([i,n,d])=>`<div><em>${esc(i)}</em><span><b>${esc(n)}</b><small>${esc(d)}</small></span></div>`).join('')}</div></div>
+  <div class="card"><h3>Interests</h3><p>Lulu uses these for conversation, music and activities.</p><div class="tags">${p.interests.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><form class="compose" id="intForm"><input id="intIn" placeholder="Add an interest" aria-label="Add an interest" autocomplete="off"><button class="sec">Add</button></form></div>
+  <div class="card"><h3>How to talk with ${esc(p.name)}</h3><ul class="feed2">${p.phrases.map(x=>`<li style="grid-template-columns:minmax(0,1fr)"><span>${esc(x)}</span></li>`).join('')}</ul><p>Avoid: ${esc(p.avoid.join(', '))}</p></div>
+  <div class="card"><h3>Lulu settings</h3>
+    <div class="set"><span>Speech speed<small>${s.rate<.86?'Slower':s.rate>.98?'Faster':'Gentle'}</small></span><input type="range" min="0.75" max="1.05" step="0.05" value="${s.rate}" data-set="rate" aria-label="Speech speed"></div>
+    <div class="set"><span>Time to answer<small>How long Lulu waits after Mary pauses</small></span><div class="seg3">${[[1500,'Short'],[3000,'Longer'],[5000,'Longest']].map(([v,l])=>`<button data-a="wait" data-v="${v}" aria-pressed="${s.wait===v}">${l}</button>`).join('')}</div></div>
+    <div class="set"><span>Privacy mode<small>Family sees that Mary talked, not what she said</small></span><button class="sw2" data-a="privacy" aria-pressed="${s.privacy}" aria-label="Privacy mode"></button></div>
+    <div class="set"><span>Share weekly summary with care team<small>Riverside Memory Clinic, with Mary's consent</small></span><button class="sw2" data-a="share" aria-pressed="${s.share}" aria-label="Share with care team"></button></div></div>
+  <div class="card"><h3>Family and care team</h3><div class="people"><div><em>S</em><span><b>Sarah (you)</b><small>All requests, daily summary</small></span></div><div><em>L</em><span><b>Leo</b><small>Messages and photos</small></span></div><div><em>R</em><span><b>Riverside Memory Clinic</b><small>${s.share?'Weekly summary':'Sharing paused'}</small></span></div></div></div>`}
+function renderApp(){
+  const scr=$('#appBody');
+  if(scr.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){appDirty=true;return}
+  appDirty=false;
+  const T={today:`${P()}'s day`,routines:'Routines',insights:'Insights',profile:'Care profile'};
+  $('#appHead').innerHTML=appTab==='routines'&&editId?`<button class="back" data-a="back">‹ Routines</button><h2>Edit routine</h2>`:`<small>Lulu Care · ${new Date().toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2>`;
+  scr.innerHTML=appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='insights'?vInsights():vProfile();
+  $('#tabbar').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${appTab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
+  $('#sbTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
 }
-function renderRead(){
-  const done=reminders.filter(r=>r.done).length,tot=reminders.length,open=reminders.find(r=>!r.done);
-  const talks=feed.filter(f=>f.k==='voice').length;
-  $('#readHead').textContent=alerts?'Needs attention: alert sent':open?'One reminder still open':'Steady day so far';
-  $('#readSub').textContent=open?`Waiting on: ${open.label}.`:`Last mood: ${lastMood}. Everything due is done.`;
-  $('#stats').innerHTML=[[talks,'Conversations'],[`${done}/${tot}`,'Reminders'],[lastMood,'Mood'],[lastGame,'Memory game']].map(([b,s])=>`<div><b>${String(b).replace(/[<>&]/g,'')}</b><span>${s}</span></div>`).join('');
-}
-function renderRoom(){
-  const L={lights:'Lights',blinds:'Blinds open',coffee:'Coffee plug'};
-  $('#room').innerHTML=Object.keys(L).map(k=>`<button class="tog" data-r="${k}" aria-pressed="${room[k]}">${L[k]}</button>`).join('');
-}
-function setRoom(k,v,how){room[k]=v;renderRoom();const L={lights:['Lights on','Lights off'],blinds:['Blinds opened','Blinds closed'],coffee:['Coffee plug on','Coffee plug off']};log('device',`${L[k][v?0:1]} (${how})`)}
-$('#room').onclick=e=>{const b=e.target.closest('button');if(b)setRoom(b.dataset.r,!room[b.dataset.r],'touch')};
-$('#privacy').onclick=e=>{privacy=!privacy;e.currentTarget.setAttribute('aria-pressed',privacy);log('nudge',privacy?'Privacy mode on: conversations hidden from family':'Privacy mode off')};
-renderFeed();renderRead();renderRoom();
+$('#appBody').addEventListener('focusout',()=>{setTimeout(()=>{if(appDirty)renderApp()},50)});
+const phone=$('#phone');
+phone.addEventListener('click',e=>{
+  const tb=e.target.closest('[data-tab]');if(tb){appTab=tb.dataset.tab;editId=null;$('#appBody').scrollTop=0;renderApp();return}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,r=store.routines.find(x=>x.id===(b.dataset.id||editId));
+  if(a==='run'&&r){runRoutine(r,'app');return}
+  if(a==='edit'){appTab='routines';editId=b.dataset.id;$('#appBody').scrollTop=0}
+  if(a==='back'){if(editId&&r)log('setup',`${CG()} updated "${r.name}"`);editId=null}
+  if(a==='lv'&&r){r.level=+b.dataset.i}
+  if(a==='addstep'&&r){r.steps.push('')}
+  if(a==='delstep'&&r){r.steps.splice(+b.dataset.i,1)}
+  if(a==='try'&&r){runRoutine(r,'app');return}
+  if(a==='delroutine'&&r){store.routines=store.routines.filter(x=>x!==r);editId=null}
+  if(a==='new'){const id='new'+Date.now();store.routines.push(mkR(id,'New routine',nowHM(),'',1,"It's time to ...",'',['']));editId=id}
+  if(a==='call'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q)q.done=true;callMary();}
+  if(a==='reply'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q)q.done=true;renderApp();const i=$('#msgIn');if(i){i.focus();i.scrollIntoView({block:'center'})}return}
+  if(a==='handled'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q)q.done=true}
+  if(a==='note-ok'){store.notes[+b.dataset.i].done=true}
+  if(a==='sug-x'){store.sugDismissed=true}
+  if(a==='wait'){store.settings.wait=+b.dataset.v}
+  if(a==='privacy'){store.settings.privacy=!store.settings.privacy;log('setup',store.settings.privacy?'Privacy mode on':'Privacy mode off');return}
+  if(a==='share'){store.settings.share=!store.settings.share;log('care',store.settings.share?'Sharing with care team turned on':'Sharing with care team paused');return}
+  renderAll();
+});
+phone.addEventListener('input',e=>{
+  const r=store.routines.find(x=>x.id===editId),el=e.target;
+  if(el.dataset.set==='rate'){store.settings.rate=+el.value;return}
+  if(!r)return;
+  if(el.dataset.f)r[el.dataset.f]=el.value;
+  if(el.dataset.step!=null)r.steps[+el.dataset.step]=el.value;
+  const pv=$('#pv');if(pv)pv.textContent=previewText(r);
+});
+phone.addEventListener('change',e=>{if(e.target.dataset.set==='rate'){renderApp();say("This is how fast I'll talk.",null)}});
+phone.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='msgForm'){const v=$('#msgIn').value.trim();if(!v)return;$('#msgIn').value='';$('#msgIn').blur();sendToMary(v)}
+  if(e.target.id==='intForm'){const v=$('#intIn').value.trim();if(!v)return;store.profile.interests.push(v);$('#intIn').value='';$('#intIn').blur();renderApp()}
+});
+
+/* ---------- clinician portal ---------- */
+const CASE=[{n:'Robert Kim',a:81,dx:"Alzheimer's, moderate",next:'Jan 6',trend:'Stable',flag:0},{n:'Linda Alvarez',a:72,dx:'Mixed dementia, mild',next:'Dec 22',trend:'Two evening routines missed',flag:1},{n:'Harold Brooks',a:79,dx:"Alzheimer's, moderate",next:'Jan 12',trend:'Sharing paused by family',flag:0}];
+function weekTotals(){const t=[0,0,0,0];let done=0,of=0;store.routines.forEach(r=>{const w=weekOf(r);w.d.forEach((v,i)=>t[i]+=v);done+=w.done;of+=w.of});return {t,done,of}}
+function renderClin(){
+  const el=$('#clinView'),s=store.settings,W=weekTotals(),p=store.profile;
+  const help=store.requests.length+3,eng=6;
+  const rows=[{n:p.full,a:p.age,dx:"Alzheimer's, early-to-moderate",next:'Dec 18',trend:s.share?'More help before appointments':'Sharing paused by family',flag:s.share?1:0,me:1},...CASE];
+  let h=`<div class="cl-top"><div><small>Riverside Memory Clinic · Care team portal</small><h2>Between-visit summaries</h2></div><div class="who">Dr. Ana Reyes, neurologist<br>James Lee, RN, dementia care navigator</div></div>
+  <div class="cpanel"><h3>Caseload</h3><div class="scroll"><table class="ctable"><thead><tr><th>Patient</th><th class="hide-sm">Diagnosis</th><th>Next visit</th><th>This week</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.me?'sel':''}"><td><b>${esc(r.n)}</b><small>${r.a}</small></td><td class="hide-sm">${esc(r.dx)}</td><td style="white-space:nowrap">${esc(r.next)}</td><td>${r.flag?'<span class="flag"></span>':''}${esc(r.trend)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  if(!s.share){el.innerHTML=h+`<div class="cpanel paused"><h3>${esc(p.full)}: sharing paused</h3><p class="sub" style="margin:0">${esc(CG())} has paused sharing Lulu summaries with the care team. Nothing from this week is shown until she turns it back on in her app.</p></div>`;return}
+  const all=[...PAST,{l:'This week',d:W.t}];
+  const max=Math.max(...all.map(w=>w.d.reduce((a,b)=>a+b,0)));
+  const pct=W.of?Math.round(W.done/W.of*100):0;
+  const appt=weekOf(store.routines.find(r=>r.id==='appt'));
+  const bullets=[
+    `Completed ${W.done} of ${W.of} scheduled routines with Lulu this week (${pct}%). Most often needed: ${typical(W.t).toLowerCase()} help.`,
+    `Needed step-by-step guidance getting ready for appointments on ${appt.d[2]+appt.d[3]} of ${appt.of} days. Last month this routine was mostly a reminder.`,
+    `Asked when ${CG()} is visiting ${store.repeatsWeek+store.repeats} times; Lulu answered each time, so ${CG()} did not have to.`,
+    `Mood check-ins: ${store.moods.concat(['Today: '+store.mood]).join(', ')}.`,
+    `${help} requests for ${CG()}'s help through Lulu this week.`+(store.alerts?` ${store.alerts} help alert${store.alerts>1?'s':''} today.`:'')];
+  h+=`<div class="cgrid"><div class="ccol">
+    <div class="cpanel"><div class="phead"><h3>${esc(p.full)}, ${p.age}</h3><p>Caregiver: ${esc(CG())} Thompson (daughter) · shared by ${esc(CG())}, consent on file</p></div>
+      <div class="kpis"><div><b>${pct}%</b><span>Routines completed with Lulu</span></div><div><b class="word">${esc(typical(W.t))}</b><span>Most common level of help</span></div><div><b>${help}</b><span>Requests for family help</span></div><div><b>${eng}/7</b><span>Days with music or reminiscence</span></div></div></div>
+    <div class="cpanel"><h3>Step-by-step help is rising, mostly before appointments</h3><p class="sub">Level of help Mary asked for across all routines, last 4 weeks</p>
+      ${all.map(w=>{const tot=w.d.reduce((a,b)=>a+b,0);return `<div class="wk"><span>${esc(w.l)}</span><div class="stack" style="width:${tot/max*100}%">${w.d.map((v,i)=>v?`<span style="width:${v/tot*100}%;background:${LV[i].c}" title="${LV[i].n}: ${v}">${v>2?v:''}</span>`:'').join('')}</div><output>${tot}</output></div>`}).join('')}
+      <div class="legend">${LV.map(l=>`<span><i style="background:${l.c}"></i>${l.n} (${l.d.toLowerCase()})</span>`).join('')}</div></div>
+    <div class="cpanel"><h3>By routine, this week</h3><div class="scroll"><table class="ctable"><thead><tr><th>Routine</th><th>Done</th><th>Usual help</th><th>Help mix</th><th class="hide-sm">vs last month</th></tr></thead><tbody>${store.routines.filter(r=>WEEK[r.id]||r.today).map(r=>{const w=weekOf(r);return `<tr><td>${esc(r.name)}</td><td style="white-space:nowrap">${w.done}/${w.of}</td><td>${esc(typical(w.d))}</td><td style="min-width:90px">${distBar(w.d)}</td><td class="hide-sm">${esc(w.vs)}</td></tr>`}).join('')}</tbody></table></div></div>
+  </div><div class="ccol">
+    <div class="cpanel"><h3>For the Dec 18 visit</h3><ul class="vs">${bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul><div class="btnrow"><button class="pri" data-c="export">Prepare visit summary</button></div></div>
+    <div class="cpanel"><h3>Noted by ${esc(CG())}</h3><ul class="vs"><li>"Mom seems more anxious the morning of appointments." (Tue)</li><li>"She's been enjoying the music in the afternoons." (Thu)</li></ul></div>
+    <div class="cpanel"><h3>Care plan follow-ups</h3>${store.recs.map((r,i)=>`<label class="chk"><input type="checkbox" data-c="rec" data-i="${i}" ${r.done?'checked':''}><span>${esc(r.text)}<small>${esc(r.owner)}</small></span></label>`).join('')}
+      <form class="cform" id="noteForm"><label class="fl" style="color:var(--muted)">Send a note to ${esc(CG())}'s app<textarea id="noteIn" placeholder="Try adding a photo of the front-door hook to the appointment routine."></textarea></label><div class="btnrow"><button class="pri">Send to Lulu Care</button></div></form></div>
+  </div></div>
+  <p class="note">Observations of how ${esc(p.name)} uses Lulu, shared with her family's consent. They are not a clinical assessment of cognition or verified task completion. Sample patients and data.</p>`;
+  el.innerHTML=h}
+const clinView=$('#clinView');
+clinView.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;
+  if(b.dataset.c==='export')toast('Visit summary prepared for the Dec 18 chart note (demo)');
+  if(b.dataset.c==='rec'){store.recs[+b.dataset.i].done=b.checked}});
+clinView.addEventListener('submit',e=>{e.preventDefault();const v=$('#noteIn').value.trim();if(!v)return;
+  store.notes.push({from:'Dr. Reyes',text:v,done:false});store.recs.push({text:v,owner:CG(),done:false});log('care','Dr. Reyes sent a note to Sarah');toast(`Sent to ${CG()}'s Lulu Care app`)});
+
+/* ---------- views ---------- */
+let view='home';
+function setView(v){view=['home','clinician','face'].includes(v)?v:'home';
+  $('#mainView').hidden=view==='clinician';$('#clinView').hidden=view!=='clinician';
+  $('#phone').hidden=view!=='home';$('#faceCtl').hidden=view!=='face';$('#mainView').classList.toggle('face',view==='face');document.body.classList.toggle('clin-on',view==='clinician');
+  document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===view?'page':'false'));
+  renderAll()}
+function renderAll(){if(view==='home')renderApp();if(view==='clinician')renderClin()}
+addEventListener('hashchange',()=>setView(location.hash.slice(1)));
 
 /* ---------- voice I/O ---------- */
 const statusEl=$('#status'),statusText=$('#statusText'),mic=$('#mic');
@@ -380,14 +698,14 @@ let tts=null,dict=null,sample=null,ttsOff=false,dictState='loading';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* Outside Claude: the browser's own speech recognition (Chrome, Edge, Safari over https) and speech synthesis */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const HINT_OK='Each turn: tap the mic (or press Space), speak, then pause. Sam answers out loud.';
+const HINT_OK='Each turn: tap the mic (or press Space), speak, then pause. Lulu answers out loud.';
 const cl=window.claude;
 if(cl&&cl.use){
   cl.use('tts').then(t=>{tts=t;if(t){t.onState(({state})=>{if(mode==='speaking')S.speaking=state==='speaking'||state==='starting'})}}).catch(()=>{});
   cl.use('sample').then(s=>{sample=s}).catch(()=>{});
   cl.use('dictation').then(d=>{dict=d;dictState=d?'ready':'none';if(d)wireDict(d);else noVoice()}).catch(()=>{dictState='none';noVoice()});
 }else{dictState='none';noVoice()}
-function noVoice(){$('#hint').textContent=SR?HINT_OK:'Voice input needs Chrome, Edge or Safari. Type below or tap an idea; Sam still answers out loud.'}
+function noVoice(){$('#hint').textContent=SR?HINT_OK:'Voice input needs Chrome, Edge or Safari. Type below or tap an idea; Lulu still answers out loud.'}
 let voice=null,utt=null;
 function pickVoice(){try{const vs=speechSynthesis.getVoices(),lang=(navigator.language||'en-US').slice(0,2);
   voice=['Samantha','Google US English','Microsoft Aria Online (Natural) - English (United States)','Microsoft Jenny Online (Natural) - English (United States)','Karen','Moira','Daniel'].map(n=>vs.find(v=>v.name===n)).find(Boolean)
@@ -402,14 +720,14 @@ function synth(text){return new Promise(res=>{
     const next=()=>{if(done)return;if(i>=parts.length)return finish();
       const u=new SpeechSynthesisUtterance(parts[i++]);utt=u;
       if(voice){u.voice=voice;u.lang=voice.lang}else u.lang=navigator.language||'en-US';
-      u.rate=.95;u.onend=next;u.onerror=e=>{if(e.error==='not-allowed')$('#hint').textContent='Tap anywhere on the page once so the browser lets Sam speak.';finish()};
+      u.rate=Math.min(1.1,store.settings.rate+.03);u.onend=next;u.onerror=e=>{if(e.error==='not-allowed')$('#hint').textContent='Tap anywhere on the page once so the browser lets Lulu speak.';finish()};
       speechSynthesis.speak(u)};
     if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
     speechSynthesis.resume();
     next();
   }catch(e){finish()}
 })}
-/* Hosted outside Claude: /.netlify/functions/tts gives Sam a natural voice; the browser voice is the backup */
+/* Hosted outside Claude: /.netlify/functions/tts gives Lulu a natural voice; the browser voice is the backup */
 let cloudVoiceOff=false;
 const audioEl=new Audio();audioEl.preload='auto';
 const SILENT='data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
@@ -420,7 +738,7 @@ async function cloudSpeak(text,id){
   let r;
   try{r=await fetch('/.netlify/functions/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})})}
   catch(e){cloudVoiceOff=true;throw e}
-  if(!r.ok){cloudVoiceOff=true;const msg=await r.text().catch(()=>'');if(r.status===502){console.warn('Sam voice:',msg);$('#hint').textContent='The natural voice is not working (check the voice API key in Netlify), so Sam is using the browser voice.'}throw new Error('tts '+r.status)}
+  if(!r.ok){cloudVoiceOff=true;const msg=await r.text().catch(()=>'');if(r.status===502){console.warn('Lulu voice:',msg);$('#hint').textContent='The natural voice is not working (check the voice API key in Netlify), so Lulu is using the browser voice.'}throw new Error('tts '+r.status)}
   const blob=await r.blob();
   if(id!==sayId)return;
   const url=URL.createObjectURL(blob);
@@ -441,9 +759,9 @@ function browserListen(){
   stopSpeech();
   let fin='',part='';
   rec=new SR();
-  rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
-  rec.onstart=()=>{setMode('listening');$('#hint').textContent=HINT_OK};
-  rec.onresult=e=>{part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}showYou((fin+part).trim(),true)};
+  rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+  rec.onstart=()=>{setMode('listening');$('#hint').textContent=HINT_OK;clearTimeout(silT);silT=setTimeout(()=>{try{rec&&rec.stop()}catch(e){}},9000)};
+  rec.onresult=e=>{part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}showYou((fin+part).trim(),true);clearTimeout(silT);silT=setTimeout(()=>{try{rec&&rec.stop()}catch(e){}},store.settings.wait)};
   rec.onerror=e=>{
     const M={'not-allowed':'Microphone access is blocked. Allow it from the lock icon in the address bar, or type below.','service-not-allowed':'Microphone access is blocked. Allow it from the lock icon in the address bar, or type below.','no-speech':"I didn't hear anything. Tap the mic and try again.",'audio-capture':'No microphone was found.','network':'Speech recognition needs an internet connection.'};
     if(M[e.error])$('#hint').textContent=M[e.error];
@@ -458,12 +776,12 @@ async function say(text,mood,anim){
   if(mood)setMood(mood,true);if(anim==='laugh')laugh();if(anim==='confused')confused();
   setMode('speaking');S.speaking=true;
   try{
-    if(tts&&!ttsOff)await tts.speak(text,{voice:'rounded',rate:.92});
+    if(tts&&!ttsOff)await tts.speak(text,{voice:'rounded',rate:store.settings.rate});
     else if(!tts&&!cloudVoiceOff){try{await cloudSpeak(text,id)}catch(e){if(id===sayId&&'speechSynthesis' in window){S.speaking=true;await synth(text)}}}
     else if(!tts&&'speechSynthesis' in window)await synth(text);
     else await wait(Math.min(6000,900+text.length*45));
   }catch(e){
-    if(e&&(e.code==='not_granted'||e.code==='unavailable')){ttsOff=true;$('#hint').textContent='Reading aloud is off for this page, so Sam shows replies as text.'}
+    if(e&&(e.code==='not_granted'||e.code==='unavailable')){ttsOff=true;$('#hint').textContent='Reading aloud is off for this page, so Lulu shows replies as text.'}
     if(e&&e.code!=='stopped'&&id===sayId)await wait(Math.min(5000,800+text.length*40));
   }
   if(id===sayId&&mode==='speaking'){S.speaking=false;setMode('idle')}
@@ -482,7 +800,7 @@ function wireDict(d){
     }
   });
 }
-function arm(){clearTimeout(silT);silT=setTimeout(()=>{if((heard+partial).trim()&&dict)dict.stop().catch(()=>{})},1500)}
+function arm(){clearTimeout(silT);silT=setTimeout(()=>{if((heard+partial).trim()&&dict)dict.stop().catch(()=>{})},store.settings.wait)}
 function micToggle(){
   if(!dict){
     if(SR&&dictState==='none')return browserListen();
@@ -503,69 +821,111 @@ robot.onclick=()=>{laugh();setMood('happy',true);if(mode==='idle')say(['Hehe, th
 
 /* ---------- brain ---------- */
 const turns=[];let ctx=null;
-const YES=/\b(yes|yeah|yep|sure|ok|okay|please|send it|go ahead|hear it|read it|pick up|answer)\b/,NO=/\b(no|nope|not now|cancel|don'?t|ignore|decline|never ?mind)\b/;
-const FAM={mei:'Mei',daughter:'Mei',kai:'Kai',grandson:'Kai'};
+const YES=/\b(yes|yeah|yep|sure|ok|okay|please|send it|go ahead|hear it|read it|pick up|answer|alright)\b/,NO=/\b(no|nope|not now|cancel|don'?t|ignore|decline|never ?mind|later)\b/;
+const FAM={sarah:'Sarah',daughter:'Sarah',leo:'Leo',grandson:'Leo'};
 const who=t=>{for(const k in FAM)if(t.includes(k))return FAM[k];return null};
 const NUM={a:1,one:1,two:2,three:3,five:5,ten:10,fifteen:15,twenty:20,thirty:30};
 const WORDS=['apple','river','chair','garden','penny','violet','candle','bridge','orange','piano','window','teacup'];
-const JOKES=['Why did the robot go on holiday? It needed to recharge its batteries.','What do you call a sleeping dinosaur? A dino-snore.','Why did the cookie go to the doctor? It was feeling crumby.','What does a robot do at lunchtime? It has a byte.'];
+const JOKES=['Why did the robot go on holiday? It needed to recharge its batteries.','What do you call a sleeping dinosaur? A dino-snore.','Why did the cookie go to the doctor? It was feeling crumby.','What does a robot have for lunch? A byte to eat.'];
+const PHOTOS=['Leo at his graduation last spring, in his blue gown','You and Sarah at the beach in Santa Cruz, holding ice cream cones','Biscuit asleep on the blue chair by the window','Your garden in June, full of yellow roses'];
+let photoI=0;
 const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
-const inbox=[];
-function fireReminder(r){ctx={type:'reminder',r};log('nudge',`Reminder sent: ${r.label}`);say(`Reminder to ${r.label}. Say completed when finished, or let me know if you need more time.`,'default')}
-function summary(){const done=reminders.filter(r=>r.done).length,open=reminders.find(r=>!r.done),n=feed.filter(f=>f.k==='voice').length;
-  return `Today we've talked ${n} times, and you've finished ${done} of ${reminders.length} reminders. ${open?`You still have one to do: ${open.label}.`:'Everything is done.'} You told me you felt ${lastMood}.`}
+const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$/.test(s)?s:s+'.'};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function askCaregiver(text,kind){store.requests.unshift({id:String(Date.now()+Math.random()),t:clock(),text,kind,done:false});log(kind==='alert'?'alert':'request',text)}
+function upcoming(n){const hm=nowHM();return todayRoutines().filter(r=>!(r.today&&r.today.done)&&r.time>=hm).slice(0,n)}
+function dayPlan(){const u=upcoming(2);return (u.length?`Coming up: ${u.map(r=>`${r.name.toLowerCase()} at ${t12(r.time)}`).join(', and ')}. `:'')+`${CG()} is visiting ${store.profile.nextVisit}.`}
+
+/* routines at four levels of help */
+function routineIntro(c){const r=c.r;
+  if(c.level===2&&!r.steps.filter(Boolean).length)c.level=1;
+  if(c.level===0)return `${ok(r.reminder)} Say done when you've finished, or ask me for a hint.`;
+  if(c.level===1)return `${ok(r.reminder)} ${ok(r.hint)} Say done when you've finished, or ask me to walk you through it.`;
+  if(c.level===2)return `${ok(r.reminder)} Let's do it together, one step at a time. First: ${ok(r.steps[0])} Say next when you're ready.`;
+  return `${ok(r.reminder)} Would you like me to ask ${CG()} to help?`}
+function runRoutine(r,src){
+  r.steps=r.steps.filter(s=>String(s).trim());
+  r.today={max:r.level,done:false,t:clock()};
+  ctx={type:'routine',r,level:r.level,step:0};
+  log('routine',`${r.name}: started${src==='app'?' from the app':src==='schedule'?' on schedule':''} · ${LV[r.level].n}`);
+  return say(routineIntro(ctx))}
+function finishRoutine(c){const T=c.r.today;T.done=true;T.t=clock();ctx=null;log('routine',`${c.r.name}: done · ${LV[T.max].n}`);
+  return say(pick([`Well done, ${P()}. That's done.`,'Nice work. All finished.',"That's everything. Well done."]),'happy')}
+function routineCtx(t){
+  const c=ctx,r=c.r,T=r.today;
+  if(/\b(later|not now|stop|skip|another time|cancel)\b/.test(t)){ctx=null;T.postponed=true;log('routine',`${r.name}: postponed by ${P()}`);return say("That's okay. We can do it a little later.")}
+  const helpRe=/\b(help|hint|how|where|don'?t know|can'?t|cannot|not sure|confused|lost|forgot)\b/;
+  const doneRe=/\b(done|finished|complete|completed|did it|all set|next|got it|ok|okay|yes|ready)\b/;
+  const repRe=/\b(repeat|again|say that|what was|pardon|sorry|what\?)\b/;
+  if(c.level===3){
+    if(NO.test(t)){c.level=2;c.step=0;T.max=Math.max(T.max,2);if(!r.steps.length)return say(`Okay. ${ok(r.hint)} Say done when you've finished.`);return say(`Okay, let's try it together. First: ${ok(r.steps[0])} Say next when you're ready.`)}
+    if(YES.test(t)){ctx=null;T.help=true;T.max=3;askCaregiver(`${P()} asked for help with ${r.name.toLowerCase()}`,'help');return say(`I've asked ${CG()} to help. She'll get back to you soon.`,'happy')}
+    return say(`Would you like me to ask ${CG()} for help? You can say yes or no.`)}
+  if(c.level<2){
+    if(helpRe.test(t)){c.level++;if(c.level===2&&!r.steps.length)c.level=3;T.max=Math.max(T.max,c.level);
+      if(c.level===1)return say(`${ok(r.hint)} Say done when you've finished.`);
+      if(c.level===2){c.step=0;return say(`Let's do it together, one step at a time. First: ${ok(r.steps[0])} Say next when you're ready.`)}
+      return say(`Would you like me to ask ${CG()} to help?`)}
+    if(repRe.test(t))return say(routineIntro(c));
+    if(doneRe.test(t))return finishRoutine(c);
+    return null}
+  if(helpRe.test(t)){if(c.hinted){c.level=3;T.max=3;return say(`Would you like me to ask ${CG()} to help with ${r.name.toLowerCase()}?`)}c.hinted=true;return say(`${ok(r.hint)} The step is: ${ok(r.steps[c.step])}`)}
+  if(repRe.test(t))return say(`Step ${c.step+1}: ${ok(r.steps[c.step])}`);
+  if(doneRe.test(t)){c.step++;c.hinted=false;if(c.step>=r.steps.length)return finishRoutine(c);return say(`${c.step===r.steps.length-1?'Last step':'Next'}: ${ok(r.steps[c.step])}`)}
+  return null}
+
+/* family connection */
+function sendToMary(text){log('message',`${CG()} sent a message`+(store.settings.privacy?'':`: "${text}"`));ctx={type:'msg-ask',to:CG()};return say(`Here's a message from ${CG()}. ${ok(text)} Would you like to reply?`,'happy')}
+function callMary(){ctx={type:'call',who:CG()};log('call',`${CG()} called through Lulu`);return say(`${CG()} is calling. Would you like to pick up?`,'happy')}
 function moodReply(t){
-  if(/\b(pain|hurt|hurts|ache|dizzy|sick|unwell)\b/.test(t)){lastMood='unwell';log('mood','Mood check-in: unwell, family notified');return say("I'm sorry you're not feeling well. I've let Mei know so she can check in. If it gets worse, tell me and I'll alert your care team.",'tired')}
-  if(/\b(not (good|great|well|fine|so good)|sad|lonely|down|miss|bored|upset|blue)\b/.test(t)){lastMood='low';log('mood','Mood check-in: low');ctx={type:'call',who:'Mei',offer:true};return say("I'm sorry you're feeling that way. Would you like me to call Mei for a chat?",'tired')}
-  if(/\b(tired|sleepy|exhausted|didn'?t sleep)\b/.test(t)){lastMood='tired';log('mood','Mood check-in: tired');return say('A short rest after lunch might help. I can remind you if you like.','tired')}
-  if(/\b(good|great|wonderful|happy|fine|well|lovely|excited|alright|okay)\b/.test(t)){lastMood='cheerful';log('mood','Mood check-in: cheerful');return say("That's lovely to hear. What would you like to do today?",'happy')}
-  return null;
-}
+  if(/\b(pain|hurt|hurts|ache|dizzy|sick|unwell)\b/.test(t)){store.mood='unwell';log('mood','Mood check-in: unwell');askCaregiver(`${P()} said she isn't feeling well`,'call');return say(`I'm sorry you're not feeling well. I've let ${CG()} know so she can check on you. If it gets worse, tell me right away.`,'tired')}
+  if(/\b(not (good|great|well|fine|so good)|sad|lonely|down|miss|bored|upset|blue|worried|scared)\b/.test(t)){store.mood='low';log('mood','Mood check-in: low');ctx={type:'call-offer',who:CG()};return say(`I'm sorry you're feeling that way. I'm right here with you. Would you like me to ask ${CG()} to call you?`,'tired')}
+  if(/\b(tired|sleepy|exhausted|didn'?t sleep)\b/.test(t)){store.mood='tired';log('mood','Mood check-in: tired');return say('A short rest in the blue chair might help. I can play some soft music if you like.','tired')}
+  if(/\b(good|great|wonderful|happy|fine|well|lovely|excited|alright|okay)\b/.test(t)){store.mood='cheerful';log('mood','Mood check-in: cheerful');return say(`That's lovely to hear. ${dayPlan()}`,'happy')}
+  return null}
 function onCtx(t,raw){
   const c=ctx;
-  if(c.type==='reminder'){
-    if(/\b(complete|completed|done|finished|took (it|them)|did it)\b/.test(t)){c.r.done=true;ctx=null;log('reminder',`${cap(c.r.label)}: completed`);return say('Reminder marked as done. Nice work.','happy')}
-    if(/more time|not yet|later|wait|a minute/.test(t)){log('reminder',`${cap(c.r.label)}: asked for more time`);return say("Sounds good. I'll wait here. Let me know when it's complete.")}
-    return null;
-  }
-  if(c.type==='msg-hear'){if(NO.test(t)){ctx=null;return say("Okay, I'll keep it for later.")}if(YES.test(t)){ctx={type:'msg-ask',to:c.m.from};return say(`${c.m.from} says: ${c.m.text} Would you like to respond?`,'happy')}}
-  if(c.type==='msg-ask'){if(NO.test(t)){ctx=null;return say('Okay. Just ask me if you change your mind.')}if(YES.test(t)){ctx={type:'msg-reply',to:c.to};return say("Say your reply aloud, and I'll send it.")}}
-  if(c.type==='msg-reply'){ctx={type:'msg-confirm',to:c.to,text:raw};return say(`You are replying: ${raw}. Would you like to send it?`)}
-  if(c.type==='msg-confirm'){if(NO.test(t)){ctx={type:'msg-reply',to:c.to};return say('Okay. What would you like to say instead?')}if(YES.test(t)){ctx=null;log('message',`Message sent to ${c.to}`+(privacy?'':`: "${c.text}"`));return say('Your message has been sent.','happy')}}
-  if(c.type==='call'){if(NO.test(t)){ctx=null;log('call',`Call with ${c.who} declined`);return say(c.offer?"Okay. I'm right here if you want to talk.":`I'll let ${c.who} know you'll call back.`)}if(YES.test(t)||/pick|answer|call/.test(t)){ctx=null;log('call',`Video call with ${c.who} (simulated)`);return say(`Connecting you to ${c.who}. Enjoy your chat.`,'happy')}}
-  if(c.type==='game'){ctx=null;const got=c.words.filter(w=>t.includes(w)).length;lastGame=`${got}/3`;log('game',`Memory game: ${got} of 3 words`);
+  if(c.type==='routine')return routineCtx(t);
+  if(c.type==='msg-hear'){if(NO.test(t)){ctx=null;return say("Okay, I'll keep it for later.")}if(YES.test(t)){ctx={type:'msg-ask',to:c.m.from};return say(`${c.m.from} says: ${ok(c.m.text)} Would you like to reply?`,'happy')}}
+  if(c.type==='msg-ask'){if(NO.test(t)){ctx=null;return say('Okay. Just ask me if you change your mind.')}if(YES.test(t)){ctx={type:'msg-reply',to:c.to};return say("Say your reply, and I'll send it.")}}
+  if(c.type==='msg-reply'){ctx={type:'msg-confirm',to:c.to,text:raw};return say(`You said: ${ok(raw)} Should I send it?`)}
+  if(c.type==='msg-confirm'){if(NO.test(t)){ctx={type:'msg-reply',to:c.to};return say('Okay. What would you like to say instead?')}if(YES.test(t)){ctx=null;store.requests.unshift({id:String(Date.now()),t:clock(),text:`${P()} replied: "${c.text}"`,kind:'message',done:false});log('message',`${P()} replied to ${c.to}`+(store.settings.privacy?'':`: "${c.text}"`));return say('Your message has been sent.','happy')}}
+  if(c.type==='call'){if(NO.test(t)){ctx=null;log('call',`Call from ${c.who} declined`);return say(`I'll let ${c.who} know you'll talk later.`)}if(YES.test(t)||/pick|answer/.test(t)){ctx=null;log('call',`Video call with ${c.who} (simulated)`);return say(`Connecting you to ${c.who}. Enjoy your chat.`,'happy')}}
+  if(c.type==='call-offer'){if(NO.test(t)){ctx=null;return say("Okay. I'm right here if you want to talk.")}if(YES.test(t)){ctx=null;askCaregiver(`${P()} would like ${c.who} to call her`,'call');return say(`I've asked ${c.who} to call you. She'll be in touch soon.`,'happy')}}
+  if(c.type==='start-offer'){if(NO.test(t)){ctx=null;return say("Okay. I'll remind you when it's time.")}if(YES.test(t))return runRoutine(c.r,'voice')}
+  if(c.type==='photos'){if(YES.test(t)||/another|more|next/.test(t)){photoI=(photoI+1)%PHOTOS.length;log('engage','Looked at family photos');return say(`Here's another: ${PHOTOS[photoI]}. Would you like to see one more?`,'happy')}if(NO.test(t)){ctx=null;return say('Those are lovely memories.','happy')}}
+  if(c.type==='game'){ctx=null;const got=c.words.filter(w=>t.includes(w)).length;store.lastGame=`${got}/3`;log('game',`Memory game: ${got} of 3 words`);
     if(got===3)return say('Wonderful, you got all three!','happy','laugh');
     if(got===2)return say(`Two out of three, very good. The words were ${c.words.join(', ')}.`,'happy');
-    return say(`That's alright. The words were ${c.words.join(', ')}. We'll try again later.`)}
+    return say(`That's alright. The words were ${c.words.join(', ')}. We'll play again another time.`)}
   if(c.type==='mood'){ctx=null;return moodReply(t)}
-  return null;
-}
+  return null}
 const INTENTS=[
-  [/\b(help me|i fell|i'?ve fallen|fallen|emergency|can'?t breathe|chest pain|call 911|ambulance)\b/,()=>{alerts++;ctx=null;log('alert','Alert sent to care team and Mei (demo)');S.mood='tired';cfg.hAmp=1;setTimeout(()=>{cfg.hAmp=0},4000);return say("I'm letting your care team and Mei know right now. Stay where you are. Someone is on the way.",'tired')}],
-  [/\b(what time|the time|what day|today'?s date|what'?s the date)\b/,t=>{const d=new Date();return say(/day|date/.test(t)?`Today is ${d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}.`:`It's ${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}.`)}],
-  [/\b(light|lights|lamp)\b/,t=>{const on=!/\boff\b/.test(t);setRoom('lights',on,'voice');return say(on?'Lights are on.':'Lights are off.')}],
-  [/\b(blind|blinds|curtain|curtains)\b/,t=>{const op=!/\b(close|shut|down)\b/.test(t);setRoom('blinds',op,'voice');return say(op?'Opening the blinds.':'Closing the blinds.')}],
-  [/\bcoffee\b/,t=>{const on=!/\boff\b/.test(t);setRoom('coffee',on,'voice');return say(on?'The coffee machine is on.':'Coffee machine off.','happy')}],
-  [/\bremind me\b/,t=>{const m=t.match(/remind me (?:to )?(.+?)(?: in (\d+|a|one|two|five|ten|fifteen|twenty|thirty) minutes?)?$/);const label=(m&&m[1]||'check in').trim(),mins=m&&m[2]?(NUM[m[2]]||+m[2]):60;const r={label,done:false};reminders.push(r);setTimeout(()=>fireReminder(r),mins*60000);log('reminder',`Reminder set: ${label} (in ${mins} min)`);return say(`Okay, I'll remind you to ${label} in ${mins===60?'an hour':mins+' minute'+(mins>1?'s':'')}.`)}],
-  [/\b(any messages|my messages|read (my )?message|new message)\b/,()=>{const m=inbox.shift();if(!m)return say('No new messages right now.');ctx={type:'msg-hear',m};return say(`You have a message from ${m.from}. Would you like to hear it?`)}],
+  [/\b(help me|i fell|i'?ve fallen|fallen|emergency|can'?t breathe|chest pain|call 911|ambulance)\b/,()=>{store.alerts++;ctx=null;askCaregiver(`Help alert: ${P()} asked for urgent help`,'alert');S.mood='tired';cfg.hAmp=1;setTimeout(()=>{cfg.hAmp=0},4000);return say(`I'm letting ${CG()} and your care team know right now. Stay where you are. Someone is on the way.`,'tired')}],
+  [/\b(when (is|will|does) (sarah|my daughter)|is (sarah|my daughter) (coming|visiting)|(sarah|my daughter) (coming|visiting))\b/,()=>{store.repeats++;if(store.repeats===1||store.repeats%3===0)log('voice',`Asked when ${CG()} is visiting (${store.repeats} today)`);return say(`${CG()} is visiting ${store.profile.nextVisit}. She's looking forward to seeing you.`,'happy')}],
+  [/\b(talk to|speak (to|with)|call|ring|phone|see)\b.*\b(sarah|daughter|leo|grandson)\b/,t=>{const p=who(t)||CG();askCaregiver(`${P()} would like to talk to ${p}`,'call');return say(`I've let ${p} know you'd like to talk. ${p==='Leo'?'He':'She'}'ll call you soon.`,'happy')}],
+  [/\bneed help\b|\bcan you help\b/,()=>{ctx={type:'call-offer',who:CG()};return say(`I'm here. Would you like me to ask ${CG()} to call you?`)}],
+  [/\b(what time|the time|what day|today'?s date|what'?s the date|what is the date)\b/,t=>{const d=new Date();return say(/day|date/.test(t)?`Today is ${d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}.`:`It's ${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}.`)}],
+  [/\b(what('?s| is) next|what (should|do|can) i do|what now|what'?s on today|what do i have today|my plan)\b/,()=>{const r=upcoming(1)[0];if(!r)return say(`You're all done for today. ${CG()} is visiting ${store.profile.nextVisit}. Would you like some music?`,'happy');ctx={type:'start-offer',r};return say(`Next is ${r.name.toLowerCase()} at ${t12(r.time)}. Would you like to start now?`)}],
+  [/\bremind me\b/,t=>{const m=t.match(/remind me (?:to )?(.+?)(?: in (\d+|a|one|two|five|ten|fifteen|twenty|thirty) minutes?)?$/);const label=(m&&m[1]||'check in').trim(),mins=m&&m[2]?(NUM[m[2]]||+m[2]):60;const at=new Date(Date.now()+mins*60000);const r=mkR('one'+Date.now(),cap(label),nowHM(),'',0,`Reminder to ${label}.`,'',[]);r.oneoff=true;r.time=String(at.getHours()).padStart(2,'0')+':'+String(at.getMinutes()).padStart(2,'0');store.routines.push(r);setTimeout(()=>{if(!r.today)runRoutine(r,'schedule')},mins*60000);log('setup',`${P()} set a reminder: ${label} (in ${mins} min)`);return say(`Okay, I'll remind you to ${label} in ${mins===60?'an hour':mins+' minute'+(mins>1?'s':'')}.`)}],
   [/\b(send|text|message|tell)\b/,t=>{const p=who(t);if(!p)return null;ctx={type:'msg-reply',to:p};return say(`What would you like to say to ${p}?`)}],
-  [/\bcall\b/,t=>{const p=who(t)||'Mei';log('call',`Video call to ${p} (simulated)`);return say(`Calling ${p} now.`,'happy')}],
+  [/\b(music|song|songs|sinatra|sing)\b/,()=>{store.music++;log('engage',`Listened to ${store.profile.music}`);return say(`Here's some ${store.profile.music} for you. I'll keep it soft. Tell me when you'd like me to stop.`,'happy')}],
+  [/\b(photo|photos|picture|pictures|album)\b/,()=>{ctx={type:'photos'};log('engage','Looked at family photos');return say(`Here's one of my favorites: ${PHOTOS[photoI]}. Would you like to see another?`,'happy')}],
   [/\b(game|memory|brain|play)\b/,()=>{const w=[...WORDS].sort(()=>Math.random()-.5).slice(0,3);ctx={type:'game',words:w};return say(`Let's play. Listen to three words: ${w.join(', ')}. Now say them back to me.`,'happy')}],
-  [/\b(how('?s| is| has) my day|summary|how am i doing|my day been)\b/,()=>say(summary())],
-  [/\b(joke|funny|make me laugh)\b/,()=>say(JOKES[Math.floor(Math.random()*JOKES.length)],'happy','laugh')],
-  [/\b(how are you|how'?re you)\b/,()=>{ctx={type:'mood'};return say(`I'm great, thank you. How are you feeling, ${name()}?`,'happy')}],
-  [/\b(good ?night|bed ?time|going to sleep)\b/,()=>say(`Good night, ${name()}. Sleep well. I'll be here in the morning.`,'tired')],
-  [/\b(thank|thanks)\b/,()=>say('Anytime. That is what I am here for.','happy')],
-  [/^(hi|hey|hello|good (morning|afternoon|evening))\b/,()=>{ctx={type:'mood'};return say(`${greet()}, ${name()}! How are you feeling today?`,'happy')}]
+  [/\b(joke|funny|make me laugh)\b/,()=>say(pick(JOKES),'happy','laugh')],
+  [/\b(how are you|how'?re you)\b/,()=>{ctx={type:'mood'};return say(`I'm well, thank you. How are you feeling, ${P()}?`,'happy')}],
+  [/\b(good ?night|bed ?time|going to sleep)\b/,()=>say(`Good night, ${P()}. Sleep well. I'll be here in the morning.`,'tired')],
+  [/\b(thank|thanks)\b/,()=>say("You're welcome. I'm happy to help.",'happy')],
+  [/^(hi|hey|hello|good (morning|afternoon|evening))\b/,()=>{ctx={type:'mood'};return say(`${greet()}, ${P()}. Today is ${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}. ${dayPlan()} How are you feeling today?`,'happy')}]
 ];
 async function handle(raw){
   showYou(raw,false);
-  const t=raw.toLowerCase().replace(/[^\w\s']/g,' ').replace(/\s+/g,' ').trim().replace(/^(ok |okay )?(hey |hi )?sam\b ?/,m=>/hi|hey/.test(m)&&raw.trim().split(/\s+/).length<=3?'hi ':'');
+  const t=raw.toLowerCase().replace(/[^\w\s'?]/g,' ').replace(/\s+/g,' ').trim().replace(/^(ok |okay )?(hey |hi )?lulu\b ?/,m=>/hi|hey/.test(m)&&raw.trim().split(/\s+/).length<=3?'hi ':'');
   turns.push({role:'user',content:raw});
-  log('voice',privacy?'Voice interaction':`Voice: "${raw.length>80?raw.slice(0,80)+'…':raw}"`);
+  if(!/when (is|will|does)/.test(t))log('voice',store.settings.privacy?'Talked with Lulu':`"${raw.length>70?raw.slice(0,70)+'…':raw}"`);
   if(ctx){const r=onCtx(t,raw);if(r)return r}
   for(const [re,fn] of INTENTS){if(re.test(t)){const r=fn(t);if(r)return r}}
-  if(/^(hi|hey|hello)\b/.test(t)||t===''){ctx={type:'mood'};return say(`${greet()}, ${name()}! How are you feeling today?`,'happy')}
+  if(/^(hi|hey|hello)\b/.test(t)||t===''){ctx={type:'mood'};return say(`${greet()}, ${P()}! How are you feeling today?`,'happy')}
   const m=moodReply(t);if(m)return m;
   return askClaude();
 }
@@ -575,16 +935,18 @@ async function cloudChat(context){
   let r;
   try{r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:turns.slice(-8),context})})}
   catch(e){cloudChatOff=true;throw {code:'cloud_unavailable'}}
-  if(!r.ok){if(r.status===404||r.status===405||r.status===501)cloudChatOff=true;else console.warn('Sam chat:',await r.text().catch(()=>''));throw {code:'cloud_error'}}
+  if(!r.ok){if(r.status===404||r.status===405||r.status===501)cloudChatOff=true;else console.warn('Lulu chat:',await r.text().catch(()=>''));throw {code:'cloud_error'}}
   return r.json();
 }
+const FALLBACK=()=>`I'm not sure about that one, but I'm right here with you. You can ask me what's next, play some music, or ask me to call ${CG()}.`;
 async function askClaude(){
-  if(!sample&&cloudChatOff)return say("I'm not sure about that one, but I'm right here with you. You can ask me to call Mei, set a reminder or play a game.",'default','confused');
+  if(!sample&&cloudChatOff)return say(FALLBACK(),'default','confused');
   setMode('thinking');
-  const open=reminders.filter(r=>!r.done).map(r=>r.label).join('; ')||'none';
-  const CONTEXT=`The person's name is ${name()}. Their daughter is Mei and their grandson is Kai. It is ${new Date().toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})}; lights ${room.lights?'on':'off'}, blinds ${room.blinds?'open':'closed'}; open reminders: ${open}; last mood: ${lastMood}.`;
-  const RULES=`You are Sam, a small friendly robot companion with a pixel face that sits on a shelf in the home of an older adult named ${name()}. Their daughter is Mei and their grandson is Kai. You only speak aloud, so reply in one or two short, warm, plain sentences (under 40 words): no lists, emoji or markdown. Be patient and kind; never rush them. You are not a doctor: for health questions give general comfort and suggest their nurse or Mei. If they describe an emergency, a fall or chest pain, say you are alerting their care team. Context: ${CONTEXT}
-Reply with only JSON: {"reply": string, "mood": "default"|"happy"|"tired"|"angry", "anim": "none"|"laugh"|"confused"}. "mood" is the face Sam makes; use "tired" for sad, sympathetic or sleepy. Use "laugh" only for jokes.`;
+  const p=store.profile,u=upcoming(2).map(r=>`${r.name} at ${t12(r.time)}`).join('; ')||'none';
+  const CONTEXT=`The person's name is ${p.name}, ${p.age}, living at home with early-to-moderate Alzheimer's disease. ${p.caregiver} is her daughter and main caregiver; ${p.grandson} is her grandson; her doctor is ${p.doctor}. ${p.caregiver} is visiting ${p.nextVisit}. Interests: ${p.interests.join(', ')}. Notes from family: ${p.phrases.join('; ')}. Avoid: ${p.avoid.join(', ')}. It is ${new Date().toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})}. Coming up: ${u}. Last mood: ${store.mood}.`;
+  const RULES=`You are Lulu, a small friendly robot companion with a pixel face that lives on a shelf in the home of an older adult. Context: ${CONTEXT}
+You only speak aloud, so reply in one or two short, warm, plain sentences (under 35 words), one idea at a time: no lists, emoji or markdown. Be patient; if she repeats a question, answer it the same calm way without pointing out that she asked before. Encourage her to do things herself and offer help without taking over. You are not a doctor: for health questions give general comfort and suggest ${p.caregiver} or ${p.doctor}. If she describes an emergency, a fall or chest pain, say you are alerting ${p.caregiver} and her care team.
+Reply with only JSON: {"reply": string, "mood": "default"|"happy"|"tired"|"angry", "anim": "none"|"laugh"|"confused"}. "mood" is the face Lulu makes; use "tired" for sad, sympathetic or sleepy. Use "laugh" only for jokes.`;
   try{
     const r=sample?await sample.json([{role:'user',content:RULES},...turns.slice(-8)],{modelTier:'quick',cache:false}):await cloudChat(CONTEXT);
     const reply=String(r&&r.reply||'').slice(0,500).trim()||"Sorry, I lost my train of thought. Could you say that again?";
@@ -592,25 +954,17 @@ Reply with only JSON: {"reply": string, "mood": "default"|"happy"|"tired"|"angry
     return say(reply,mood,r&&r.anim);
   }catch(e){
     if(e&&['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code))sample=null;
-    if(!sample&&cloudChatOff)return say("I'm not sure about that one, but I'm right here with you. You can ask me to call Mei, set a reminder or play a game.",'default','confused');
+    if(!sample&&cloudChatOff)return say(FALLBACK(),'default','confused');
     return say(e&&e.code==='rate_limited'?'I need a little rest. Ask me again in a moment.':"Hmm, I didn't quite catch that. Could you say it another way?",'default','confused');
   }
 }
 
-/* ---------- chips & nudges ---------- */
-const CHIPS=['Hi Sam','What time is it?','Turn on the lights','Play a memory game','Tell me a joke',"How's my day been?",'Send a message to Kai','Remind me to water the plants in 1 minute','I need help'];
-$('#chips').innerHTML=CHIPS.map(c=>`<button>${c}</button>`).join('');
+/* ---------- chips, schedule, start ---------- */
+const CHIPS=['Good morning','What should I do next?','When is Sarah visiting?','I want to talk to Sarah','Play some music','Show me a photo','Play a memory game','Tell me a joke'];
+$('#chips').innerHTML=CHIPS.map(c=>`<button>${esc(c)}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textContent)};
-const NUDGES=[
-  ['Eye drops',()=>{const r={label:'take your eye drops',done:false};reminders.push(r);fireReminder(r)}],
-  ['Afternoon medication',()=>{const r={label:'take your afternoon medication',done:false};reminders.push(r);fireReminder(r)}],
-  ['Message from Kai',()=>{const m={from:'Kai',text:`Hi ${name()}! I'm coming over on Sunday with dumplings.`};log('nudge','Message from Kai delivered to Sam');ctx={type:'msg-hear',m};say('You have a message from Kai. Would you like to hear it?','happy')}],
-  ['Call from Mei',()=>{ctx={type:'call',who:'Mei'};log('nudge','Incoming call from Mei');say('Mei is calling. Would you like to pick up or decline?','happy')}],
-  ['Check-in',()=>{ctx={type:'mood'};log('nudge','Wellness check-in sent');say(`${greet()}, ${name()}. How are you feeling right now?`)}],
-  ['Dinner tonight',()=>{log('nudge','Family note: everyone coming for dinner');say(`Don't forget, ${name()}, everyone is coming for dinner tonight.`,'happy')}]
-];
-$('#nudges').innerHTML=NUDGES.map(([l],i)=>`<button class="nudge" data-i="${i}">${l}</button>`).join('');
-$('#nudges').onclick=e=>{const b=e.target.closest('button');if(b)NUDGES[+b.dataset.i][1]()};
+setInterval(()=>{const hm=nowHM();todayRoutines().forEach(r=>{if(r.time===hm&&!r.today&&mode==='idle'&&!ctx)runRoutine(r,'schedule')});if(view==='home'&&appTab==='today')renderApp()},30000);
+setView(location.hash.slice(1)||'home');
 }
 </script>
 </body>
