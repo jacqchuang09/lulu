@@ -11,7 +11,7 @@ export default async (req) => {
   try {
     let r;
     if (eleven) {
-      const voice = process.env.ELEVENLABS_VOICE_ID || "21m00Tcm4TlvDq8ikWAM";
+      const voice = process.env.ELEVENLABS_VOICE_ID || "XrExE9yKIg1WjnnlVkGX";
       r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}`, {
         method: "POST",
         headers: { "xi-api-key": eleven, "content-type": "application/json", accept: "audio/mpeg" },
