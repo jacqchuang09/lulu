@@ -436,7 +436,7 @@ button.person{width:100%;border:0;border-top:.5px solid #e5e5ea;background:none;
 <div id="xtip" role="dialog" aria-live="polite"></div>
 <div id="xnotes"><div><h3>My notes</h3><textarea id="xtext" readonly></textarea><div class="b"><button id="xclear">Clear all</button><button id="xclose">Close</button><button class="p" id="xcopy">Copy</button></div></div></div>
 <div class="rail" id="rail"></div>
-<p class="foot">Concept mockups. Mary, Sarah, the care team and all figures are fictional. Insights describe how Mary uses Lulu, not a clinical assessment.</p>
+
 
 <script>
 {
@@ -599,7 +599,7 @@ routine:(st,P)=>{const d=RT[st.rt],r=P.draft,say=d.custom?genericSay(r.name):d.s
 family:st=>`<div class="title" data-n="f-head"><div><small>Shared with ${st.people.length} people</small><h2>Family</h2></div>${avBtn}</div>
   <div data-n="f-lib"><div class="sech" style="margin-top:4px"><b>Memory library</b><button data-act="pickLib">Add</button></div>
   <div class="lib">${st.lib.map(([p,t,a,n],i)=>`<button class="mem" data-mem="${i}"><div class="img">${phImg(p)}</div><div class="t"><b>${H(t)}</b><small><img src="${A(a)}" alt="">${n}</small></div></button>`).join('')}</div>
-  <p class="disc" style="margin:0 4px 10px">Lulu's screen can't show photos. It tells Mary who sent one, what it's of, and reads the message aloud.</p></div>
+</div>
   <div class="card" data-n="f-voice"><div class="taph" data-tog="vmAll">${chd('chat','Voice messages',C.l1,st.vmAll?'Show less':'3 new')}</div>${VM.slice(0,st.vmAll?3:2).map(([a,n,q,d,k],i)=>`<div class="vm">${av(a,'s')}<span><b>${n} <span style="font-weight:400;color:#8a8a8e;font-size:13px">${d}</span></b><span style="font-size:13px;color:#3a3a3c">${q}</span>${wave(k)}</span><button class="pl" data-play="${i}" aria-label="Play">${ic('play')}</button></div>`).join('')}</div>
   <div class="card" data-n="f-visits"><div class="taph" data-tog="visAll">${chd('cal',st.visAll?'Visits and appointments':'Next visit',C.l1,st.visAll?'Show less':'See all')}</div>${VISITS.slice(0,st.visAll?3:1).map(([a,t,s])=>`<div class="lr" style="grid-template-columns:30px minmax(0,1fr)">${av(a,'s')}<span><b>${t}</b><small>${s}</small></span></div>`).join('')}</div>
   <div class="sech"><b>People</b><button data-act="invite">Invite</button></div>
