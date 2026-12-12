@@ -6,7 +6,7 @@
 <title>Lulu companion prototype</title>
 <meta name="claude:search" content="A prototype of Lulu, a tabletop robot companion for people living with Alzheimer's disease, with animated pixel robot eyes, voice conversation, routines with four adjustable levels of help, a caregiver phone app mockup and a clinician care-team portal. Like a social robot, a dementia care app and a care dashboard in one page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, warm: a toy-like companion for an older adult and the family around them
    IDEA the 3D-printed desk robot itself: a cube body with a tiny OLED face running RoboEyes
@@ -256,6 +256,86 @@ body.clin-on .status{visibility:hidden}
 .tabbar svg{width:24px;height:24px}
 .tabbar button[aria-current=true]{color:var(--brand)}
 .disc{font-size:12px;color:var(--mut);margin:0;line-height:1.4}
+/* app polish: current iOS-style health app conventions */
+.scr{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;background:#f2f2f7;--ln:#e5e5ea;--mut:#6e6e73;letter-spacing:-.01em}
+.scr h2,.scr h3,.scr .trio b,.scr .pf-av,.scr .steps li::before{font-family:inherit}
+.ah{padding:2px 16px 6px;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.ah small{font-size:13px;font-weight:600;color:var(--mut);letter-spacing:0}
+.ah h2{font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.me{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;margin-bottom:3px}
+.ab{gap:10px;padding:4px 16px 18px}
+.card{border:0;border-radius:14px;padding:13px 15px;gap:6px}
+.card h3{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.card p{font-size:14px;color:var(--mut)}
+.chdr{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.chdr svg{width:17px;height:17px;flex:none}
+.chdr time{margin-left:auto;display:inline-flex;align-items:center;gap:2px;color:#8e8e93;font-weight:400;font-size:13px}
+.chdr .chev{width:13px;height:13px}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin:10px 2px 0}
+.sech h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.sech span{font-size:15px;color:var(--brand)}
+.hero-line{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.hero-line b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.hero-line span{font-size:14px;color:var(--mut)}
+.mini{width:52px;height:52px;border-radius:13px}
+.trio div{border:0;border-radius:14px;padding:11px 12px}
+.trio b{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.trio b small{font-size:15px;font-weight:600;color:var(--mut);margin-left:2px}
+.trio span{font-size:12px;font-weight:500}
+.req,.req.call,.req.alert{border-left:0}
+.note-card{background:#fff;border:0}
+.pri{border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
+.sec{border:0;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;background:var(--brand-soft);color:var(--brand)}
+.mini-btn{border:0;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:6px 13px;font-weight:600}
+.rrow{grid-template-columns:4.4em minmax(0,1fr) auto;border-top:.5px solid var(--ln)}
+.rrow b{font-weight:600}
+.chip{background:none;padding:0;font-weight:500;color:var(--mut);font-size:13px}
+.feed2 li{border-top:.5px solid var(--ln)}
+.compose input,.fl input,.fl textarea,.fl select{border:0;background:#f2f2f7;border-radius:10px}
+.ab>.fl input,.ab>.fl textarea,.ab>.row2 input,.ab>.row2 select,.ab>label.fl input,.ab>label.fl textarea{background:#fff}
+.fl{font-size:13px;font-weight:600;color:var(--mut)}
+.lvseg button{border:0;background:#fff}
+.lvseg button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--brand)}
+.steps input{background:#fff!important}
+.steps button{border:0}
+.rows{border:0;border-radius:14px}
+.prow{border-top:.5px solid var(--ln)}
+.pf-hero{background:#fff;color:var(--ink2);grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:6px;padding:18px 16px 16px;border-radius:14px}
+.pf-hero .eyes{display:none}
+.pf-av{width:76px;height:76px;background:var(--brand);color:#fff;font-size:28px;font-weight:600}
+.pf-hero b{padding-right:0;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.pf-hero span{color:var(--mut);opacity:1}
+.pf-meta{justify-content:center}
+.pf-meta em{background:#f2f2f7;color:var(--mut);font-weight:600}
+.grp h4{font-size:13px;font-weight:600;color:var(--mut);margin:8px 16px 0;text-transform:none}
+.grp .tag{border:0}
+.tabbar{background:rgba(249,249,249,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid #c6c6c8;padding:6px 4px 22px}
+.tabbar button{font-size:10px;font-weight:500;color:#8e8e93}
+.tabbar svg{width:25px;height:25px}
+/* full-screen face */
+.display{position:fixed;inset:0;z-index:6;background:#000;display:grid;grid-template-columns:minmax(0,1fr) 300px;color:#e9eaec}
+.dscreen{display:grid;place-items:center;padding:5vmin;min-width:0}
+.dscreen canvas{display:block;width:min(100%,calc((100svh - 10vmin)*2));aspect-ratio:2/1;height:auto;image-rendering:pixelated;filter:none;border-radius:4px}
+.dpanel{background:#0f1012;border-left:1px solid #202226;padding:calc(20px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) 20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;min-width:0}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dtop b{font-family:Fredoka,sans-serif;font-size:24px;font-weight:600}
+.dexit{color:#a9adb4;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #2a2d32;border-radius:999px;padding:6px 12px}
+.dstat{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#c9ccd1}
+.dstat i{width:10px;height:10px;border-radius:50%;background:#5d6168}
+.dstat[data-m=listening] i{background:var(--ice);box-shadow:0 0 0 4px color-mix(in srgb,var(--ice) 30%,transparent)}
+.dstat[data-m=thinking] i{background:var(--amber)}
+.dstat[data-m=speaking] i{background:var(--body)}
+.dline small{display:block;color:#7d8189;font-size:12px;font-weight:700}
+.dline p{margin:2px 0 0;font-size:16px;line-height:1.4;color:#eceef0}
+.dline.dyou p{color:#b8bcc3}
+.dmic{width:100%;height:56px;border-radius:16px;border:0;background:var(--body);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.dmic svg{width:22px;height:22px}
+.dmic.on{background:#0d1014;color:var(--ice);box-shadow:inset 0 0 0 2px var(--ice)}
+.dpanel form input{width:100%;height:46px;border-radius:12px;border:1px solid #2a2d32;background:#16181b;color:#eceef0;padding:0 12px;font-size:16px}
+.dchips{display:flex;flex-wrap:wrap;gap:6px}
+.dchips button{border:1px solid #2a2d32;background:#16181b;color:#d6d9dd;border-radius:999px;padding:7px 12px;font-size:14px}
+.dnote{font-size:12px;color:#6f737a;margin:auto 0 0}
+@media(max-width:760px){.display{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.dscreen canvas{width:min(100%,calc((55svh - 10vmin)*2))}.dpanel{border-left:0;border-top:1px solid #202226;max-height:48svh;padding-left:calc(16px + env(safe-area-inset-left,0px))}.dchips,.dnote{display:none}}
 /* clinician portal */
 .clin{padding-bottom:28px;display:grid;gap:16px}
 .cl-top{display:flex;justify-content:space-between;align-items:end;gap:12px 20px;flex-wrap:wrap}
@@ -307,7 +387,7 @@ body.clin-on .status{visibility:hidden}
 <div class="wrap">
 <header>
   <div><h1>Lulu</h1><p>An Alzheimer's companion that adapts to you, and an app for the people behind the care.</p></div>
-  <nav class="nav" aria-label="Views"><a href="#home" data-v="home"><span class="lg">Companion + caregiver app</span><span class="sm">Home</span></a><a href="#clinician" data-v="clinician"><span class="lg">Clinician portal</span><span class="sm">Clinician</span></a><a href="#face" data-v="face"><span class="lg">Face studio</span><span class="sm">Face</span></a></nav>
+  <nav class="nav" aria-label="Views"><a href="#home" data-v="home"><span class="lg">Companion + caregiver app</span><span class="sm">Home</span></a><a href="#clinician" data-v="clinician"><span class="lg">Clinician portal</span><span class="sm">Clinician</span></a><a href="#face" data-v="face"><span class="lg">Face studio</span><span class="sm">Face</span></a><a href="#display" data-v="display"><span class="lg">Full screen</span><span class="sm">Screen</span></a></nav>
   <div class="status" id="status" data-m="idle" role="status"><i></i><span id="statusText">Tap the mic or press Space</span></div>
 </header>
 
@@ -378,6 +458,19 @@ body.clin-on .status{visibility:hidden}
 </main>
 
 <section class="clin" id="clinView" hidden aria-label="Clinician portal"></section>
+<section class="display" id="dispView" hidden aria-label="Lulu full screen">
+  <div class="dscreen" id="dScreen"></div>
+  <aside class="dpanel">
+    <div class="dtop"><b>Lulu</b><a class="dexit" href="#home">Exit</a></div>
+    <div class="dstat" id="dStat" data-m="idle"><i></i><span id="dStatT">Tap the mic or press Space</span></div>
+    <div class="dline"><small>Lulu</small><p id="dSam"></p></div>
+    <div class="dline dyou" id="dYouW" hidden><small>You</small><p id="dYou"></p></div>
+    <button class="dmic" id="dMic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Talk to Lulu</button>
+    <form id="dForm" autocomplete="off"><input id="dIn" aria-label="Type to Lulu" placeholder="Or type to Lulu"></form>
+    <div class="dchips" id="dChips"></div>
+    <p class="dnote">Press Space to talk. Expressions and colors come from Face studio.</p>
+  </aside>
+</section>
 <p class="foot">Prototype. Mary, Sarah, the care team and all data are fictional samples; calls, messages and alerts are simulated.</p>
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -566,16 +659,21 @@ function previewText(r){const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$
   if(r.level===1)return `${ok(r.reminder)} ${ok(r.hint)}`;
   if(r.level===2)return r.steps.length?`${ok(r.reminder)} Let's do it together, one step at a time. First: ${ok(r.steps[0])}`:ok(r.reminder);
   return `${ok(r.reminder)} Would you like me to ask ${CG()} to help?`}
+const IC={robot:'<rect x="3" y="7" width="18" height="13" rx="4"/><path d="M8.5 13h.01M15.5 13h.01M12 7V4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',heart:'<path d="M12 20s-7-4.4-9.2-8.9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5.1C19 15.6 12 20 12 20z"/>',steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/>'};
+const chdr=(ic,label,color,right)=>`<div class="chdr" style="color:${color}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[ic]}</svg>${label}${right!=null?`<time>${right}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></time>`:''}</div>`;
+const REQ={call:['bell','Call request','var(--brand)'],help:['bell','Help request','var(--l3)'],message:['chat','Reply from '+'Mary','var(--l1)'],alert:['bell','Help alert','#d1242f']};
 function vToday(){
-  const rs=todayRoutines(),done=rs.filter(r=>r.today&&r.today.done).length,open=store.requests.filter(q=>!q.done);
+  const rs=todayRoutines(),done=rs.filter(r=>r.today&&r.today.done).length,open=store.requests.filter(q=>!q.done),notes=store.notes.filter(n=>!n.done);
   const talks=store.feed.filter(f=>f.k==='voice').length;
-  let h=`<div class="card st"><div class="mini">${miniFace()}</div><div><b>${esc(P())} is at home with Lulu</b><span>Last active ${esc(store.lastActive)} · Mood: ${esc(store.mood)}</span></div></div>
-  <div class="trio"><div><b>${talks}</b><span>Conversations</span></div><div><b>${done}/${rs.length}</b><span>Routines done</span></div><div><b>${store.requests.length}</b><span>Asked for you</span></div></div>`;
-  store.notes.forEach((n,i)=>{if(!n.done)h+=`<div class="card note-card"><h3>From ${esc(n.from)}</h3><p>${esc(n.text)}</p><div class="btnrow"><button class="sec" data-a="note-ok" data-i="${i}">Got it</button></div></div>`});
-  open.forEach(q=>{h+=`<div class="card req ${q.kind}"><h3>${esc(q.text)}</h3><p>${esc(q.t)}${q.kind==='message'?'':' · through Lulu'}</p><div class="btnrow">${q.kind==='message'?`<button class="pri" data-a="reply" data-id="${q.id}">Reply</button>`:`<button class="pri" data-a="call" data-id="${q.id}">Call ${esc(P())}</button>`}<button class="sec" data-a="handled" data-id="${q.id}">Mark handled</button></div></div>`});
-  h+=`<div class="card"><h3>Today's routines</h3><div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow"><time>${esc(t12(r.time))}</time><div><b>${esc(r.name)}</b><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></div>${r.today&&r.today.done?'':`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>
-  <div class="card"><h3>Send ${esc(P())} a message</h3><p>Lulu reads it aloud and lets her reply by voice.</p><form class="compose" id="msgForm"><input id="msgIn" aria-label="Message for ${esc(P())}" placeholder="I'll see you Sunday, Mom" autocomplete="off"><button class="pri">Send</button></form></div>
-  <div class="card"><h3>Activity</h3><ul class="feed2">${store.feed.slice(0,12).map(f=>`<li class="k-${f.k}${f.s?' s':''}"><time>${esc(f.t)}</time><i></i><span>${esc(f.x)}</span></li>`).join('')}</ul><p class="disc">Grey rows are sample events from this morning.</p></div>`;
+  let h=`<div class="card">${chdr('robot','Lulu','var(--brand)',esc(store.lastActive))}<div class="hero-line"><div class="mini">${miniFace()}</div><div><b>${esc(P())} is at home</b><span>Mood: ${esc(store.mood)} · ${done} of ${rs.length} routines done</span></div></div></div>`;
+  if(open.length||notes.length){h+=`<div class="sech"><h3>Needs you</h3><span>${open.length+notes.length}</span></div>`;
+    store.notes.forEach((n,i)=>{if(!n.done)h+=`<div class="card note-card">${chdr('steth','Care team','#0e6774','')}<h3>Note from ${esc(n.from)}</h3><p>${esc(n.text)}</p><div class="btnrow"><button class="sec" data-a="note-ok" data-i="${i}">Got it</button></div></div>`});
+    open.forEach(q=>{const [ic,l,c]=REQ[q.kind]||REQ.help;h+=`<div class="card req">${chdr(ic,l,c,esc(q.t))}<h3>${esc(q.text)}</h3><div class="btnrow">${q.kind==='message'?`<button class="pri" data-a="reply" data-id="${q.id}">Reply</button>`:`<button class="pri" data-a="call" data-id="${q.id}">Call ${esc(P())}</button>`}<button class="sec" data-a="handled" data-id="${q.id}">Mark handled</button></div></div>`})}
+  h+=`<div class="sech"><h3>Today</h3></div>
+  <div class="trio"><div><b>${talks}</b><span>Conversations</span></div><div><b>${done}<small>/${rs.length}</small></b><span>Routines done</span></div><div><b>${store.requests.length}</b><span>Asked for you</span></div></div>
+  <div class="card">${chdr('list','Routines','var(--l0)',rs.length+' today')}<div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow"><time>${esc(t12(r.time))}</time><div><b>${esc(r.name)}</b><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></div>${r.today&&r.today.done?'':`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>
+  <div class="card">${chdr('chat','Messages','var(--l1)')}<h3>Send ${esc(P())} a message</h3><p>Lulu reads it aloud and lets her reply by voice.</p><form class="compose" id="msgForm"><input id="msgIn" aria-label="Message for ${esc(P())}" placeholder="I'll see you Sunday, Mom" autocomplete="off"><button class="pri">Send</button></form></div>
+  <div class="card">${chdr('pulse','Activity','var(--l3)','Show all')}<ul class="feed2">${store.feed.slice(0,10).map(f=>`<li class="k-${f.k}${f.s?' s':''}"><time>${esc(f.t)}</time><i></i><span>${esc(f.x)}</span></li>`).join('')}</ul><p class="disc">Grey rows are sample events from this morning.</p></div>`;
   return h}
 function vRoutines(){
   return store.routines.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(r=>`<button class="card" style="text-align:left;font:inherit;color:inherit" data-a="edit" data-id="${r.id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3>${esc(r.name)}</h3><span style="color:var(--mut);font-size:14px;white-space:nowrap">${esc(t12(r.time))}${r.days?' · '+esc(r.days):''}</span></div><span class="chip"><i style="background:${LV[r.level].c}"></i>${LV[r.level].n} · ${LV[r.level].d.toLowerCase()}</span><p>${r.steps.length} steps · ${esc(previewText(r))}</p></button>`).join('')+`<button class="pri" data-a="new">+ New routine</button><p class="disc">Start with the least help that works. Mary can always ask Lulu for more, and Lulu steps up one level at a time.</p>`}
@@ -593,10 +691,10 @@ function vEdit(){
 function vInsights(){
   const rows=store.routines.filter(r=>WEEK[r.id]||r.today).map(r=>({r,w:weekOf(r)}));
   const appt=store.routines.find(r=>r.id==='appt'),aw=weekOf(appt);
-  let h=`<div class="card"><h3>This week</h3><p>How much help ${esc(P())} asked for in each routine.</p><div class="legend">${LV.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join('')}</div><div class="itab">${rows.map(({r,w})=>`<div class="irow"><b>${esc(r.name)}</b><span style="font-size:13px;color:var(--mut);white-space:nowrap">${w.done}/${w.of} days</span><div class="meta">${distBar(w.d)}<span class="obs ${/More|guided/i.test(w.vs)?'up':/Fewer/.test(w.vs)?'down':''}">${esc(w.vs)}</span></div></div>`).join('')}<div class="irow"><b>Music and reminiscence</b><span style="font-size:13px;color:var(--mut)">${5+(store.music>1?1:0)}/7 days</span><div class="meta"><span>Self-initiated</span><span class="obs down">More engagement</span></div></div></div></div>`;
-  if(!store.sugDismissed&&aw.d[2]+aw.d[3]>0)h+=`<div class="card note-card"><h3>Suggestion</h3><p>${esc(P())} asked for step-by-step guidance getting ready for appointments on ${aw.d[2]+aw.d[3]} of ${aw.of} days. Would you like to add a clearer hint or photo steps to this routine?</p><div class="btnrow"><button class="pri" data-a="edit" data-id="appt">Open routine</button><button class="sec" data-a="sug-x">Dismiss</button></div></div>`;
-  h+=`<div class="card"><h3>Questions Lulu answered for you</h3><p>"When is ${esc(CG())} visiting?" was asked ${store.repeatsWeek+store.repeats} times this week (${store.repeats} today). Lulu gave the same calm answer each time.</p></div>
-  <div class="card"><h3>Engagement</h3><p>Memory game: ${esc(store.lastGame)} words last time. Mood check-ins: ${esc(store.moods.concat(store.mood?['Today: '+store.mood]:[]).join(', '))}.</p></div>
+  let h=`<div class="card">${chdr('list','Routines','var(--l0)','This week')}<h3>Help needed by routine</h3><p>How much help ${esc(P())} asked for in each routine.</p><div class="legend">${LV.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join('')}</div><div class="itab">${rows.map(({r,w})=>`<div class="irow"><b>${esc(r.name)}</b><span style="font-size:13px;color:var(--mut);white-space:nowrap">${w.done}/${w.of} days</span><div class="meta">${distBar(w.d)}<span class="obs ${/More|guided/i.test(w.vs)?'up':/Fewer/.test(w.vs)?'down':''}">${esc(w.vs)}</span></div></div>`).join('')}<div class="irow"><b>Music and reminiscence</b><span style="font-size:13px;color:var(--mut)">${5+(store.music>1?1:0)}/7 days</span><div class="meta"><span>Self-initiated</span><span class="obs down">More engagement</span></div></div></div></div>`;
+  if(!store.sugDismissed&&aw.d[2]+aw.d[3]>0)h+=`<div class="card note-card">${chdr('spark','Suggestion','var(--brand)')}<h3>Make appointment prep easier</h3><p>${esc(P())} asked for step-by-step guidance getting ready for appointments on ${aw.d[2]+aw.d[3]} of ${aw.of} days. Would you like to add a clearer hint or photo steps to this routine?</p><div class="btnrow"><button class="pri" data-a="edit" data-id="appt">Open routine</button><button class="sec" data-a="sug-x">Dismiss</button></div></div>`;
+  h+=`<div class="card">${chdr('chat','Repeated questions','var(--l1)')}<h3>Questions Lulu answered for you</h3><p>"When is ${esc(CG())} visiting?" was asked ${store.repeatsWeek+store.repeats} times this week (${store.repeats} today). Lulu gave the same calm answer each time.</p></div>
+  <div class="card">${chdr('heart','Engagement','var(--l3)')}<h3>Mood and activities</h3><p>Memory game: ${esc(store.lastGame)} words last time. Mood check-ins: ${esc(store.moods.concat(store.mood?['Today: '+store.mood]:[]).join(', '))}.</p></div>
   <p class="disc">These are observations of how ${esc(P())} uses Lulu. They are not a clinical assessment of memory or proof that a task was done.</p>`;
   return h}
 function vProfile(){
@@ -628,8 +726,8 @@ function renderApp(){
   const scr=$('#appBody');
   if(scr.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){appDirty=true;return}
   appDirty=false;
-  const T={today:`${P()}'s day`,routines:'Routines',insights:'Insights',profile:'Care profile'};
-  $('#appHead').innerHTML=appTab==='routines'&&editId?`<button class="back" data-a="back">‹ Routines</button><h2>Edit routine</h2>`:`<small>Lulu Care · ${new Date().toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2>`;
+  const T={today:'Summary',routines:'Routines',insights:'Insights',profile:'Care profile'};
+  $('#appHead').innerHTML=appTab==='routines'&&editId?`<button class="back" data-a="back">‹ Routines</button><h2>Edit routine</h2>`:`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div><span class="me" aria-label="Signed in as ${esc(CG())}">${esc(CG()[0])}</span>`;
   scr.innerHTML=appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='insights'?vInsights():vProfile();
   $('#tabbar').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${appTab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
   $('#sbTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
@@ -718,12 +816,15 @@ clinView.addEventListener('submit',e=>{e.preventDefault();const v=$('#noteIn').v
 
 /* ---------- views ---------- */
 let view='home';
-function setView(v){view=['home','clinician','face'].includes(v)?v:'home';
+function setView(v){view=['home','clinician','face','display'].includes(v)?v:'home';
+  const disp=view==='display',cvs=$('#face');$('#dispView').hidden=!disp;document.body.style.overflow=disp?'hidden':'';
+  if(disp&&cvs.parentNode!==$('#dScreen'))$('#dScreen').append(cvs);
+  if(!disp&&cvs.parentNode!==robot)robot.insertBefore(cvs,robot.querySelector('.glass'));
   $('#mainView').hidden=view==='clinician';$('#clinView').hidden=view!=='clinician';
-  $('#phone').hidden=view!=='home';$('#faceCtl').hidden=view!=='face';$('#mainView').classList.toggle('face',view==='face');document.body.classList.toggle('clin-on',view==='clinician');
+  $('#phone').hidden=view!=='home'&&view!=='display';$('#faceCtl').hidden=view!=='face';$('#mainView').classList.toggle('face',view==='face');document.body.classList.toggle('clin-on',view==='clinician');
   document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===view?'page':'false'));
   renderAll()}
-function renderAll(){if(view==='home')renderApp();if(view==='clinician')renderClin()}
+function renderAll(){if(view==='home'||view==='display')renderApp();if(view==='clinician')renderClin()}
 addEventListener('hashchange',()=>setView(location.hash.slice(1)));
 
 /* ---------- voice I/O ---------- */
@@ -1006,6 +1107,14 @@ const CHIPS=['Good morning','What should I do next?','When is Sarah visiting?','
 $('#chips').innerHTML=CHIPS.map(c=>`<button>${esc(c)}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textContent)};
 setInterval(()=>{const hm=nowHM();todayRoutines().forEach(r=>{if(r.time===hm&&!r.today&&mode==='idle'&&!ctx)runRoutine(r,'schedule')});if(view==='home'&&appTab==='today')renderApp()},30000);
+/* full-screen panel mirrors the conversation and status */
+const mirror=(from,to,wrap)=>new MutationObserver(()=>{$(to).textContent=$(from).textContent;if(wrap)$(wrap).hidden=!$(from).textContent}).observe($(from),{childList:true,characterData:true,subtree:true});
+mirror('#samT','#dSam');mirror('#youT','#dYou','#dYouW');$('#dSam').textContent=$('#samT').textContent;
+new MutationObserver(()=>{const m=$('#status').dataset.m;$('#dStat').dataset.m=m;$('#dStatT').textContent=$('#statusText').textContent;$('#dMic').classList.toggle('on',m==='listening')}).observe($('#status'),{attributes:true,childList:true,subtree:true,characterData:true});
+$('#dMic').onclick=micToggle;
+$('#dForm').onsubmit=e=>{e.preventDefault();const v=$('#dIn').value.trim();if(!v)return;$('#dIn').value='';handle(v)};
+$('#dChips').innerHTML=CHIPS.slice(0,6).map(c=>`<button>${esc(c)}</button>`).join('');
+$('#dChips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textContent)};
 setView(location.hash.slice(1)||'home');
 }
 </script>
