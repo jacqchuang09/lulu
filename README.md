@@ -40,7 +40,7 @@ The two serverless functions in `netlify/functions/` keep your API keys on the s
    - `OPENAI_API_KEY` **or** `ELEVENLABS_API_KEY`: for the natural voice (ElevenLabs is used if both are set)
 3. Redeploy.
 
-Optional settings: `ANTHROPIC_MODEL` (default `claude-haiku-5-5`), `OPENAI_TTS_VOICE` (default `coral`), `OPENAI_TTS_MODEL` (default `gpt-4o-mini-tts`), `ELEVENLABS_VOICE_ID` (any voice from your ElevenLabs library), `ELEVENLABS_MODEL` (default `eleven_flash_v2_5`; `eleven_v4_turbo` is more expressive).
+Optional settings: `ANTHROPIC_MODEL` (default `claude-haiku-5-5`), `OPENAI_TTS_VOICE` (default `coral`), `OPENAI_TTS_MODEL` (default `gpt-4o-mini-tts`), `ELEVENLABS_VOICE_ID` (default: Matilda; on the free plan use a voice from My Voices > Type: Default, since Voice Library voices need a paid plan), `ELEVENLABS_MODEL` (default `eleven_flash_v2_5`; `eleven_v4_turbo` is more expressive).
 
 Anyone who can open the site can make it call these APIs on your keys, so set a spending limit with each provider (or password-protect the site) before sharing the link.
 
