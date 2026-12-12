@@ -343,6 +343,18 @@ button.person{width:100%;border:0;border-top:.5px solid #e5e5ea;background:none;
 .oledmini{width:76px;height:42px;padding:4px;border-radius:9px;background:var(--brand);flex:none;display:block}
 .oledmini canvas{width:68px;height:34px;display:block;border-radius:5px;background:#000;image-rendering:pixelated}
 .shth{width:96px;height:96px;border-radius:14px;overflow:hidden;margin:0 auto 4px}.shth svg,.shth img{width:100%;height:100%;object-fit:cover;display:block}
+.facts{display:grid;gap:0;margin:0 0 6px}
+.facts div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:.5px solid #efeff2;font-size:14px}
+.facts div:first-child{border-top:0}.facts span{color:#6e6e73;display:flex;align-items:center;gap:6px}.facts b{font-weight:600;color:#1c1c1e;text-align:right}
+.lgd{width:9px;height:9px;border-radius:50%;display:inline-block}
+.tryb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:8px;padding:12px;border-radius:12px;background:#fff7e8}
+.tryb span{font-size:14px;color:#3a3a3c;line-height:1.35}.tryb b{display:block;font-size:12px;color:#c97a00;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.tryb .pb{flex:none;padding:9px 14px}
+.hl{margin-top:10px;background:#f6f6f8;border-radius:12px;padding:4px 12px}
+.hlh{display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:8px 0 6px}.hlh span{font-weight:500;color:#8a8a8e}
+.hlr{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:.5px solid #e5e5ea;font-size:14px}
+.hlr i{width:10px;height:10px;border-radius:50%;border:2px solid transparent;box-sizing:border-box}.hlr b{font-weight:600;font-size:13px;color:#3a3a3c}
+.hlr.quiet span{color:#6e6e73}
 /* ---------- first-open walkthrough (inside the phone) ---------- */
 .tour{position:absolute;inset:0;z-index:30;display:none}
 .tour.on{display:block}
@@ -497,7 +509,7 @@ function gauge(v,base){const cx=150,cy=150,r=110,a0=Math.PI*1.15,a1=-Math.PI*.15
 function bars(vals,color,hi){const W=320,H=70,bw=W/vals.length,m=Math.max(...vals);return `<svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto;display:block" aria-hidden="true">${vals.map((v,i)=>`<rect x="${i*bw+3}" y="${H-v/m*H}" width="${bw-6}" height="${Math.max(3,v/m*H)}" rx="3" fill="${color}" opacity="${i===hi?1:.45}"/>`).join('')}<line x1="0" x2="${W}" y1="${H+2}" y2="${H+2}" stroke="#d8d8dc"/><text x="0" y="${H+16}" font-size="11" fill="#8a8a8e">2 WEEKS AGO</text><text x="${W}" y="${H+16}" font-size="11" fill="#8a8a8e" text-anchor="end">TODAY</text></svg>`}
 const wave=n=>`<svg class="wave" viewBox="0 0 120 18" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:30},(_,i)=>{const h=4+Math.abs(Math.sin(i*1.7+n)*12);return `<rect x="${i*4}" y="${9-h/2}" width="2.2" height="${h}" rx="1" fill="#e5483a" opacity=".7"/>`}).join('')}</svg>`;
 /* this week: day letter, date, routines done, most help Lulu gave that day (level index) */
-const WEEK=[['S',6,6,0],['M',7,5,1],['T',8,6,1],['W',9,4,2],['T',10,5,1],['F',11,6,0],['S',12,5,2]];
+const WEEK=[['S',6,6,0],['M',7,5,0],['T',8,6,1],['W',9,5,2],['T',10,5,1],['F',11,6,0],['S',12,5,2]];
 const miniWeek=()=>`<svg viewBox="0 0 112 46" style="width:112px;height:46px" aria-hidden="true">${WEEK.map(([d,n,done,l],i)=>{const h=done/6*28,x=4+i*15.5;return `<rect x="${x}" y="${32-h}" width="10" height="${h}" rx="3" fill="${LV[l][1]}" opacity="${i===6?1:.75}"/><text x="${x+5}" y="44" font-size="8" font-weight="600" fill="#8a8a8e" text-anchor="middle">${d}</text>`}).join('')}</svg>`;
 const rep=d=>{const s=d.join('');return s==='1111111'?'Every day':s==='0111110'?'Weekdays':s==='1000001'?'Weekends':s==='0000000'?'Not scheduled':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].filter((_,i)=>d[i]).join(', ')};
 
@@ -532,10 +544,13 @@ const VISITS=[['sarah','Sarah visits','Sunday · 2:00 PM · Lulu reminds Mary th
 const PEOPLE=[{a:'sarah',n:'Sarah (you)',rel:'Daughter',t:'Owner'},{a:'leo',n:'Leo',rel:'Grandson',t:'Family'},{a:'kim',n:'Grace Park',rel:'Neighbor',t:'Visits'},{a:'reyes',n:'Dr. Ana Reyes',rel:'Riverside Memory Clinic',t:'Summary'}];
 const MSGS=[{day:'Yesterday'},{me:1,t:'Love you, Mom. See you Sunday.',meta:'Read aloud to Mary'},{t:'Love you too, honey.',meta:'Mary, through Lulu'},{day:'Today'},{t:"Can you help me get ready? I can't find my folder.",meta:'Mary, through Lulu · 9:32 AM'}];
 const ANSWERS=[['"When is Sarah visiting?"','Sunday at 2:00 PM'],['"What day is it?"','Saturday, December 12'],['"Where are my glasses?"','On the nightstand'],['"What time is Dr. Reyes?"','3:00 PM, and Sarah is driving'],['"Is it going to rain?"','Sunny, high of 58']];
-const WKD=['Sunday, Dec 6: 6 of 6 done, all with just a reminder.','Monday, Dec 7: 5 of 6 done. Skipped the evening walk. One hint at lunch.','Tuesday, Dec 8: 6 of 6 done. One hint at breakfast.','Wednesday, Dec 9: 4 of 6 done. Step-by-step help getting ready for Dr. Reyes.','Thursday, Dec 10: 5 of 6 done. Skipped the evening walk. Leo called.','Friday, Dec 11: 6 of 6 done, all with just a reminder.','Saturday, Dec 12: 5 of 6 so far. Step-by-step help getting ready for Dr. Reyes.'];
+const WKN=['Sunday, Dec 6','Monday, Dec 7','Tuesday, Dec 8','Wednesday, Dec 9','Thursday, Dec 10','Friday, Dec 11','Today, Dec 12'];
+const WKH=[[],[['guided','Lunch','Step-by-step'],['skip','Evening walk','Skipped']],[['guided','Lunch','Step-by-step']],[['guided','Getting ready for Dr. Reyes','Step-by-step'],['guided','Lunch','Step-by-step'],['skip','Evening walk','Skipped']],[['guided','Lunch','Step-by-step'],['guided','Evening wind-down','Step-by-step'],['skip','Evening walk','Skipped'],['call','Leo called','12 min']],[],[['help','Asked for help getting ready','9:32 AM'],['guided','Getting ready for Dr. Reyes','Step-by-step'],['up','Appointment','3:00 PM']]];
+const HLC={skip:['#aeaeb2',0],hint:[C.l1,1],guided:[C.l2,1],call:[C.brand,1],help:['#d70015',1],up:['#0a72e0',0]};
 const initState=()=>{const R={};Object.keys(RT).filter(k=>!k.startsWith('c_')).forEach(id=>R[id]=newR(id));
   return {rt:'water',R,needs:'',sugg:'',lib:LIB.map(x=>[...x]),vmAll:false,visAll:false,people:PEOPLE.map(x=>({...x})),set:{notif:true,pause:'Off',private:true,marypause:true,n_help:'Right away',n_sum:'7:00 PM',n_chg:'Weekly',n_lulu:'Alert'},msgs:MSGS.map(x=>({...x})),wk:6,replied:false}};
-const week=sel=>`<div class="wk">${WEEK.map(([d,n,done,l],i)=>`<button data-wk="${i}" class="${i===sel?'td':''}" aria-label="${WKD[i].split(':')[0]}"><small>${d}</small><b style="background:${LV[l][1]}">${n}</b><span>${done}/6</span></button>`).join('')}</div><p class="wkd">${WKD[sel]}</p>`;
+const week=sel=>`<div class="wk">${WEEK.map(([d,n,done,l],i)=>`<button data-wk="${i}" class="${i===sel?'td':''}" aria-label="${WKN[i]}"><small>${d}</small><b style="background:${LV[l][1]}">${n}</b><span>${done}/6</span></button>`).join('')}</div>
+  <div class="hl"><div class="hlh">${WKN[sel]}<span>${WEEK[sel][2]} of 6${sel===6?' so far':''}</span></div>${WKH[sel].length?WKH[sel].map(([k,w,f])=>`<div class="hlr"><i style="${HLC[k][1]?'background':'border-color'}:${HLC[k][0]}"></i><span>${w}</span><b>${f}</b></div>`).join(''):'<div class="hlr quiet"><i style="background:'+C.l0+'"></i><span>A normal day. Everything with just a reminder.</span></div>'}</div>`;
 const avBtn=`<button class="avb" data-nav="settings" aria-label="Settings">${av('sarah','','Sarah')}</button>`;
 const pav=(p,cls='l')=>p.a?av(p.a,cls,p.n):`<span class="av ${cls} ini">${H(p.n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase())}</span>`;
 const NAMES={today:'Today',rlist:'Routines',routine:'Routine',family:'Family',settings:'Settings',messages:'Messages',independence:'Insights',day:'Insights',connection:'Insights'};
@@ -606,18 +621,21 @@ messages:(st,P)=>`${backBtn(P,'Today')}
   <form class="comp" data-form="msg"><input placeholder="Message Mary" aria-label="Message Mary"><button aria-label="Send">${ic('send')}</button></form></div>`,
 independence:()=>`${chips('independence')}
   <div data-n="i-gauge">${gauge(.82,.79)}<div class="gcmp"><span><i class="me"></i>This week<b>82%</b></span><span><i class="us"></i>Her usual<b>79%</b></span><span class="up">+3</span></div></div>
-  <div data-n="i-sum"><div class="big">Steady</div>
-  <p class="lead">Mary did 82% of this week's routines with just a reminder or a hint, a little above her usual. Getting ready for appointments took more help, which is new.</p></div>
+  <div class="big" style="margin-bottom:12px">Steady</div>
+  <div class="card" data-n="i-sum">${chd('spark',"What's new",'#c97a00','Updated 7:00 PM')}
+    <div class="lr" style="grid-template-columns:24px minmax(0,1fr) auto">${ic('dot')}<span><b>Getting ready for appointments</b><small>Wed and today · usually a hint</small></span><span class="st" style="color:#c97a00">Step-by-step</span></div>
+    <div class="lr" style="grid-template-columns:24px minmax(0,1fr) auto">${ic('ack')}<span><b>Evening walk</b><small>Mon, Wed, Thu</small></span><span class="st" style="color:#8a8a8e">Skipped 3×</span></div>
+    <div class="tryb"><span><b>Try this</b>Tell Lulu where her appointment folder is kept.</span><button class="pb" data-nav="routine" data-rt="appt">Set it up</button></div></div>
   <div class="h3">What shaped this</div>
   <div class="shaped card" data-n="i-shaped">
-    <details class="rowd"><summary class="rowlink"><div class="rl"><small>${ic('bcheck')}Routines${chev}</small><b>On track</b></div><div style="justify-self:end">${miniWeek()}</div></summary><div class="more">29 of 34 routines done this week. The 5 missed were 3 evening walks and 2 lunch reminders.<br><button data-go="day">See this week ›</button></div></details>
-    <details class="rowd"><summary class="rowlink"><div class="rl"><small>${ic('bcheck')}Level of help${chev}</small><b>Mostly reminders</b></div><div style="justify-self:end">${segRing([[19,C.l0],[11,C.l1],[4,C.l2],[0,C.l3]],'34',70)}</div></summary><div class="more"><span class="lg" style="--c:${C.l0}">19 reminders</span><span class="lg" style="--c:${C.l1}">11 hints</span><span class="lg" style="--c:${C.l2}">4 step-by-step</span><span class="lg" style="--c:${C.l3}">0 with Sarah</span><br><button data-nav="rlist">Change help levels ›</button></div></details>
-    <details class="rowd"><summary class="rowlink"><div class="rl"><small class="warn">${ic('dot')}Appointments${chev}</small><b>More guidance</b></div><div style="justify-self:end;font-size:13px;color:#8a8a8e;text-align:right">Step-by-step<br>2 of 2 days</div></summary><div class="more">Both appointment days (Wednesday and today) needed step-by-step help getting ready. Telling Lulu where her folder is kept might help.<br><button data-nav="routine" data-rt="appt">Open the routine ›</button></div></details></div>
+    <details class="rowd"><summary class="rowlink"><div class="rl"><small>${ic('bcheck')}Routines${chev}</small><b>On track</b></div><div style="justify-self:end">${miniWeek()}</div></summary><div class="more"><div class="facts"><div><span>Done</span><b>38 of 41</b></div><div><span>Skipped</span><b>Evening walk ×3</b></div><div><span>Still to come</span><b>Appointment at 3 PM</b></div></div><button data-go="day">See each day ›</button></div></details>
+    <details class="rowd"><summary class="rowlink"><div class="rl"><small>${ic('bcheck')}Level of help${chev}</small><b>Mostly reminders</b></div><div style="justify-self:end">${segRing([[22,C.l0],[9,C.l1],[7,C.l2],[0,C.l3]],'38',70)}</div></summary><div class="more"><div class="facts"><div><span><i class="lgd" style="background:${C.l0}"></i>Reminder</span><b>22</b></div><div><span><i class="lgd" style="background:${C.l1}"></i>Hint</span><b>9</b></div><div><span><i class="lgd" style="background:${C.l2}"></i>Step-by-step</span><b>7</b></div><div><span><i class="lgd" style="background:${C.l3}"></i>Sarah joined</span><b>0</b></div></div><button data-nav="rlist">Change help levels ›</button></div></details>
+    <details class="rowd"><summary class="rowlink"><div class="rl"><small class="warn">${ic('dot')}Appointments${chev}</small><b>More guidance</b></div><div style="justify-self:end;font-size:13px;color:#8a8a8e;text-align:right">Step-by-step<br>2 of 2 days</div></summary><div class="more"><div class="facts"><div><span>Wed, Dec 9</span><b>Step-by-step</b></div><div><span>Today</span><b>Step-by-step</b></div><div><span>Last month</span><b>A hint</b></div></div><button data-nav="routine" data-rt="appt">Open the routine ›</button></div></details></div>
   <p class="disc" data-n="i-disc">Based on how Mary uses Lulu. Not a clinical assessment of memory or proof a task was done.</p>`,
 day:st=>`${chips('day')}
   <div class="card" style="margin-top:10px" data-n="d-routines"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center"><div><div style="font-size:15px;color:#8a8a8e">Routines today</div><div style="font-size:19px;font-weight:700;letter-spacing:-.02em">On Track</div><div style="font-size:15px;color:#8a8a8e;margin-top:10px">Done</div><div style="font-size:16px;font-weight:600">5 of 6</div></div>${segRing([[3,C.l0],[1,C.l1],[1,C.l2],[1,'#ececf0']],'5/6',104)}</div>
     <div class="lvlleg">${LV.map(([n,c],i)=>`<span><i style="background:${c}"></i>${n}<b>${[3,1,1,0][i]}</b></span>`).join('')}</div>
-    <div class="wkh">This week<small>Color shows the most help Lulu gave. Tap a day.</small></div>${week(st.wk)}</div>
+    <div class="wkh">This week<small>Color shows the main kind of help that day. Tap a day.</small></div>${week(st.wk)}</div>
   <div class="card" data-n="d-words">${chd('chat',"In Mary's words",C.l1)}
     ${[['Morning check-in','"I slept alright. A bit stiff."','8:01 AM'],['After music','"That was lovely. Play it again tomorrow."','10:45 AM'],['Asked for you','"Can I talk to Sarah?" You called back in 6 min.','3:10 PM']].map(([t,q,s])=>`<div class="lr" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${t}</b><small style="color:#3a3a3c;font-size:14px">${q}</small></span><span class="st" style="color:#8a8a8e;font-weight:500">${s}</span></div>`).join('')}
     <p class="fine">Lulu shares what Mary says, not a mood score.</p></div>`,
@@ -684,7 +702,7 @@ const NOTES={
  's-share':["Mary's sharing choices",'new',"Privacy switches Mary controls.","Consent and dignity. Judges will ask about privacy.","Moved here from Family."],
  'i-chips':['Insight switcher','keep',"Switches between Independence, Routines and Connection.","Three ways to read the week.","Keep. Clicks still work here."],
  'i-gauge':['Independence score','new',"82% of routines done with just a reminder or hint. The small caret outside the arc is Mary's usual (4-week average).","A number alone doesn't say if it's good. Comparing to her own usual does, without grading her.","Changed: the arc fills up to the value, shows %, and marks her usual."],
- 'i-sum':['Summary','keep',"A plain-language read of Mary's week.","Scores say what, the summary says why.","Keep."],
+ 'i-sum':["What's new",'new',"Only what changed this week, as facts, plus one thing to try.","A summary restates the numbers. This tells Sarah what's different and what she could do.","Changed from a summary paragraph. Shows when it was last updated."],
  'i-shaped':['What shaped this','new',"Three drivers: routines, level of help, appointments.","Lets Sarah see why the week reads as Steady.","Changed: tap a row to open the detail."],
  'i-disc':['Disclaimer','keep',"Says this comes from Lulu use and is not a clinical assessment.","Keeps the claim honest.","Keep."],
  'd-routines':['Routines and help','new',"Today's ring by help level, plus a calendar of the week colored by the most help Lulu gave each day.","Shows help rising only on harder days (Wednesday and today were appointments).","Changed: timeline and note removed, week calendar added."],
