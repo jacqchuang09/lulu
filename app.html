@@ -246,6 +246,24 @@ details.fine[open] summary{margin-bottom:4px}
 @keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}.sheet,.toast{transition:none}}
 @media(max-width:600px){.ctl .tx{display:none}}
+/* ---------- first-open walkthrough (inside the phone) ---------- */
+.tour{position:absolute;inset:0;z-index:30;display:none}
+.tour.on{display:block}
+.tour .hole{position:absolute;border-radius:16px;box-shadow:0 0 0 2000px rgba(12,10,24,.58);outline:2px solid rgba(255,255,255,.9);outline-offset:2px;transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tour .hole.none{outline:0}
+.tour .tc{position:absolute;left:14px;right:14px;background:#fff;border-radius:20px;padding:16px 16px 14px;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:top .35s cubic-bezier(.2,.8,.2,1)}
+.tour .tc .lulu{width:52px;height:52px;border-radius:15px;margin-bottom:10px}.tour .tc .lulu svg{width:38px;height:23px}
+.tour .tc small{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.05em;text-transform:uppercase}
+.tour .tc h5{margin:2px 0 5px;font-size:20px;letter-spacing:-.02em;line-height:1.15}
+.tour .tc p{margin:0;font-size:15px;color:#3a3a3c;line-height:1.4}
+.tour .tb{display:flex;align-items:center;gap:6px;margin-top:14px}
+.tour .dots{display:flex;gap:4px;margin-right:auto}
+.tour .dots i{width:6px;height:6px;border-radius:3px;background:#d1d1d6;transition:width .2s}
+.tour .dots i.on{background:var(--brand);width:16px}
+.tour button{border:0;border-radius:999px;padding:10px 15px;font:600 15px/1 inherit;cursor:pointer}
+.tour .nx{background:var(--brand);color:#fff}
+.tour .bk{background:#f2f2f7;color:#1c1c1e}
+.tour .sk{background:none;color:#8a8a8e;padding:10px 4px}
 /* ---------- explain mode (temporary review layer) ---------- */
 .ctl button.xb[aria-pressed=true]{background:#1c1c1e;border-color:#1c1c1e}
 .xonly{display:none}
@@ -302,7 +320,7 @@ details.fine[open] summary{margin-bottom:4px}
 <body>
 <header class="top">
   <div><h1>Lulu Care</h1><p>The caregiver app for Lulu. Monitor the day, personalize routines and connect the family. Tap the chips and tabs on any phone, or play the photo demo.</p></div>
-  <div class="ctl"><a href="index.html">← <span class="tx">Back to Lulu</span></a><button class="xb" id="xbtn" aria-pressed="false">ⓘ Explain</button><button class="xb xonly" id="xclean" aria-pressed="false">Preview cuts</button><button class="xonly" id="xmine">My notes</button><button class="play" id="demo">▶ Photo demo</button><button class="ar" id="prev" aria-label="Previous phone">‹</button><button class="ar" id="next" aria-label="Next phone">›</button></div>
+  <div class="ctl"><a href="index.html">← <span class="tx">Back to Lulu</span></a><button id="tourbtn">? <span class="tx">Walkthrough</span></button><button class="xb" id="xbtn" aria-pressed="false">ⓘ Explain</button><button class="xb xonly" id="xclean" aria-pressed="false">Preview cuts</button><button class="xonly" id="xmine">My notes</button><button class="play" id="demo">▶ Photo demo</button><button class="ar" id="prev" aria-label="Previous phone">‹</button><button class="ar" id="next" aria-label="Next phone">›</button></div>
   <p class="xleg">Hover any outlined part to see what it is. Click to pin it and mark Keep, Cut or Change. Outline colors are my take: <span><i style="background:#2f9e6b"></i>Keep</span><span><i style="background:#d99a1e"></i>Trim</span><span><i style="background:#e5483a"></i>Cut</span><span><i style="background:#3b82c4"></i>Move</span><span><i style="background:#14a0a8"></i>Changed</span><span><i style="background:#8a5cc4"></i>You: change</span></p>
 </header>
 <div id="xtip" role="dialog" aria-live="polite"></div>
@@ -374,11 +392,11 @@ function gauge(v,base){const cx=150,cy=150,r=112,a0=Math.PI*1.15,a1=-Math.PI*.15
   <line x1="${bx1}" y1="${by1}" x2="${bx2}" y2="${by2}" stroke="#1c1c1e" stroke-width="3.5" stroke-linecap="round"/>
   <text x="150" y="158" text-anchor="middle" font-size="78" font-weight="700" fill="#2f80ed" letter-spacing="-3">${Math.round(v*100)}<tspan font-size="40" dx="3">%</tspan></text></svg>`}
 function bars(vals,color,hi){const W=320,H=70,bw=W/vals.length,m=Math.max(...vals);return `<svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto;display:block" aria-hidden="true">${vals.map((v,i)=>`<rect x="${i*bw+3}" y="${H-v/m*H}" width="${bw-6}" height="${Math.max(3,v/m*H)}" rx="3" fill="${color}" opacity="${i===hi?1:.45}"/>`).join('')}<line x1="0" x2="${W}" y1="${H+2}" y2="${H+2}" stroke="#d8d8dc"/><text x="0" y="${H+16}" font-size="11" fill="#8a8a8e">2 WEEKS AGO</text><text x="${W}" y="${H+16}" font-size="11" fill="#8a8a8e" text-anchor="end">TODAY</text></svg>`}
-const dots=`<svg viewBox="0 0 120 44" style="width:110px;height:40px" aria-hidden="true"><rect x="0" y="6" width="120" height="32" rx="5" fill="#dfeafb"/>${[[12,26],[30,16],[50,22],[70,14],[88,24],[106,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="#2f80ed" stroke-width="2.2"/>`).join('')}</svg>`;
 const wave=n=>`<svg class="wave" viewBox="0 0 120 18" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:30},(_,i)=>{const h=4+Math.abs(Math.sin(i*1.7+n)*12);return `<rect x="${i*4}" y="${9-h/2}" width="2.2" height="${h}" rx="1" fill="#e5483a" opacity=".7"/>`}).join('')}</svg>`;
 /* this week: day letter, date, routines done, most help Lulu gave that day (level index) */
 const WEEK=[['S',6,6,0],['M',7,5,1],['T',8,6,1],['W',9,4,2],['T',10,5,1],['F',11,6,0],['S',12,5,2]];
 const week=()=>`<div class="wk">${WEEK.map(([d,n,done,l],i)=>`<div class="${i===6?'td':''}"><small>${d}</small><b style="background:${LV[l][1]}">${n}</b><span>${done}/6</span></div>`).join('')}</div>`;
+const miniWeek=()=>`<svg viewBox="0 0 112 46" style="width:112px;height:46px" aria-hidden="true">${WEEK.map(([d,n,done,l],i)=>{const h=done/6*28,x=4+i*15.5;return `<rect x="${x}" y="${32-h}" width="10" height="${h}" rx="3" fill="${LV[l][1]}" opacity="${i===6?1:.75}"/><text x="${x+5}" y="44" font-size="8" font-weight="600" fill="#8a8a8e" text-anchor="middle">${d}</text>`}).join('')}</svg>`;
 const rep=d=>{const s=d.join('');return s==='1111111'?'Every day':s==='0111110'?'Weekdays':s==='1000001'?'Weekends':s==='0000000'?'Not scheduled':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].filter((_,i)=>d[i]).join(', ')};
 const avBtn=`<button class="avb" data-go="settings" aria-label="Settings">${av('sarah','','Sarah')}</button>`;
 
@@ -431,14 +449,16 @@ settings:(st)=>`<div class="back" data-go="${st.prev||'today'}" style="cursor:po
   <p class="disc" style="margin:6px 16px 0">Only help requests interrupt you. Everything else waits for the daily summary.</p>
   <div class="glabel">Mary's sharing choices</div>
   <div class="grp" data-n="s-share"><div class="row"><span>Keep conversations private<small>Family sees summaries, not transcripts</small></span><button class="sw" aria-pressed="true" aria-label="Keep conversations private"></button></div><div class="row"><span>Pause reminders<small>Mary can say "Lulu, take a break"</small></span><button class="sw" aria-pressed="false" aria-label="Pause reminders"></button></div><div class="row linkrow">Change who can see updates</div></div>
-  <p class="disc">Mary chooses who gets updates and can take access back at any time.</p>`,
+  <p class="disc">Mary chooses who gets updates and can take access back at any time.</p>
+  <div class="glabel">Help</div>
+  <div class="grp" data-n="s-help"><button class="row btnrow" data-tour><span>App walkthrough<small>A 1-minute tour of the app</small></span><span class="v">Replay${chev}</span></button></div>`,
 independence:()=>`${chips('independence')}
   <div data-n="i-gauge">${gauge(.82,.79)}<div class="gcap">done with just a reminder or hint</div><div class="gbase"><i></i>Her usual: 79%, the 4-week average</div></div>
   <div data-n="i-sum"><div class="big">Steady</div>
   <p class="lead">Mary did 82% of this week's routines with just a reminder or a hint, a little above her usual. Getting ready for appointments took more help, which is new.</p></div>
   <div class="h3">What shaped this</div>
   <div class="shaped" data-n="i-shaped">
-    <details class="rowd"><summary class="rowlink"><div class="rl"><small>${ic('bcheck')}Routines${chev}</small><b>On track</b></div>${dots}</summary><div class="more">29 of 34 routines done this week. The 5 missed were 3 evening walks and 2 lunch reminders.<br><button data-go="day">See this week ›</button></div></details>
+    <details class="rowd"><summary class="rowlink"><div class="rl"><small>${ic('bcheck')}Routines${chev}</small><b>On track</b></div><div style="justify-self:end">${miniWeek()}</div></summary><div class="more">29 of 34 routines done this week. The 5 missed were 3 evening walks and 2 lunch reminders.<br><button data-go="day">See this week ›</button></div></details>
     <details class="rowd"><summary class="rowlink"><div class="rl"><small>${ic('bcheck')}Level of help${chev}</small><b>Mostly reminders</b></div><div style="justify-self:end">${segRing([[19,C.l0],[11,C.l1],[4,C.l2],[0,C.l3]],'34',70)}</div></summary><div class="more"><span class="lg" style="--c:${C.l0}">19 reminders</span><span class="lg" style="--c:${C.l1}">11 hints</span><span class="lg" style="--c:${C.l2}">4 step-by-step</span><span class="lg" style="--c:${C.l3}">0 with Sarah</span></div></details>
     <details class="rowd"><summary class="rowlink"><div class="rl"><small class="warn">${ic('dot')}Appointments${chev}</small><b>More guidance</b></div><div style="justify-self:end;font-size:13px;color:#8a8a8e;text-align:right">Step-by-step<br>2 of 2 days</div></summary><div class="more">Both appointment days (Wednesday and today) needed step-by-step help getting ready. A photo of where her folder is kept might help.<br><button data-go="today">See the suggestion ›</button></div></details></div>
   <p class="disc" data-n="i-disc">Based on how Mary uses Lulu. Not a clinical assessment of memory or proof a task was done.</p>`,
@@ -503,6 +523,7 @@ const NOTES={
  'f-set':['Settings link','new',"Opens notifications and Mary's sharing choices.","Keeps Family about people, not configuration.","Changed: both sections moved to Settings."],
  's-lulu':["Mary's Lulu",'new',"Device status, battery and when Lulu last heard from Mary.","The detail behind the one-line status on Today.","New screen. Open it from the avatar or the Family link."],
  's-notif':['Notifications','new',"How often each kind of update reaches Sarah, including the 7 PM summary.","Controls alert fatigue.","Moved here from Family. The Today summary note became the Daily summary row."],
+ 's-help':['App walkthrough','new',"Replays the tour that opens the first time.","Caregivers are busy and may forget where things are.","New. Also on the Walkthrough button at the top of the page."],
  's-share':["Mary's sharing choices",'new',"Privacy switches Mary controls.","Consent and dignity. Judges will ask about privacy.","Moved here from Family."],
  'i-chips':['Insight switcher','keep',"Switches between Independence, Routines and Connection.","Three ways to read the week.","Keep. Clicks still work here."],
  'i-gauge':['Independence score','new',"82% of routines done with just a reminder or hint. The dark tick is Mary's usual (4-week average).","A number alone doesn't say if it's good. Comparing to her own usual does, without grading her.","Changed: the arc fills up to the value, shows %, and marks her usual."],
@@ -577,8 +598,8 @@ const X=(()=>{
 /* ---------- phones ---------- */
 const phones=[];
 function phone(start,title,sub){const el=document.createElement('div');el.className='slot';
-  el.innerHTML=`<div class="iphone"><div class="screen"><div class="island"></div>${sbar}<div class="sc"></div><div class="toast">${ic('check')}<span></span></div><div class="sheet" aria-hidden="true"><div class="grab"></div><header><button data-act="cancel">Cancel</button><b>Photos</b><button class="add" data-act="add">Add</button></header><div class="pgrid">${['window','beach','cat','roses','grad','dinner','window','roses','beach'].map((p,i)=>`<button data-ph="${p}" data-i="${i}" aria-pressed="false" aria-label="Photo">${phImg(p)}</button>`).join('')}</div></div><nav class="tabs" aria-label="App tabs"></nav><div class="home"></div><div class="tap"></div></div></div><p class="cap"><b>${title}</b><span>${sub}</span></p>`;
-  const P={el,sc:el.querySelector('.sc'),tabs:el.querySelector('.tabs'),scr:el.querySelector('.screen'),sheet:el.querySelector('.sheet'),toast:el.querySelector('.toast'),tapEl:el.querySelector('.tap'),view:start,st:{lv:1,photo:null,time:'11:00',days:[1,1,1,1,1,1,1],qs:'21:00',qe:'07:00',prev:'today'},pick:null};
+  el.innerHTML=`<div class="iphone"><div class="screen"><div class="island"></div>${sbar}<div class="sc"></div><div class="toast">${ic('check')}<span></span></div><div class="sheet" aria-hidden="true"><div class="grab"></div><header><button data-act="cancel">Cancel</button><b>Photos</b><button class="add" data-act="add">Add</button></header><div class="pgrid">${['window','beach','cat','roses','grad','dinner','window','roses','beach'].map((p,i)=>`<button data-ph="${p}" data-i="${i}" aria-pressed="false" aria-label="Photo">${phImg(p)}</button>`).join('')}</div></div><nav class="tabs" aria-label="App tabs"></nav><div class="home"></div><div class="tap"></div><div class="tour" role="dialog" aria-label="App walkthrough"><div class="hole"></div><div class="tc"></div></div></div></div><p class="cap"><b>${title}</b><span>${sub}</span></p>`;
+  const P={el,sc:el.querySelector('.sc'),tabs:el.querySelector('.tabs'),scr:el.querySelector('.screen'),sheet:el.querySelector('.sheet'),toast:el.querySelector('.toast'),tapEl:el.querySelector('.tap'),tourEl:el.querySelector('.tour'),view:start,st:{lv:1,photo:null,time:'11:00',days:[1,1,1,1,1,1,1],qs:'21:00',qe:'07:00',prev:'today'},pick:null};
   P.go=k=>{if(k==='settings'&&P.view!=='settings')P.st.prev=P.view;P.view=k;P.sc.innerHTML=S[k](P.st);P.sc.classList.remove('fade');void P.sc.offsetWidth;P.sc.classList.add('fade');
     let w=P.scr.querySelector('.wash');if(k==='today'&&!w){w=document.createElement('div');w.className='wash';P.scr.prepend(w)}if(k!=='today'&&w)w.remove();
     const t=tabOf(k);P.tabs.innerHTML=TABS.map(([id,l,i])=>`<button data-go="${id}" aria-current="${t===id}">${ic(i)}${l}</button>`).join('');X.annotate(P,k)};
@@ -588,6 +609,7 @@ function phone(start,title,sub){const el=document.createElement('div');el.classN
   P.addPhoto=()=>{if(!P.pick)return;P.st.photo=P.pick;P.closeSheet();P.go('routine');P.sc.scrollTop=P.sc.scrollHeight;P.toastMsg('Saved · sent to Lulu')};
   el.addEventListener('click',e=>{
     const g=e.target.closest('[data-go]');if(g){P.go(g.dataset.go);return}
+    if(e.target.closest('[data-tour]')){startTour(P);return}
     const dy=e.target.closest('[data-day]');if(dy){P.st.days[+dy.dataset.day]^=1;const y=P.sc.scrollTop;P.go('routine');P.sc.scrollTop=y;P.toastMsg('Saved · sent to Lulu');return}
     const lv=e.target.closest('[data-lv]');if(lv){P.st.lv=+lv.dataset.lv;const y=P.sc.scrollTop;P.go('routine');P.sc.scrollTop=y;return}
     const ph=e.target.closest('[data-ph]');if(ph){P.sheet.querySelectorAll('[data-ph]').forEach(b=>b.setAttribute('aria-pressed',b===ph));P.pick=ph.dataset.ph;return}
@@ -597,6 +619,39 @@ function phone(start,title,sub){const el=document.createElement('div');el.classN
   P.go(start);phones.push(P);return el}
 const rail=$('#rail');
 [['today','Monitor','Daily dashboard · meaningful updates · assistance requests'],['routine','Personalize','Routine builder · adjustable guidance · individual preferences'],['family','Connect','Memory library · photos and voice messages · shared caregiving'],['independence','Insights','How much help Mary asked for this week'],['day','Insights','The day at a glance']].forEach(([k,t,s])=>rail.append(phone(k,t,s)));
+/* ---------- first-open walkthrough: dims the phone and highlights one part at a time ---------- */
+const TOUR=[
+ {t:'Welcome to Lulu Care',b:"Lulu helps Mary through her day. This app shows you how it's going, lets you shape her routines and keeps the family close. Here's a 1-minute tour."},
+ {v:'today',s:'[data-n=t-needs]',k:'Today',t:'Help requests come first',b:'Only requests for help reach you right away. Everything else waits for your 7 PM summary.'},
+ {v:'today',s:'[data-n=t-day]',k:'Today',t:"Mary's day",b:"Each routine and how Mary responded. Lulu reports what she said, not whether a task was done."},
+ {v:'routine',s:'[data-n=r-level]',k:'Routines',t:'Choose how much help',b:'Pick what Lulu does first, from a simple reminder to step-by-step. It only steps up when Mary asks.'},
+ {v:'routine',s:'[data-n=r-photo]',k:'Routines',t:'Show where things are',b:'Add a photo so Lulu can show Mary where something is when she asks "where is it?"'},
+ {v:'family',s:'[data-n=f-lib]',k:'Family',t:'Share memories',b:'Photos and voice messages from the family. Lulu uses them to start conversations, never to quiz Mary.'},
+ {v:'family',s:'[data-n=f-people]',k:'Family',t:'Invite the family',b:'Choose what each person can see. Mary can take access back at any time.'},
+ {v:'independence',s:'[data-n=i-gauge]',k:'Insights',t:'See the week',b:"How much help Mary needed compared to her usual. It's about how she uses Lulu, not a clinical score."},
+ {v:'today',s:'.avb',k:'Anytime',t:'Need a refresher?',b:'Tap your photo, then App walkthrough, to replay this tour.'}
+];
+function startTour(P){const T=P.tourEl,hole=T.querySelector('.hole'),tc=T.querySelector('.tc'),scr=P.scr;let i=0;
+  P.closeSheet();T.classList.add('on');
+  const end=()=>{T.classList.remove('on');P.go('today');P.sc.scrollTop=0;try{localStorage.setItem('lulu-tour','seen')}catch(e){}};
+  const show=()=>{const st=TOUR[i];if(st.v&&P.view!==st.v)P.go(st.v);
+    const tg=st.s?P.sc.querySelector(st.s):null,H=scr.offsetHeight,W=scr.offsetWidth;
+    if(tg)P.sc.scrollTop=Math.max(0,tg.offsetTop-110);
+    tc.innerHTML=`${i?'':`<span class="lulu">${eyes}</span>`}<small>${st.k||'Lulu Care'}</small><h5>${st.t}</h5><p>${st.b}</p>
+      <div class="tb"><span class="dots">${TOUR.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span>${i<TOUR.length-1?'<button class="sk">Skip</button>':''}${i?'<button class="bk">Back</button>':''}<button class="nx">${i===0?'Start':i===TOUR.length-1?'Done':'Next'}</button></div>`;
+    requestAnimationFrame(()=>{const s=scr.getBoundingClientRect(),k=s.width/W,ch=tc.offsetHeight;
+      if(!tg){hole.classList.add('none');Object.assign(hole.style,{left:W/2+'px',top:H/2+'px',width:'0px',height:'0px'});tc.style.top=Math.round((H-ch)/2)+'px';return}
+      hole.classList.remove('none');const r=tg.getBoundingClientRect(),pad=6;
+      let top=(r.top-s.top)/k-pad,h=r.height/k+pad*2;const left=(r.left-s.left)/k-pad,w=r.width/k+pad*2;
+      if(top<52){h-=52-top;top=52}if(top+h>H-120)h=H-120-top;
+      Object.assign(hole.style,{left:left+'px',top:top+'px',width:w+'px',height:Math.max(36,h)+'px'});
+      tc.style.top=(top+h/2>H/2?60:Math.min(H-ch-34,top+h+16))+'px'})};
+  tc.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('sk'))return end();if(b.classList.contains('bk')){i--;return show()}
+    if(i===TOUR.length-1)return end();i++;show()};
+  show()}
+$('#tourbtn').onclick=()=>{phones[0].el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});startTour(phones[0])};
+(()=>{let seen=false;try{seen=!!localStorage.getItem('lulu-tour')}catch(e){}if(!seen&&!/explain|notour/.test(location.hash))setTimeout(()=>startTour(phones[0]),600)})();
 /* animate every OLED preview on screen */
 (function loop(t){requestAnimationFrame(loop);phones.forEach(P=>{const cv=P.sc.querySelector('[data-oled]');if(cv)drawOled(cv,P.st.photo&&(t%6000)>2500?'photo':'eyes',t)})})(0);
 
