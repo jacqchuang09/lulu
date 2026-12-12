@@ -589,6 +589,24 @@ button.person2{cursor:pointer}
 .scr .tour .nx{background:var(--brand);color:#fff}
 .scr .tour .bk{background:#f2f2f7;color:#1c1c1e}
 .scr .tour .sk{background:none;color:#8a8a8e;padding:9px 4px}
+
+/* Lulu Care color: gradient backdrop, silver phone, colored wash per tab, floating tab bar */
+main:not(.face) .side{width:432px;padding:20px;border-radius:28px;background:radial-gradient(90% 60% at 0% 0%,rgba(255,255,255,.22),transparent 60%),linear-gradient(150deg,#f05a6a 0%,#d8608f 35%,#8f86d8 70%,#5aa9f0 100%)}
+@media(max-width:900px){main:not(.face) .side{width:100%;padding:16px}}
+.phone{background:linear-gradient(140deg,#e7e8eb,#9a9ca2 30%,#f1f2f4 55%,#7e8086 80%,#d5d6da);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),0 40px 70px -30px rgba(40,10,60,.55)}
+.phone .scr{box-shadow:0 0 0 3px #0b0b0c;--brand:#e5483a;--brand-soft:#fdeceb}
+.scr .wash{position:absolute;inset:0 0 auto 0;height:300px;pointer-events:none;transition:background .4s;background:radial-gradient(120% 90% at 0% 0%,#ffb9ae 0%,rgba(255,185,174,0) 60%),radial-gradient(110% 80% at 100% 0%,#b8efff 0%,rgba(184,239,255,0) 60%)}
+.scr .wash[data-t=routines]{background:radial-gradient(120% 90% at 0% 0%,#bdeccf 0%,rgba(189,236,207,0) 60%),radial-gradient(110% 80% at 100% 0%,#c6dcff 0%,rgba(198,220,255,0) 60%)}
+.scr .wash[data-t=family]{background:radial-gradient(120% 90% at 0% 0%,#ffc4d6 0%,rgba(255,196,214,0) 60%),radial-gradient(110% 80% at 100% 0%,#ffe7a8 0%,rgba(255,231,168,0) 60%)}
+.scr .wash[data-t=insights]{background:radial-gradient(120% 90% at 0% 0%,#c3f0d6 0%,rgba(195,240,214,0) 60%),radial-gradient(110% 80% at 100% 0%,#ffc9c2 0%,rgba(255,201,194,0) 60%)}
+.scr .wash[data-t=profile]{background:radial-gradient(120% 90% at 0% 0%,#ddd0ff 0%,rgba(221,208,255,0) 60%),radial-gradient(110% 80% at 100% 0%,#ffd3bd 0%,rgba(255,211,189,0) 60%)}
+.scr .wash[data-t=edit]{opacity:0}
+.scr>.sbar,.scr>.ah,.scr>.ab{position:relative}
+.scr .ab{padding-bottom:92px}
+.scr .tabbar{position:absolute;left:12px;right:12px;bottom:16px;z-index:5;border:0;border-radius:999px;padding:5px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.14)}
+.scr .tabbar button{border-radius:999px;padding:6px 0 5px;font-size:10.5px;font-weight:600;color:#1c1c1e;gap:1px}
+.scr .tabbar svg{width:22px;height:22px}
+.scr .tabbar button[aria-current=true]{background:rgba(229,72,58,.12);color:var(--brand)}
 </style>
 </head>
 <body>
@@ -642,7 +660,7 @@ button.person2{cursor:pointer}
 
 <div class="side">
   <div class="phone" id="phone" aria-label="Caregiver app mockup">
-    <div class="scr">
+    <div class="scr"><div class="wash" id="wash" aria-hidden="true"></div>
       <div class="sbar"><span id="sbTime">9:41</span><svg viewBox="0 0 44 12" aria-hidden="true"><g fill="#1b1c1e"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="24" y="1" width="17" height="10" rx="3" fill="none" stroke="#1b1c1e" stroke-width="1.4"/><rect x="26" y="3" width="11" height="6" rx="1.5"/><rect x="42" y="4" width="2" height="4" rx="1"/></g></svg></div>
       <div class="ah" id="appHead"></div>
       <div class="ab" id="appBody"></div>
@@ -1107,6 +1125,7 @@ function renderApp(){
     :appTab==='routines'&&editId?`<div class="navrow"><button class="back" data-a="back">${isNew?'Cancel':'‹ Routines'}</button><button class="savebtn" data-a="save" ${live?'':'disabled'}>${live?'Save':'Saved'}</button></div>`
     :`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div>${appTab==='routines'?'<button class="addr" data-a="newr" aria-label="New routine">+</button>':`<span class="me" aria-label="Signed in as ${esc(CG())}"><img src="assets/avatars/sarah.jpg" alt=""></span>`}`;
   scr.innerHTML=sub==='chat'?vChat():appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='family'?vFamily():appTab==='insights'?vInsights():vProfile();
+  $('#wash').dataset.t=sub==='chat'?'today':appTab==='routines'&&editId?'edit':appTab;
   $('#tabbar').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${appTab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
   $('#sbTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
 }
