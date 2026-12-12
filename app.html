@@ -133,6 +133,11 @@ details.fine[open] summary{margin-bottom:4px}
 .rowd .more{font-size:14px;color:#3a3a3c;padding:0 0 12px;line-height:1.45}
 .rowd .more button{border:0;background:none;color:#2f80ed;font:600 14px/1 var(--sys);padding:6px 0 0;cursor:pointer}
 .lg{display:inline-flex;align-items:center;gap:5px;margin:0 12px 4px 0;white-space:nowrap}.lg::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.gcmp{display:flex;align-items:center;justify-content:center;gap:12px;margin:-4px 0 6px;font-size:13px;color:#6e6e73}
+.gcmp span{display:flex;align-items:center;gap:5px;white-space:nowrap;flex:none}.gcmp b{color:#1c1c1e;font-size:14px;margin-left:2px}
+.gcmp i.me{width:10px;height:10px;border-radius:50%;background:#2f9e6b}
+.gcmp i.us{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #3a3a3c}
+.gcmp .up{background:#e3f5ea;color:#1f8a4c;font-weight:700;border-radius:999px;padding:3px 8px}
 .gcap{text-align:center;font-size:15px;font-weight:600;color:#8a8a8e;margin:2px 0 6px}
 .qrow{grid-template-columns:1fr}.qin{display:flex;align-items:center;gap:6px;color:#8a8a8e}.qin .tin{flex:1 1 0;min-width:0;margin:0;font-size:14px}
 .gbase{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:#6e6e73;margin:-6px 0 4px}
@@ -473,14 +478,15 @@ function ring(p,color,size=26,w=4){const r=(size-w)/2,cx=size/2,L=2*Math.PI*r;re
 function segRing(parts,center,size=120){const w=14,r=(size-w)/2-2,cx=size/2,L=2*Math.PI*r,tot=parts.reduce((a,b)=>a+b[0],0),gap=6;let off=0;
   const segs=parts.filter(p=>p[0]).map(([v,c])=>{const len=Math.max(0,L*v/tot-gap);const s=`<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len} ${L}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cx})"/>`;off+=L*v/tot;return s}).join('');
   return `<svg viewBox="0 0 ${size} ${size}" style="width:${size}px;height:${size}px" aria-hidden="true"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#f0f0f3" stroke-width="${w}"/>${segs}<text x="${cx}" y="${cx+size*.09}" text-anchor="middle" font-size="${Math.round(size*.25)}" font-weight="800" fill="#1c1c1e" letter-spacing="-1">${center}</text></svg>`}
-/* gauge: the arc fills from the start up to the value; a dark tick marks Mary's usual */
-function gauge(v,base){const cx=150,cy=150,r=112,a0=Math.PI*1.15,a1=-Math.PI*.15,ang=t=>a0+(a1-a0)*t,pt=(a,rr=r)=>[cx+rr*Math.cos(a),cy-rr*Math.sin(a)];
-  const [x0,y0]=pt(a0),[x1,y1]=pt(a1),[xv,yv]=pt(ang(v)),large=(a0-ang(v))>Math.PI?1:0,[bx1,by1]=pt(ang(base),r-21),[bx2,by2]=pt(ang(base),r+21);
-  return `<svg class="gauge" viewBox="0 0 300 222" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#a9d0f7"/><stop offset="1" stop-color="#2f80ed"/></linearGradient></defs>
-  <path d="M${x0} ${y0}A${r} ${r} 0 1 1 ${x1} ${y1}" fill="none" stroke="#e3e3e8" stroke-width="30" stroke-linecap="round"/>
-  <path d="M${x0} ${y0}A${r} ${r} 0 ${large} 1 ${xv} ${yv}" fill="none" stroke="url(#gg)" stroke-width="30" stroke-linecap="round"/>
-  <line x1="${bx1}" y1="${by1}" x2="${bx2}" y2="${by2}" stroke="#1c1c1e" stroke-width="3.5" stroke-linecap="round"/>
-  <text x="150" y="158" text-anchor="middle" font-size="78" font-weight="700" fill="#2f80ed" letter-spacing="-3">${Math.round(v*100)}<tspan font-size="40" dx="3">%</tspan></text></svg>`}
+/* gauge: green arc fills up to this week's value; a small caret outside the arc marks her usual */
+function gauge(v,base){const cx=150,cy=150,r=110,a0=Math.PI*1.15,a1=-Math.PI*.15,ang=t=>a0+(a1-a0)*t,pt=(a,rr=r)=>[cx+rr*Math.cos(a),cy-rr*Math.sin(a)];
+  const [x0,y0]=pt(a0),[x1,y1]=pt(a1),[xv,yv]=pt(ang(v)),large=(a0-ang(v))>Math.PI?1:0,ab=ang(base),[tx,ty]=pt(ab,r+20),[lx,ly]=pt(ab+.06,r+31),[rx,ry]=pt(ab-.06,r+31);
+  return `<svg class="gauge" viewBox="0 0 300 222" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#8ad9ad"/><stop offset="1" stop-color="#2f9e6b"/></linearGradient></defs>
+  <path d="M${x0} ${y0}A${r} ${r} 0 1 1 ${x1} ${y1}" fill="none" stroke="#e8e8ed" stroke-width="26" stroke-linecap="round"/>
+  <path d="M${x0} ${y0}A${r} ${r} 0 ${large} 1 ${xv} ${yv}" fill="none" stroke="url(#gg)" stroke-width="26" stroke-linecap="round"/>
+  <path d="M${tx} ${ty}L${lx} ${ly}L${rx} ${ry}z" fill="#3a3a3c" stroke="#3a3a3c" stroke-width="2" stroke-linejoin="round"/>
+  <text x="150" y="150" text-anchor="middle" font-size="72" font-weight="700" fill="#1c1c1e" letter-spacing="-3">${Math.round(v*100)}<tspan font-size="34" dx="2" fill="#8a8a8e">%</tspan></text>
+  <text x="150" y="180" text-anchor="middle" font-size="14" font-weight="600" fill="#8a8a8e">only a reminder or hint</text></svg>`}
 function bars(vals,color,hi){const W=320,H=70,bw=W/vals.length,m=Math.max(...vals);return `<svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto;display:block" aria-hidden="true">${vals.map((v,i)=>`<rect x="${i*bw+3}" y="${H-v/m*H}" width="${bw-6}" height="${Math.max(3,v/m*H)}" rx="3" fill="${color}" opacity="${i===hi?1:.45}"/>`).join('')}<line x1="0" x2="${W}" y1="${H+2}" y2="${H+2}" stroke="#d8d8dc"/><text x="0" y="${H+16}" font-size="11" fill="#8a8a8e">2 WEEKS AGO</text><text x="${W}" y="${H+16}" font-size="11" fill="#8a8a8e" text-anchor="end">TODAY</text></svg>`}
 const wave=n=>`<svg class="wave" viewBox="0 0 120 18" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:30},(_,i)=>{const h=4+Math.abs(Math.sin(i*1.7+n)*12);return `<rect x="${i*4}" y="${9-h/2}" width="2.2" height="${h}" rx="1" fill="#e5483a" opacity=".7"/>`}).join('')}</svg>`;
 /* this week: day letter, date, routines done, most help Lulu gave that day (level index) */
@@ -586,7 +592,7 @@ messages:(st,P)=>`${backBtn(P,'Today')}
   <div class="qr">${['On my way',"Your folder is on the hall table","I'll call you in 5 minutes"].map(q=>`<button data-send="${H(q)}">${H(q)}</button>`).join('')}</div>
   <form class="comp" data-form="msg"><input placeholder="Message Mary" aria-label="Message Mary"><button aria-label="Send">${ic('send')}</button></form>`,
 independence:()=>`${chips('independence')}
-  <div data-n="i-gauge">${gauge(.82,.79)}<div class="gcap">done with just a reminder or hint</div><div class="gbase"><i></i>Her usual: 79%, the 4-week average</div></div>
+  <div data-n="i-gauge">${gauge(.82,.79)}<div class="gcmp"><span><i class="me"></i>This week<b>82%</b></span><span><i class="us"></i>Her usual<b>79%</b></span><span class="up">+3</span></div></div>
   <div data-n="i-sum"><div class="big">Steady</div>
   <p class="lead">Mary did 82% of this week's routines with just a reminder or a hint, a little above her usual. Getting ready for appointments took more help, which is new.</p></div>
   <div class="h3">What shaped this</div>
@@ -663,7 +669,7 @@ const NOTES={
  's-help':['App walkthrough','new',"Replays the tour that opens the first time.","Caregivers are busy and may forget where things are.","New. Also on the Walkthrough button at the top of the page."],
  's-share':["Mary's sharing choices",'new',"Privacy switches Mary controls.","Consent and dignity. Judges will ask about privacy.","Moved here from Family."],
  'i-chips':['Insight switcher','keep',"Switches between Independence, Routines and Connection.","Three ways to read the week.","Keep. Clicks still work here."],
- 'i-gauge':['Independence score','new',"82% of routines done with just a reminder or hint. The dark tick is Mary's usual (4-week average).","A number alone doesn't say if it's good. Comparing to her own usual does, without grading her.","Changed: the arc fills up to the value, shows %, and marks her usual."],
+ 'i-gauge':['Independence score','new',"82% of routines done with just a reminder or hint. The small caret outside the arc is Mary's usual (4-week average).","A number alone doesn't say if it's good. Comparing to her own usual does, without grading her.","Changed: the arc fills up to the value, shows %, and marks her usual."],
  'i-sum':['Summary','keep',"A plain-language read of Mary's week.","Scores say what, the summary says why.","Keep."],
  'i-shaped':['What shaped this','new',"Three drivers: routines, level of help, appointments.","Lets Sarah see why the week reads as Steady.","Changed: tap a row to open the detail."],
  'i-disc':['Disclaimer','keep',"Says this comes from Lulu use and is not a clinical assessment.","Keeps the claim honest.","Keep."],
