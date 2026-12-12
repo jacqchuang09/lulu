@@ -1,6 +1,12 @@
-# Lulu: Sam, a voice companion with RoboEyes
+# Lulu: an Alzheimer's companion robot, caregiver app and care-team portal
 
-A browser prototype of a small desk robot companion for older adults. A cube-shaped robot with a 128x64 OLED-style face shows animated eyes, talks with the person by voice, and keeps a simple activity feed for their family.
+A browser prototype of Lulu, a tabletop robot companion for people living with early-to-moderate Alzheimer's disease, and the people who support them. It has three views:
+
+- **Companion + caregiver app** (`#home`): the robot, with its 128x64 OLED-style face, beside a phone mockup of the caregiver app (Today, Routines, Insights, Profile). The two are live-linked: routines and messages from the app play on the robot, and what happens on the robot shows up in the app.
+- **Clinician portal** (`#clinician`): a care-team view of between-visit summaries, help-level trends and care-plan follow-ups. Notes sent from here appear in the caregiver app.
+- **Face studio** (`#face`): the RoboEyes controls and expression presets.
+
+Routines use four levels of help (Independent, Supported, Guided, Assisted). Lulu starts at the level the caregiver sets and moves up one level when the person asks for help. Mary, Sarah, the care team and all data are fictional samples.
 
 Open `index.html` in a browser. There is nothing to install or build.
 
@@ -8,17 +14,17 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 **Robot eyes**
 - A JavaScript port of the animation logic from FluxGarage's [RoboEyes](https://github.com/FluxGarage/RoboEyes) Arduino library: tweened movement, auto blinker, idle mode, curious mode, cyclops mode, horizontal and vertical flicker, laugh and confused animations
-- Moods drawn the way RoboEyes does it (triangle eyelids for tired and angry, a bottom cut-out for happy), plus a mouth that moves while Sam talks
+- Moods drawn the way RoboEyes does it (triangle eyelids for tired and angry, a bottom cut-out for happy), plus a mouth that moves while Lulu talks
 - 20 expression presets: normal, happy, angry, surprised, sleep, look left/right/up/down, blink, winks, and one-eye versions of happy, angry, surprised and sleep
 - Pixels are drawn one colour on black on a 128x64 canvas so it looks like a real OLED
 
 **Voice companion**
-- Tap the mic (or press Space), speak, pause; Sam answers out loud
+- Tap the mic (or press Space), speak, pause; Lulu answers out loud
 - Handles reminders (say "completed" or ask for more time), messages with a confirm step, incoming calls, a 3-word memory game, room controls (lights, blinds, coffee plug), mood check-ins, the time, jokes and a day summary
 - "I need help" logs an alert (simulated)
 
 **Day panel**
-- Wellness summary, room devices, nudges pushed to Sam (reminders, a message, a call, a check-in), and a family activity feed with a privacy mode
+- Wellness summary, room devices, nudges pushed to Lulu (reminders, a message, a call, a check-in), and a family activity feed with a privacy mode
 
 ## Running it
 
