@@ -274,7 +274,7 @@ button.lr:first-of-type{border-top:0}
 .taph{cursor:pointer}
 button.lstat{width:100%;border:0;background:none;padding:0;font:inherit;font-size:14px;font-weight:600;color:inherit;cursor:pointer;text-align:left}
 .sech button{border:0;background:none;font:inherit;font-size:16px;color:var(--brand);cursor:pointer;padding:0}
-button.mem{border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+button.mem{border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;background:#fff}
 button.person{width:100%;border:0;border-top:.5px solid #e5e5ea;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .person:first-child{border-top:0}
 .av.ini{display:grid;place-items:center;background:#fdeceb;color:#c8392b;font-weight:700;font-size:15px}
@@ -691,7 +691,7 @@ const NOTES={
  'r-touch':['Personal touches','keep',"Voice, music afterwards, speech speed, language.","Makes it feel like Mary's routine, in a familiar voice.","Back to 4 rows, as before."],
  'r-oled':["On Mary's Lulu",'keep',"Live preview of Lulu's eyes, plus what it will say when Mary asks where something is.","Payoff of the demo. The change shows up on the robot.","Keep."],
  'f-head':['Header','keep',"Family page, shared with 4 people.","Shared caregiving at a glance.","Keep."],
- 'f-lib':['Memory library','new',"Photos the family adds. Lulu uses them to start conversations.","Reminiscence is the heart of Connect. Photos are never used to quiz Mary.","Changed: Lulu can't show photos, so it tells Mary who sent one and reads the message aloud."],
+ 'f-lib':['Memory library','new',"Photos the family adds. Lulu uses them to start conversations.","Reminiscence is the heart of Connect. Photos are never used to quiz Mary.","Changed: Lulu tells Mary who sent a photo and reads the message aloud."],
  'f-voice':['Voice messages','keep',"Recorded messages from Leo and Sarah that Lulu plays for Mary.","Family voices are low effort for them and high warmth for her.","Keep."],
  'f-visits':['Next visit','new',"Only the next visit.","Lets Lulu tell Mary who's coming next.","Changed: one row instead of three. 'See all' holds the rest."],
  'f-people':['People','keep',"Who's on Mary's team and what each person can see.","Different access for daughter, grandson, neighbor and doctor.","Keep."],
