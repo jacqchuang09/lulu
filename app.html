@@ -157,7 +157,7 @@ body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-
 .person:first-of-type{border-top:0}
 .person b{display:block;font-size:16px;font-weight:600}
 .person small{color:#8a8a8e;font-size:13px}
-.tag{font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;background:#fdeceb;color:#c0392b;white-space:nowrap}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:4px 8px;background:#fdeceb;color:#c0392b;white-space:nowrap}
 .tag.ice{background:#e1f8fb;color:#0e6774}
 .tag.grey{background:#efeff2;color:#6e6e73}
 .sw{width:50px;height:30px;border-radius:999px;background:#34c759;position:relative;border:0;cursor:pointer;flex:none}
@@ -173,7 +173,7 @@ body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-
 .checks svg{width:20px;height:20px}
 .rowlink{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;padding:12px 0;border-top:.5px solid #d8d8dc}
 .rowlink:first-of-type{border-top:0}
-.rl small{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:600;color:#2f80ed}
+.rl small{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:600;color:#2f80ed;white-space:nowrap}
 .rl small svg{width:16px;height:16px}
 .rl small.warn{color:#d1851a}
 .rl b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
@@ -189,6 +189,7 @@ body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-
 .heart .n span{display:block;font-size:14px;font-weight:600;color:#8d1f16;letter-spacing:.02em}
 .mini2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .mini2 small{display:flex;align-items:center;gap:2px;color:var(--brand);font-size:15px;font-weight:600}
+.mini2 small svg{width:12px;height:12px;flex:none}
 .mini2 b{font-size:22px;font-weight:700;letter-spacing:-.02em}
 .mini2 em{font-style:normal;font-size:14px;color:#8a8a8e;font-weight:600}
 /* tab bar */
@@ -267,7 +268,7 @@ const phImg=k=>PH[k];
 function ring(p,color,size=26,w=4){const r=(size-w)/2,cx=size/2,L=2*Math.PI*r;return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#e8e8ed" stroke-width="${w}"/><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L*p} ${L}" transform="rotate(-90 ${cx} ${cx})"/></svg>`}
 function segRing(parts,center,size=120){const w=14,r=(size-w)/2-2,cx=size/2,L=2*Math.PI*r,tot=parts.reduce((a,b)=>a+b[0],0),gap=6;let off=0;
   const segs=parts.filter(p=>p[0]).map(([v,c])=>{const len=Math.max(0,L*v/tot-gap);const s=`<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len} ${L}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cx})"/>`;off+=L*v/tot;return s}).join('');
-  return `<svg viewBox="0 0 ${size} ${size}" style="width:${size}px;height:${size}px" aria-hidden="true"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#f0f0f3" stroke-width="${w}"/>${segs}<text x="${cx}" y="${cx+10}" text-anchor="middle" font-size="30" font-weight="800" fill="#1c1c1e" letter-spacing="-1">${center}</text></svg>`}
+  return `<svg viewBox="0 0 ${size} ${size}" style="width:${size}px;height:${size}px" aria-hidden="true"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#f0f0f3" stroke-width="${w}"/>${segs}<text x="${cx}" y="${cx+size*.09}" text-anchor="middle" font-size="${Math.round(size*.25)}" font-weight="800" fill="#1c1c1e" letter-spacing="-1">${center}</text></svg>`}
 function gauge(v,num){const cx=150,cy=150,r=112,a0=Math.PI*1.15,a1=-Math.PI*.15,pt=a=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];const [x0,y0]=pt(a0),[x1,y1]=pt(a1),av=a0+(a1-a0)*v,[xv,yv]=pt(av),[xs,ys]=pt(av+.42);
   return `<svg class="gauge" viewBox="0 0 300 220" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#b9d8f7"/><stop offset="1" stop-color="#8dc0f2"/></linearGradient></defs><path d="M${x0} ${y0}A${r} ${r} 0 1 1 ${x1} ${y1}" fill="none" stroke="#e3e3e8" stroke-width="34" stroke-linecap="round"/><path d="M${xs} ${ys}A${r} ${r} 0 0 1 ${xv} ${yv}" fill="none" stroke="url(#gg)" stroke-width="34" stroke-linecap="round" opacity=".75"/><circle cx="${xv}" cy="${yv}" r="13" fill="#2f80ed"/><text x="150" y="172" text-anchor="middle" font-size="96" font-weight="700" fill="#2f80ed" letter-spacing="-4">${num}</text></svg>`}
 const DAY=[[8,1],[9,0],[11,0],[12.5,1],[13,2],[14,0],[15.2,3]];
@@ -299,7 +300,7 @@ routine:(st)=>`<div class="back">${chev}Routines</div>
   <div class="glabel">Schedule</div>
   <div class="grp"><div class="row">Time<span class="v">11:00 AM${chev}</span></div><div class="row">Repeat<span class="v">Every day${chev}</span></div><div class="row">Quiet hours<span class="v">9 PM to 7 AM${chev}</span></div></div>
   <div class="glabel">How much help Lulu gives first</div>
-  <div class="grp" style="padding:10px"><div class="lvl">${LV.map(([n,c,d],i)=>`<button data-lv="${i}" aria-pressed="${st.lv===i}"><i style="background:${c}"></i>${n} <span style="font-weight:500;color:#8a8a8e">· ${d}</span></button>`).join('')}</div>
+  <div class="grp" style="padding:10px"><div class="lvl">${LV.map(([n,c,d],i)=>`<button data-lv="${i}" aria-pressed="${st.lv===i}"><i style="background:${c}"></i>${n}<span style="display:block;font-weight:500;color:#8a8a8e;margin-top:2px">${d}</span></button>`).join('')}</div>
     <div class="say"><small>Lulu will say</small>${["It's time to water your plants.","It's time to water your plants. Your watering can is by the kitchen window.","Let's water the plants together. First, find your watering can by the kitchen window.","It's time to water your plants. Would you like me to ask Sarah to help?"][st.lv]}</div></div>
   <div class="glabel">Where things are</div>
   <div class="grp"><div class="photo-slot">${st.photo?`<span class="ph">${phImg(st.photo)}</span><span><b>${st.photo==='window'?'Watering can, by the kitchen window':'Photo from Sarah'}</b><small>Lulu shows this when Mary asks "where is it?"</small></span>`:`<button class="addph" data-act="pick" aria-label="Add a photo">${ic('plus')}</button><span><b>Add a photo</b><small>Show Mary where the watering can is. Lulu uses it only when she asks.</small></span>`}</div></div>
@@ -319,9 +320,9 @@ family:()=>`<div class="title"><div><small>Shared with 4 people</small><h2>Famil
   <div class="card">${chd('chat','Voice messages',C.l1,'3 new')}${[['leo','Leo','"Grandma, I made the dean\'s list!"','0:24',1],['sarah','Sarah','"See you Sunday, Mom."','0:11',2]].map(([a,n,q,d,k])=>`<div class="vm">${av(a,'s')}<span><b>${n} <span style="font-weight:400;color:#8a8a8e;font-size:13px">${d}</span></b><span style="font-size:13px;color:#3a3a3c">${q}</span>${wave(k)}</span><button class="pl" aria-label="Play">${ic('play')}</button></div>`).join('')}</div>
   <div class="card">${chd('cal','Visits and appointments',C.l1)}${[['sarah','Sarah visits','Sunday · 2:00 PM'],['reyes','Dr. Reyes','Thursday · 3:00 PM · Sarah driving'],['leo','Leo video call','Next Saturday · 11:00 AM']].map(([a,t,s])=>`<div class="lr" style="grid-template-columns:30px minmax(0,1fr)">${av(a,'s')}<span><b>${t}</b><small>${s}</small></span></div>`).join('')}</div>
   <div class="sech"><b>People</b><span>Invite</span></div>
-  <div class="card">${[['sarah','Sarah (you)','Daughter · edits routines','Owner',''],['leo','Leo','Grandson · photos and messages','Family','grey'],['kim','Grace Park','Neighbor · visit schedule only','Visits','grey'],['reyes','Dr. Ana Reyes','Riverside Memory Clinic','Weekly summary','ice']].map(([a,n,d,t,c])=>`<div class="person">${av(a,'l')}<span><b>${n}</b><small>${d}</small></span><span class="tag ${c}">${t}</span></div>`).join('')}</div>
+  <div class="card">${[['sarah','Sarah (you)','Daughter · edits routines','Owner',''],['leo','Leo','Grandson · photos and messages','Family','grey'],['kim','Grace Park','Neighbor · visit schedule only','Visits','grey'],['reyes','Dr. Ana Reyes','Riverside Memory Clinic','Summary','ice']].map(([a,n,d,t,c])=>`<div class="person">${av(a,'l')}<span><b>${n}</b><small>${d}</small></span><span class="tag ${c}">${t}</span></div>`).join('')}</div>
   <div class="glabel">Notifications</div>
-  <div class="grp">${[['Help requests','Mary would like help getting ready','Right away'],['Routine updates','Mary listened to music this afternoon','Daily summary'],['Routine changes','Morning walk postponed 3 times','Weekly summary'],['Lulu problems','Lulu lost its connection','Device alert']].map(([t,e,d])=>`<div class="row"><span>${t}<small>${e}</small></span><span class="v">${d}${chev}</span></div>`).join('')}</div>
+  <div class="grp">${[['Help requests','Mary would like help getting ready','Right away'],['Routine updates','Mary listened to music this afternoon','Daily'],['Routine changes','Morning walk postponed 3 times','Weekly'],['Lulu problems','Lulu lost its connection','Alert']].map(([t,e,d])=>`<div class="row"><span>${t}<small>${e}</small></span><span class="v">${d}${chev}</span></div>`).join('')}</div>
   <div class="glabel">Mary's sharing choices</div>
   <div class="grp"><div class="row"><span>Keep conversations private<small>Family sees summaries, not transcripts</small></span><button class="sw" aria-pressed="true" aria-label="Keep conversations private"></button></div><div class="row"><span>Pause reminders<small>Mary can say "Lulu, take a break"</small></span><button class="sw" aria-pressed="false" aria-label="Pause reminders"></button></div><div class="row linkrow">Change who can see updates</div></div>
   <p class="disc">Mary chooses who gets updates and can take access back at any time.</p>`,
@@ -331,9 +332,9 @@ independence:()=>`${chips('independence')}
   <div class="big">Steady</div>
   <p class="lead">Mary did 82% of this week's routines with just a reminder or a hint. Getting ready for appointments took more help, which is new.</p>
   <div class="h3">What shaped this</div>
-  <div class="rowlink"><div class="rl"><small>${ic('bcheck')}Routines, This week${chev}</small><b>On track</b></div>${dots}</div>
+  <div class="rowlink"><div class="rl"><small>${ic('bcheck')}Routines${chev}</small><b>On track</b></div>${dots}</div>
   <div class="rowlink"><div class="rl"><small>${ic('bcheck')}Level of help${chev}</small><b>Mostly reminders</b></div><div style="justify-self:end">${segRing([[19,C.l0],[11,C.l1],[4,C.l2],[0,C.l3]],'34',70)}</div></div>
-  <div class="rowlink"><div class="rl"><small class="warn">${ic('dot')}Appointment prep${chev}</small><b>More guidance</b></div><div style="justify-self:end;font-size:13px;color:#8a8a8e;text-align:right">Step-by-step<br>2 of 2 days</div></div>
+  <div class="rowlink"><div class="rl"><small class="warn">${ic('dot')}Appointments${chev}</small><b>More guidance</b></div><div style="justify-self:end;font-size:13px;color:#8a8a8e;text-align:right">Step-by-step<br>2 of 2 days</div></div>
   <p class="disc">Based on how Mary uses Lulu. Not a clinical assessment of memory or proof a task was done.</p>`,
 day:()=>`${chips('day')}
   <div class="big" style="margin-top:22px">A Calm, Capable Day</div>
@@ -349,7 +350,7 @@ connection:()=>`${chips('connection')}
   <p class="lead">Mary talked with family four times this week, up from two. Hearing from Leo on Thursday lifted her mood.</p>
   <div style="font-size:15px;font-weight:600;margin:0 0 4px">Calls and messages, last 14 days</div>
   ${bars([1,0,2,1,1,0,1,2,1,3,2,1,2,3],C.brand,13)}
-  <div class="mini2"><div><small>Messages${chev}</small><b>12</b> <em>this week</em></div><div><small>Questions answered${chev}</small><b>11</b> <em>by Lulu</em></div></div>`
+  <div class="mini2"><div><small>Messages${chev}</small><b>12</b> <em>this week</em></div><div><small>Answered by Lulu${chev}</small><b>11</b> <em>questions</em></div></div>`
 };
 const TABS=[['today','Today','home'],['routine','Routines','list'],['family','Family','people'],['independence','Insights','spark']];
 const tabOf=k=>['today','routine','family'].includes(k)?k:'independence';

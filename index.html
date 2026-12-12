@@ -423,7 +423,7 @@ body.clin-on .status{visibility:hidden}
 
   <div class="convo" aria-live="polite">
     <div class="bub you" id="youB" hidden><small>You</small><span id="youT"></span></div>
-    <div class="bub sam" id="samB"><small>Lulu</small><span id="samT">Hi, I'm Lulu. Tap the red button and say good morning, or tap one of the ideas below. The app on the right is what Sarah sees.</span></div>
+    <div class="bub sam" id="samB"><small>Lulu</small><span id="samT">Hi, I'm Lulu. Tap the red button and say good morning, or tap one of the ideas below. The phone app shows what Sarah sees.</span></div>
   </div>
 
   <div class="talk">
@@ -716,7 +716,7 @@ function vProfile(){
   <section class="grp"><h4>Communication guide</h4><div class="rows">${p.phrases.map(x=>`<div class="prow guide"><span class="ico do">${CHK}</span><span>${esc(x)}</span></div>`).join('')}${p.avoid.map(x=>`<div class="prow guide"><span class="ico no">${NO}</span><span>Avoid: ${esc(x.toLowerCase())}</span></div>`).join('')}</div></section>
   <section class="grp"><h4>How Lulu speaks</h4><div class="rows">
     <div class="prow"><span>Speech speed<small>${s.rate<.86?'Slower':s.rate>.98?'Faster':'Gentle'}</small></span><input type="range" min="0.75" max="1.05" step="0.05" value="${s.rate}" data-set="rate" aria-label="Speech speed"></div>
-    <div class="prow"><span>Time to answer<small>How long Lulu waits after ${esc(p.name)} pauses</small></span><div class="seg3">${[[1500,'Short'],[3000,'Longer'],[5000,'Longest']].map(([v,l])=>`<button data-a="wait" data-v="${v}" aria-pressed="${s.wait===v}">${l}</button>`).join('')}</div></div></div></section>
+    <div class="prow" style="grid-template-columns:minmax(0,1fr)"><span>Time to answer<small>How long Lulu waits after ${esc(p.name)} pauses</small></span><div class="seg3" style="justify-self:start">${[[1500,'Short'],[3000,'Longer'],[5000,'Longest']].map(([v,l])=>`<button data-a="wait" data-v="${v}" aria-pressed="${s.wait===v}">${l}</button>`).join('')}</div></div></div></section>
   <section class="grp"><h4>Privacy and sharing</h4><div class="rows">
     <div class="prow"><span>Privacy mode<small>Family sees that ${esc(p.name)} talked, not what she said</small></span>${sw('privacy',s.privacy,'Privacy mode')}</div>
     <div class="prow"><span>Share weekly summary with care team<small>Riverside Memory Clinic, with ${esc(p.name)}'s consent</small></span>${sw('share',s.share,'Share with care team')}</div></div></section>
@@ -730,7 +730,7 @@ function renderApp(){
   if(scr.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){appDirty=true;return}
   appDirty=false;
   const T={today:'Summary',routines:'Routines',insights:'Insights',profile:'Care profile'};
-  $('#appHead').innerHTML=appTab==='routines'&&editId?`<button class="back" data-a="back">‹ Routines</button><h2>Edit routine</h2>`:`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div><span class="me" aria-label="Signed in as ${esc(CG())}"><img src="assets/avatars/sarah.jpg" alt=""></span>`;
+  $('#appHead').innerHTML=appTab==='routines'&&editId?`<div><button class="back" data-a="back">‹ Routines</button><h2>Edit routine</h2></div>`:`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div><span class="me" aria-label="Signed in as ${esc(CG())}"><img src="assets/avatars/sarah.jpg" alt=""></span>`;
   scr.innerHTML=appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='insights'?vInsights():vProfile();
   $('#tabbar').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${appTab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
   $('#sbTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
