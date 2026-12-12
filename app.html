@@ -125,7 +125,7 @@ label.row{cursor:pointer}
 details.fine summary{cursor:pointer;color:#2f80ed;font-weight:600;list-style:none}
 details.fine summary::-webkit-details-marker{display:none}
 details.fine[open] summary{margin-bottom:4px}
-.rowd{border-top:.5px solid #d8d8dc}.rowd:first-child{border-top:0}
+.shaped.card{padding:2px 15px}.rowd{border-top:.5px solid #e5e5ea}.rowd:first-child{border-top:0}
 .rowd .rowlink{border-top:0;cursor:pointer;list-style:none}
 .rowd summary::-webkit-details-marker{display:none}
 .rowd .rl small svg:last-child{transition:transform .2s}
@@ -301,9 +301,10 @@ button.person{width:100%;border:0;border-top:.5px solid #e5e5ea;background:none;
 .bub{max-width:80%;padding:9px 13px;border-radius:18px;font-size:15px;line-height:1.35;background:#fff;align-self:flex-start;border-bottom-left-radius:6px}
 .bub.me{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-left-radius:18px;border-bottom-right-radius:6px}
 .mmeta{font-size:11px;color:#8a8a8e;margin:0 6px 6px}.mmeta.me{align-self:flex-end}
-.qr{display:flex;gap:6px;overflow-x:auto;margin:14px -16px 0;padding:0 16px;scrollbar-width:none}
+.qr{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
 .qr button{flex:none;border:1px solid #e0e0e5;background:#fff;border-radius:999px;padding:8px 12px;font:500 13px/1 var(--sys);color:var(--ink);cursor:pointer}
-.comp{position:sticky;bottom:90px;display:flex;gap:8px;margin-top:10px;padding:6px 0;background:#f2f2f7}
+.cwrap{position:sticky;bottom:-14px;margin:14px -16px 0;padding:8px 16px 8px;background:rgba(242,242,247,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:3}
+.comp{display:flex;gap:8px;margin-top:8px}
 .comp input{flex:1;min-width:0;border:1px solid #e0e0e5;border-radius:999px;padding:10px 14px;font:inherit;font-size:15px;background:#fff}
 .comp button{width:40px;height:40px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}.comp button svg{width:20px;height:20px}
 .call{position:absolute;inset:0;z-index:25;background:linear-gradient(170deg,#4a3f52,#17161d);color:#fff;display:none;flex-direction:column;align-items:center;padding:120px 24px 70px;text-align:center}
@@ -587,16 +588,16 @@ settings:(st,P)=>`${backBtn(P,'Today')}
   <div class="glabel">Help</div>
   <div class="grp" data-n="s-help"><button class="row btnrow" data-tour><span>App walkthrough<small>A 1-minute tour of the app</small></span><span class="v">Replay${chev}</span></button></div>`,
 messages:(st,P)=>`${backBtn(P,'Today')}
-  <div class="mhead">${av('mary','l','Mary')}<div><b>Mary</b><small>Lulu reads your messages aloud to her</small></div><button class="mcall" data-act="call" aria-label="Call Mary">${ic('phone')}</button></div>
+  <div class="mhead">${av('mary','l','Mary')}<div><b>Mary</b><small>Lulu reads these aloud to her</small></div><button class="mcall" data-act="call" aria-label="Call Mary">${ic('phone')}</button></div>
   <div class="msgs">${st.msgs.map(m=>m.day?`<div class="mday">${m.day}</div>`:`<div class="bub ${m.me?'me':''}">${H(m.t)}</div>${m.meta?`<div class="mmeta ${m.me?'me':''}">${m.meta}</div>`:''}`).join('')}</div>
-  <div class="qr">${['On my way',"Your folder is on the hall table","I'll call you in 5 minutes"].map(q=>`<button data-send="${H(q)}">${H(q)}</button>`).join('')}</div>
-  <form class="comp" data-form="msg"><input placeholder="Message Mary" aria-label="Message Mary"><button aria-label="Send">${ic('send')}</button></form>`,
+  <div class="cwrap"><div class="qr">${['On my way',"Your folder is on the hall table","I'll call you in 5 minutes"].map(q=>`<button data-send="${H(q)}">${H(q)}</button>`).join('')}</div>
+  <form class="comp" data-form="msg"><input placeholder="Message Mary" aria-label="Message Mary"><button aria-label="Send">${ic('send')}</button></form></div>`,
 independence:()=>`${chips('independence')}
   <div data-n="i-gauge">${gauge(.82,.79)}<div class="gcmp"><span><i class="me"></i>This week<b>82%</b></span><span><i class="us"></i>Her usual<b>79%</b></span><span class="up">+3</span></div></div>
   <div data-n="i-sum"><div class="big">Steady</div>
   <p class="lead">Mary did 82% of this week's routines with just a reminder or a hint, a little above her usual. Getting ready for appointments took more help, which is new.</p></div>
   <div class="h3">What shaped this</div>
-  <div class="shaped" data-n="i-shaped">
+  <div class="shaped card" data-n="i-shaped">
     <details class="rowd"><summary class="rowlink"><div class="rl"><small>${ic('bcheck')}Routines${chev}</small><b>On track</b></div><div style="justify-self:end">${miniWeek()}</div></summary><div class="more">29 of 34 routines done this week. The 5 missed were 3 evening walks and 2 lunch reminders.<br><button data-go="day">See this week ›</button></div></details>
     <details class="rowd"><summary class="rowlink"><div class="rl"><small>${ic('bcheck')}Level of help${chev}</small><b>Mostly reminders</b></div><div style="justify-self:end">${segRing([[19,C.l0],[11,C.l1],[4,C.l2],[0,C.l3]],'34',70)}</div></summary><div class="more"><span class="lg" style="--c:${C.l0}">19 reminders</span><span class="lg" style="--c:${C.l1}">11 hints</span><span class="lg" style="--c:${C.l2}">4 step-by-step</span><span class="lg" style="--c:${C.l3}">0 with Sarah</span><br><button data-nav="rlist">Change help levels ›</button></div></details>
     <details class="rowd"><summary class="rowlink"><div class="rl"><small class="warn">${ic('dot')}Appointments${chev}</small><b>More guidance</b></div><div style="justify-self:end;font-size:13px;color:#8a8a8e;text-align:right">Step-by-step<br>2 of 2 days</div></summary><div class="more">Both appointment days (Wednesday and today) needed step-by-step help getting ready. A photo of where her folder is kept might help.<br><button data-nav="routine" data-rt="appt">Open the routine ›</button></div></details></div>
@@ -753,7 +754,7 @@ function phone(start,title,sub){const el=document.createElement('div');el.classN
     nt.innerHTML=P.view==='routine'?`${P.isNew?'<button class="back" data-back>Cancel</button>':backBtn(P,'Routines')}<button class="savebtn" data-act="save" ${live?'':'disabled'}>${live?'Save':'Saved'}</button>`:'';
     let w=P.scr.querySelector('.wash');if(P.view==='today'&&!w){w=document.createElement('div');w.className='wash';P.scr.prepend(w)}if(P.view!=='today'&&w)w.remove();
     const t=tabOf(P.view);P.tabs.innerHTML=TABS.map(([id,l,i])=>`<button data-go="${id}" aria-current="${t===id}">${ic(i)}${l}</button>`).join('');X.annotate(P,P.view);
-    if(keep)P.sc.scrollTop=y;else{P.sc.scrollTop=0;P.sc.classList.remove('fade');void P.sc.offsetWidth;P.sc.classList.add('fade')}};
+    if(keep)P.sc.scrollTop=y;else{P.sc.scrollTop=P.view==='messages'?P.sc.scrollHeight:0;P.sc.classList.remove('fade');void P.sc.offsetWidth;P.sc.classList.add('fade')}};
   P.go=k=>{P.hist=[];P.view=k;P.closeAll();P.render()};
   P.nav=k=>{if(P.view!==k)P.hist.push(P.view);P.view=k;P.closeAll();P.render()};
   P.back=()=>{P.view=P.hist.pop()||({routine:'rlist',settings:'today',messages:'today'})[P.view]||'today';P.closeAll();P.render()};
