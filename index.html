@@ -254,7 +254,7 @@ body.clin-on .status{visibility:hidden}
 .seg3 button{border:0;background:#fff;padding:6px 10px;font-size:13px}
 .seg3 button[aria-pressed=true]{background:var(--brand);color:#fff}
 .scr input[type=range]{accent-color:var(--brand);width:120px}
-.tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);background:#fff;padding:6px 6px 20px}
+.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ln);background:#fff;padding:6px 6px 20px}
 .tabbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:700;color:#8a8d93;padding:6px 0}
 .tabbar svg{width:24px;height:24px}
 .tabbar button[aria-current=true]{color:var(--brand)}
@@ -291,6 +291,81 @@ body.clin-on .status{visibility:hidden}
 .sec{border:0;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;background:var(--brand-soft);color:var(--brand)}
 .mini-btn{border:0;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:6px 13px;font-weight:600}
 .scr{position:relative}
+.scr .glabel{font-size:12px;color:var(--mut);margin:8px 14px -4px;font-weight:500}
+.scr .grp2{background:#fff;border-radius:12px;overflow:clip}
+.scr .grp2.gpad{padding:10px}
+.scr .gpad .steps input{border:0;background:#f2f2f7!important;border-radius:8px;padding:7px 9px;font-size:14px;width:100%;font-family:inherit}
+.scr .gpad .steps button{background:none;height:30px}
+.scr .grp2 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 13px;border-top:.5px solid var(--ln);font-size:14px;color:var(--ink2)}
+.scr .grp2 .row:first-child{border-top:0}
+.scr .row small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.scr .btnrow.row,.scr .row.btnrow{display:grid;width:100%;border:0;border-top:.5px solid var(--ln);background:none;font:inherit;text-align:left;cursor:pointer;flex-wrap:nowrap}
+.scr .grp2 .row.btnrow:first-child{border-top:0}
+.scr .v{color:var(--mut);display:flex;align-items:center;gap:3px;font-size:13.5px;text-align:right}
+.scr .chev2{display:inline-block;width:6px;height:6px;border-right:1.6px solid #b0b0b6;border-top:1.6px solid #b0b0b6;transform:rotate(45deg);margin:0 2px 0 4px;flex:none}
+.scr .tin{border:0;background:#eeeef0;border-radius:8px;padding:4px 7px;font:inherit;font-size:13.5px;color:var(--ink2)}
+.scr .qrow{grid-template-columns:1fr}
+.scr .qin{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px}.scr .qin .tin{flex:1 1 0;min-width:0}
+.scr .days{display:flex;justify-content:space-between;gap:4px;padding:0 13px 10px}
+.scr .days button{width:30px;height:30px;border-radius:50%;border:0;background:#f2f2f7;color:var(--ink2);font-weight:600;font-size:12.5px;cursor:pointer}
+.scr .days button[aria-pressed=true]{background:var(--brand);color:#fff}
+.scr .lvl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.scr .lvl button{border:0;border-radius:10px;padding:8px 9px;font-weight:700;font-size:13px;line-height:1.15;cursor:pointer;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);text-align:left}
+.scr .lvl button span{display:block;font-weight:500;font-size:11.5px;margin-top:2px;color:#3a3a3c}
+.scr .lvl button[aria-pressed=true]{background:var(--c);color:#fff}
+.scr .lvl button[aria-pressed=true] span{color:rgba(255,255,255,.9)}
+.scr .say{background:#111214;color:#e9fbff;border-radius:11px;padding:9px 11px;font-size:13.5px;line-height:1.35;margin-top:8px}
+.scr .say small{display:block;color:#8ff0ff;font-size:11px;font-weight:700;margin-bottom:2px}
+.scr .tname{width:100%;border:0;background:none;font-family:inherit;font-weight:700;font-size:24px;line-height:1.15;letter-spacing:-.02em;color:var(--ink2);padding:2px 0;border-radius:8px}
+.scr .tname:focus{outline:none;background:#fff}.scr .tname::placeholder{color:#c7c7cc}
+.scr .navrow{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1;padding-top:4px}
+.scr .savebtn{border:0;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;padding:7px 14px;cursor:pointer}
+.scr .savebtn:disabled{background:#e5e5ea;color:#8a8a8e;cursor:default}
+.scr .addr{width:34px;height:34px;border-radius:50%;border:0;background:var(--brand-soft);color:var(--brand);font-size:22px;line-height:1;cursor:pointer;margin-bottom:3px}
+.scr .rrow4{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;border-top:.5px solid var(--ln);background:none;padding:10px 12px;text-align:left;font:inherit;cursor:pointer;color:var(--ink2)}
+.scr .rrow4:first-child{border-top:0}
+.scr .rrow4>i{width:9px;height:9px;border-radius:50%}
+.scr .rrow4 b{display:block;font-size:14.5px;font-weight:600}
+.scr .rrow4 small{display:block;font-size:12px;color:var(--mut);line-height:1.3}
+.scr .rrow4 .pv{color:#8e8e93;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scr .lp{font-size:11px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:999px;padding:3px 7px;white-space:nowrap}
+.scr .lnk{border:0;background:none;color:var(--brand);font-size:15px;cursor:pointer;padding:0}
+.scr .lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.scr .mem{border:0;padding:0;background:#fff;border-radius:12px;overflow:hidden;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;color:var(--ink2)}
+.scr .mem .img{aspect-ratio:4/3;overflow:hidden}.scr .mem .img img,.scr .mem .img svg{width:100%;height:100%;object-fit:cover;display:block}
+.scr .mem .t{padding:6px 9px 8px}.scr .mem b{display:block;font-size:12.5px;font-weight:600;line-height:1.25}
+.scr .mem small{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);margin-top:2px}.scr .mem small img{width:15px;height:15px;border-radius:50%}
+.scr .vm{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 0;border-top:.5px solid var(--ln)}
+.scr .vm img{width:30px;height:30px;border-radius:50%}.scr .vm b{display:block;font-size:14px;font-weight:600}.scr .vm b small{font-weight:400;color:var(--mut);font-size:12px}
+.scr .vm>span>small{display:block;font-size:12.5px;color:#3a3a3c}
+.scr .scrim2{position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:14;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;border-radius:40px}
+.scr .scrim2.on{opacity:1;visibility:visible}
+.scr .sheet2{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow:auto;background:#fff;border-radius:16px 16px 40px 40px;z-index:15;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:18px}
+.scr .sheet2.on{transform:none}
+.scr .sheet2 .grab{width:36px;height:5px;border-radius:3px;background:#d1d1d6;margin:6px auto 4px}
+.scr .sheet2 header{display:grid;grid-template-columns:70px minmax(0,1fr) 70px;align-items:center;padding:4px 14px 8px;font-size:15px}
+.scr .sheet2 header b{text-align:center;font-weight:600}
+.scr .sheet2 header button{border:0;background:none;color:var(--brand);font:inherit;cursor:pointer;text-align:left;padding:0}
+.scr .sheet2 header .add{font-weight:600;text-align:right}
+.scr .olist button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 18px;border:0;border-top:.5px solid var(--ln);background:none;font:inherit;font-size:15px;text-align:left;cursor:pointer;color:var(--ink2)}
+.scr .olist button:first-child{border-top:0}.scr .olist svg{width:18px;height:18px}.scr .olist .dng{color:#d70015}
+.scr .vimg img,.scr .vimg svg{width:100%;max-height:230px;object-fit:cover;display:block}
+.scr .pbody{padding:12px 16px 4px;display:grid;gap:6px}.scr .pbody>b{font-size:17px}.scr .pbody>small{color:var(--mut);font-size:12.5px}
+.scr .pgrid2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.scr .pgrid2 button{border:0;padding:0;aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:pointer;outline:2px solid transparent;outline-offset:1px}
+.scr .pgrid2 button[aria-pressed=true]{outline-color:var(--brand)}.scr .pgrid2 img,.scr .pgrid2 svg{width:100%;height:100%;object-fit:cover;display:block}
+.scr .iin{width:100%;border:0;background:#f2f2f7;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
+.scr .toast2{position:absolute;left:50%;top:50px;transform:translate(-50%,-150%);background:rgba(28,28,30,.92);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;z-index:22;opacity:0;transition:transform .3s,opacity .2s;pointer-events:none}
+.scr .toast2.on{transform:translate(-50%,0);opacity:1}
+.scr .nbanner{position:absolute;left:10px;right:10px;top:10px;z-index:24;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:0;border-radius:20px;padding:10px 12px;background:rgba(250,250,252,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.18);font:inherit;color:var(--ink2);cursor:pointer;transform:translateY(-130%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.scr .nbanner.on{transform:none}
+.scr .nbi{width:36px;height:36px;border-radius:9px;background:var(--brand);display:grid;place-items:center}.scr .nbi svg{width:26px;height:16px}
+.scr .nbanner b{display:flex;justify-content:space-between;font-size:13px}.scr .nbanner b small{font-weight:400;color:var(--mut)}
+.scr .nbt{display:block;font-size:13.5px;line-height:1.3}
+.scr .warnb{display:block;width:100%;border:0;border-radius:14px;background:#fff4e0;color:#8a5300;padding:10px 13px;text-align:left;font:inherit;cursor:pointer}
+.scr .warnb b{display:block;font-size:14px}.scr .warnb small{font-size:12.5px}
+.scr .prowb{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.scr .pv2{display:flex;align-items:center;color:var(--mut);font-size:13.5px;white-space:nowrap}
 .hero-line span i.ok{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34c759;margin-right:5px;vertical-align:1px}
 .rq{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;margin:2px 0}
 .rq img{width:44px;height:44px;border-radius:50%;object-fit:cover}
@@ -478,6 +553,8 @@ body.clin-on .status{visibility:hidden}
       <div class="ah" id="appHead"></div>
       <div class="ab" id="appBody"></div>
       <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
+      <div class="scrim2" id="scrim2"></div><div class="sheet2" id="sheet2"></div><div class="toast2" id="toast2"></div>
+      <button class="nbanner" id="nBanner" data-a="nbopen" hidden><span class="nbi"><svg viewBox="0 0 30 18"><rect x="5" y="4" width="8" height="7" rx="2.2" fill="#c9f6ff"/><rect x="17" y="4" width="8" height="7" rx="2.2" fill="#c9f6ff"/></svg></span><span><b>Lulu Care <small>now</small></b><span class="nbt"></span></span></button>
       <div class="callov" id="callOv" hidden><img src="assets/avatars/mary.jpg" alt=""><b>Mary</b><span class="cst">Calling…</span><div class="cbtns"><button data-a="mute" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><small>Mute</small></button><button data-a="spk" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><small>Speaker</small></button><button class="end" data-a="endcall"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg><small>End</small></button></div></div>
     </div>
   </div>
@@ -686,14 +763,14 @@ function weekOf(r){const w=WEEK[r.id]||{done:0,of:0,d:[0,0,0,0],vs:'New'};const 
 const typical=d=>{let m=0;d.forEach((v,i)=>{if(v>d[m])m=i});return d.some(v=>v)?LV[m].n:'No data yet'};
 const distBar=d=>{const tot=d.reduce((a,b)=>a+b,0)||1;return `<div class="dist" aria-hidden="true">${d.map((v,i)=>v?`<span style="width:${v/tot*100}%;background:${LV[i].c}"></span>`:'').join('')}</div>`};
 const P=()=>store.profile.name,CG=()=>store.profile.caregiver;
-const todayRoutines=()=>{const dn=DAYS[new Date().getDay()];return store.routines.filter(r=>!r.days||r.days===dn).sort((a,b)=>a.time.localeCompare(b.time))};
+const todayRoutines=()=>{const dn=DAYS[new Date().getDay()],di=new Date().getDay();return store.routines.filter(r=>r.dw?r.dw[di]:(!r.days||r.days===dn)).sort((a,b)=>a.time.localeCompare(b.time))};
 function log(k,x){store.feed.unshift({t:clock(),k,x});if(['voice','routine','mood','engage','game'].includes(k))store.lastActive=clock();renderAll()}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600)}
 
 /* ---------- caregiver phone app ---------- */
 let appTab='today',editId=null,appDirty=false,sub=null;
-const ICON={today:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',routines:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',insights:'<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
-const TABS=[['today','Today'],['routines','Routines'],['insights','Insights'],['profile','Profile']];
+const ICON={family:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.8 1.2 5.5 4.4"/>',today:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',routines:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',insights:'<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
+const TABS=[['today','Today'],['routines','Routines'],['family','Family'],['insights','Insights'],['profile','Profile']];
 const miniFace=()=>`<svg viewBox="0 0 42 24"><rect width="42" height="24" rx="5" fill="#0a0b0e"/><rect x="9" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><rect x="24" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><path d="M17 17q4 3 8 0" stroke="${esc(cfg.eye)}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
 function statusOf(r){const T=r.today;if(T){if(T.done)return {txt:`Done · ${LV[T.max].n}`,c:LV[T.max].c};if(T.help)return {txt:'Asked for help',c:'var(--l3)'};if(T.postponed)return {txt:'Postponed',c:'#a5a8ae'};return {txt:'In progress',c:'#56c3d6'}}return r.time<=nowHM()?{txt:'Not done yet',c:'#a5a8ae'}:{txt:'Up next',c:'#d6d5cf'}}
 function previewText(r){const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$/.test(s)?s:s+'.'};
@@ -710,14 +787,16 @@ const stIcon=r=>{const T=r.today;const k=T?(T.done?'check':T.help?'hand':T.postp
 function vToday(){
   const rs=todayRoutines(),done=rs.filter(r=>r.today&&r.today.done).length,open=store.requests.filter(q=>!q.done),notes=store.notes.filter(n=>!n.done);
   const talks=store.feed.filter(f=>f.k==='voice').length;
-  let h=`<div class="card">${chdr('robot','Lulu','var(--brand)',esc(store.lastActive))}<div class="hero-line"><div class="mini">${miniFace()}</div><div><b>${esc(P())} is at home</b><span><i class="ok"></i>Connected · 100%</span></div></div></div>`;
+  let h=`<div class="card">${chdr('robot','Lulu','var(--brand)',esc(store.lastActive))}<div class="hero-line"><div class="mini">${miniFace()}</div><div><b>${esc(P())} is at home</b><span>${isPaused()?`<i class="ok" style="background:#ff9f0a"></i>Paused · ${({'For 1 hour':'for 1 hour','Until tomorrow morning':'until morning','Until I turn it back on':'until you resume'})[store.settings.pause]}`:'<i class="ok"></i>Connected · 100%'}</span></div></div></div>`;
+  if(!store.settings.notif)h+=`<button class="warnb" data-a="gotoset"><b>Notifications are off</b><small>You won't see it when ${esc(P())} asks for help. Tap to turn them on.</small></button>`;
   if(open.length||notes.length){h+=`<div class="sech"><h3>Needs you</h3><span>${open.length+notes.length}</span></div>`;
     store.notes.forEach((n,i)=>{if(!n.done)h+=`<div class="card note-card">${chdr('steth','Care team','#0e6774','')}<h3>Note from ${esc(n.from)}</h3><p>${esc(n.text)}</p><div class="btnrow"><button class="sec" data-a="note-ok" data-i="${i}">Got it</button></div></div>`});
     open.forEach(q=>{const [ic,l,c]=REQ[q.kind]||REQ.help;h+=`<div class="card req">${chdr(ic,l,c,esc(q.t))}<div class="rq"><img src="assets/avatars/mary.jpg" alt=""><b>${esc(q.text)}</b></div><div class="btnrow">${q.kind==='message'?`<button class="pri" data-a="chat" data-id="${q.id}">Open chat</button><button class="sec" data-a="handled" data-id="${q.id}">Mark handled</button>`:`<button class="pri" data-a="call" data-id="${q.id}">Call ${esc(P())}</button><button class="sec" data-a="chat" data-id="${q.id}">Message</button>`}</div></div>`})}
   h+=`<div class="sech"><h3>Today</h3></div>
   <div class="trio"><div><b>${talks}</b><span>Conversations</span></div><div><b>${done}<small>/${rs.length}</small></b><span>Routines done</span></div><div><b>${store.requests.length}</b><span>Asked for you</span></div></div>
   <div class="card">${chdr('list',`${esc(P())}'s day`,'var(--l0)',`${done} of ${rs.length}`)}<div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow3" data-a="edit" data-id="${r.id}">${stIcon(r)}<div><b>${esc(r.name)}</b><span class="sub"><span>${esc(t12(r.time))}</span><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></span></div>${r.today&&r.today.done?'':`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>`;
-  if(!store.sugPlants)h+=`<div class="card note-card">${chdr('spark','Suggestion','var(--brand)')}<div class="sug"><div><h3>Make watering the plants easier</h3><p>${esc(P())} asked Lulu where her watering can is 2 times this week. Would you like to add a clearer hint to this routine?</p></div><div class="ph">${WIN}</div></div><div class="btnrow"><button class="pri" data-a="edit" data-id="plants">Open routine</button><button class="sec" data-a="sugp-x">Dismiss</button></div></div>`;
+  const pl=store.routines.find(r=>r.id==='plants');
+  if(!store.sugPlants&&pl&&pl.where==='Not set')h+=`<div class="card note-card">${chdr('spark','Suggestion','var(--brand)')}<div class="sug"><div><h3>Make watering the plants easier</h3><p>${esc(P())} asked Lulu where her watering can is ${store.whereAsks.plants||0} times this week. Tell Lulu where it's kept?</p></div><div class="ph">${WIN}</div></div><div class="btnrow"><button class="pri" data-a="edit" data-id="plants">Open routine</button><button class="sec" data-a="sugp-x">Dismiss</button></div></div>`;
   const last=store.chat.filter(m=>!m.day).slice(-2);
   h+=`<div class="card">${chdr('chat','Messages','var(--l1)','Open')}<div class="mprev" data-a="chat">${last.map(m=>`<div class="bub${m.me?' mine':''}">${esc(m.t)}</div>`).join('')}</div><form class="compose" id="msgForm"><input id="msgIn" aria-label="Message for ${esc(P())}" placeholder="Message ${esc(P())}" autocomplete="off"><button class="pri">Send</button></form></div>
   <div class="card">${chdr('pulse','Activity','var(--l3)','Show all')}<ul class="feed2">${store.feed.slice(0,10).map(f=>`<li class="k-${f.k}${f.s?' s':''}"><time>${esc(f.t)}</time><i></i><span>${esc(f.x)}</span></li>`).join('')}</ul></div>`;
@@ -736,19 +815,70 @@ function callUI(state){const o=$('#callOv');if(!o)return;const st=o.querySelecto
   if(state==='connected'){clearInterval(callT);callS=0;st.textContent='Connected · 0:00';callT=setInterval(()=>{callS++;st.textContent=`Connected · ${Math.floor(callS/60)}:${String(callS%60).padStart(2,'0')}`},1000)}
   if(state==='declined'){st.textContent=`${P()} will talk later`;setTimeout(()=>{if(!o.hidden)callUI('end')},2200)}
   if(state==='end'){clearInterval(callT);o.hidden=true;if(callReq){const q=store.requests.find(x=>x.id===callReq);if(q)q.done=true;callReq=null}renderApp()}}
+/* ---------- routines: data the editor needs beyond the robot's own fields ---------- */
+const THING={morning:'your clothes',meds_am:'your pill organizer','meds-am':'your pill organizer',plants:'your watering can',lunch:'your lunch','meds-pm':'your pill organizer',appt:'your coat and appointment card',evening:'your pajamas'};
+const WHERE0={morning:'On the blue chair','meds-am':'Next to the kettle',plants:'Not set',lunch:'On the middle shelf of the fridge','meds-pm':'Next to the kettle',appt:'On the hook by the front door',evening:'On your pillow'};
+const KW={morning:['clothes','outfit'],'meds-am':['pill','pills','organizer','medicine','medication','meds'],plants:['watering can','watering','the can'],lunch:['lunch','sandwich'],appt:['coat','appointment card','card','folder'],evening:['pajamas','pyjamas','nightgown']};
+const OPTS={where:['Not set','By the kitchen window','On the blue chair','Next to the kettle','On the hall table','On the hook by the front door','On the nightstand','On the middle shelf of the fridge','In the cupboard by the fridge','On your pillow'],
+  voice:["Sarah's recording","Leo's recording","Lulu's voice"],after:['Nothing','Play gardening songs','Play Frank Sinatra','Play quiet music'],speed:['Gentle','Normal','Slower'],lang:['English','Spanish','Mandarin','Tagalog'],
+  help:['Notify Sarah','Notify Sarah and Leo','Call Sarah right away'],post:['Ask again in 15 min','Ask again in 30 min','Ask again in 1 hour',"Don't ask again today"],
+  pause:['Off','For 1 hour','Until tomorrow morning','Until I turn it back on'],newr:['Start from scratch','Take medication','Drink water','Call a friend','Feed Biscuit']};
+const OPTT={where:"Where it's kept",voice:'Voice',after:'Afterwards',speed:'Speech speed',lang:'Language',help:'If Mary asks for help',post:'If Mary postpones',pause:'Pause Lulu',newr:'New routine'};
+const hintOf=r=>!r.where||r.where==='Not set'?'':`${cap(r.thing)} ${/s$|and/.test(r.thing)?'are':'is'} ${r.where.toLowerCase()}.`;
+const rep7=d=>{const s=d.join('');return s==='1111111'?'Every day':s==='0111110'?'Weekdays':s==='0000000'?'Not scheduled':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].filter((_,i)=>d[i]).join(', ')};
+store.routines.forEach(r=>{r.dw=DAYS.map(d=>!r.days||r.days===d?1:0);r.qs='21:00';r.qe='07:00';r.thing=THING[r.id]||'what she needs';r.where=WHERE0[r.id]||'Not set';r.o={voice:"Sarah's recording",after:r.id==='plants'?'Play gardening songs':'Nothing',speed:'Gentle',lang:'English',help:'Notify Sarah',post:'Ask again in 30 min'};r.hint=hintOf(r)});
+Object.assign(store.settings,{pause:'Off',pauseUntil:0,marypause:true,notif:true});
+store.whereAsks={plants:2};
+/* memory library: [picture, caption, avatar, sender, what it's of, message Lulu reads] */
+store.lib=[['beach','Santa Cruz, summer 1998','sarah','Sarah','Santa Cruz in 1998','Remember the boardwalk, Mom?'],['grad',"Leo's graduation",'leo','Leo','his graduation','Thanks for always cheering me on, Grandma.'],['cat','Biscuit on the blue chair','sarah','Sarah','Biscuit on the blue chair','He still naps there every afternoon.'],['roses',"Mary's yellow roses",'leo','Leo','your yellow roses','They are blooming again!']];
+store.vm=[['leo','Leo','Grandma, I made the dean\'s list!','0:24'],['sarah','Sarah','See you Sunday, Mom.','0:11'],['kim','Grace','Coffee on Tuesday, Mary?','0:08']];
+const photo=k=>k==='window'?WIN:`<img src="assets/photos/${k}.jpg" alt="">`;
+const tellLine=([p,c,a,n,about,msg])=>`${n} sent you a picture of ${about}! ${n==='Leo'?'He':'She'} says, "${msg}"`;
+const isPaused=()=>store.settings.pause!=='Off';
+function setPause(v,by){store.settings.pause=v;const d=new Date();store.settings.pauseUntil=v==='For 1 hour'?Date.now()+3600e3:v==='Until tomorrow morning'?new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,7).getTime():0;
+  log('setup',v==='Off'?`${by} turned Lulu back on`:by===P()?`${P()} paused Lulu for an hour`:`${by} paused Lulu (${v.toLowerCase()})`);setMood(v==='Off'?'default':'tired')}
+/* notification banner at the top of the phone, like iOS */
+let nbT=null;
+function notify(text){if(!store.settings.notif)return;const nb=$('#nBanner');if(!nb)return;nb.querySelector('.nbt').textContent=text;nb.hidden=false;nb.classList.remove('on');void nb.offsetWidth;nb.classList.add('on');clearTimeout(nbT);nbT=setTimeout(()=>{nb.classList.remove('on');setTimeout(()=>nb.hidden=true,300)},4500)}
+/* option sheet inside the phone */
+let sheetCb=null;
+function openSheet(title,opts,cur,cb){const s=$('#sheet2');s.innerHTML=`<div class="grab"></div><header><button data-a="sclose">Cancel</button><b>${esc(title)}</b><span></span></header><div class="olist">${opts.map((o,i)=>`<button data-a="sopt" data-i="${i}" class="${o==='Discard'?'dng':''}"><span>${esc(o)}</span>${o===cur?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#e5483a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</button>`).join('')}</div>`;sheetCb=i=>cb(opts[i]);showSheet()}
+function openPanel(html){const s=$('#sheet2');s.innerHTML=`<div class="grab"></div>${html}`;sheetCb=null;showSheet()}
+function showSheet(){$('#sheet2').classList.add('on');$('#scrim2').classList.add('on')}
+function closeSheet(){$('#sheet2').classList.remove('on');$('#scrim2').classList.remove('on')}
+let toastT=null;function ptoast(m){const t=$('#toast2');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---------- Routines tab ---------- */
+let D=null,dDirty=false,isNew=false;
 function vRoutines(){
-  return store.routines.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(r=>`<button class="card" style="text-align:left;font:inherit;color:inherit" data-a="edit" data-id="${r.id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3>${esc(r.name)}</h3><span style="color:var(--mut);font-size:14px;white-space:nowrap">${esc(t12(r.time))}${r.days?' · '+esc(r.days):''}</span></div><span class="chip"><i style="background:${LV[r.level].c}"></i>${LV[r.level].n} · ${LV[r.level].d.toLowerCase()}</span><p>${r.steps.length} steps · ${esc(previewText(r))}</p></button>`).join('')+`<button class="pri" data-a="new">+ New routine</button><p class="disc">Start with the least help that works. Mary can always ask Lulu for more, and Lulu steps up one level at a time.</p>`}
-function vEdit(){
-  const r=store.routines.find(x=>x.id===editId);if(!r){editId=null;return vRoutines()}
-  return `<label class="fl">Routine<input data-f="name" value="${esc(r.name)}"></label>
-  <div class="row2"><label class="fl">Time<input type="time" data-f="time" value="${esc(r.time)}"></label><label class="fl">Days<select data-f="days"><option value="">Every day</option>${DAYS.map(d=>`<option${r.days===d?' selected':''}>${d}</option>`).join('')}</select></label></div>
-  <div class="fl">Starting level of help<div class="lvseg">${LV.map((l,i)=>`<button data-a="lv" data-i="${i}" aria-pressed="${r.level===i}"><b><i style="background:${l.c}"></i>${l.n}</b><span>${l.d}</span></button>`).join('')}</div></div>
-  <div class="preview"><small>Lulu will say</small><p id="pv">${esc(previewText(r))}</p></div>
-  <label class="fl">Reminder<textarea rows="2" data-f="reminder">${esc(r.reminder)}</textarea></label>
-  <label class="fl">Hint (where things are)<textarea rows="2" data-f="hint">${esc(r.hint)}</textarea></label>
-  <div class="fl">Steps, one instruction each<ol class="steps">${r.steps.map((s,i)=>`<li><input data-step="${i}" value="${esc(s)}" aria-label="Step ${i+1}"><button data-a="delstep" data-i="${i}" aria-label="Remove step ${i+1}">×</button></li>`).join('')}</ol><button class="link" data-a="addstep">+ Add a step</button></div>
-  <div class="btnrow"><button class="pri" data-a="try">Try it on Lulu</button><button class="sec" data-a="back">Save</button>${r.id.startsWith('new')||r.oneoff?`<button class="sec" data-a="delroutine">Delete</button>`:''}</div>
-  <p class="disc">If Mary says "help" or "how", Lulu moves up a level: hint, then step-by-step, then offers to ask ${esc(CG())}.</p>`}
+  return `<div class="grp2">${store.routines.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(r=>`<button class="rrow4" data-a="edit" data-id="${r.id}"><i style="background:${LV[r.level].c}"></i><span><b>${esc(r.name)}</b><small>${esc(t12(r.time))} · ${esc(rep7(r.dw))} · ${r.steps.length} steps</small><small class="pv">${esc(previewText(r))}</small></span><span class="lp" style="--c:${LV[r.level].c}">${LV[r.level].n}</span></button>`).join('')}</div>
+  <p class="disc">The color shows how much help Lulu gives first. Tap a routine to change it.</p>`}
+function vEdit(){const r=D;
+  return `<input class="tname" data-d="name" value="${esc(r.name)}" placeholder="Name this routine" aria-label="Routine name">
+  <div class="glabel">Schedule</div>
+  <div class="grp2"><label class="row">Time<input class="tin" type="time" data-d="time" value="${esc(r.time)}"></label>
+    <div class="row" style="padding-bottom:4px">Repeat<span class="v">${esc(rep7(r.dw))}</span></div>
+    <div class="days">${'SMTWTFS'.split('').map((c,i)=>`<button data-a="day" data-i="${i}" aria-pressed="${!!r.dw[i]}" aria-label="${DAYS[i]}">${c}</button>`).join('')}</div>
+    <div class="row qrow"><span>Quiet hours<small>No reminders between these times</small></span><span class="qin"><input class="tin" type="time" data-d="qs" value="${r.qs}" aria-label="Quiet hours start">to<input class="tin" type="time" data-d="qe" value="${r.qe}" aria-label="Quiet hours end"></span></div></div>
+  <div class="glabel">How much help Lulu gives first</div>
+  <div class="grp2 gpad"><div class="lvl">${LV.map((l,i)=>`<button data-a="lv" data-i="${i}" aria-pressed="${r.level===i}" style="--c:${l.c}">${l.n}<span>${l.d}</span></button>`).join('')}</div>
+    <div class="say"><small>Lulu will say</small><span id="pv">${esc(previewText(r))}</span></div></div>
+  <div class="glabel">Where things are</div>
+  <div class="grp2"><button class="row btnrow" data-a="pick" data-k="where"><span>Where ${esc(r.thing)} ${/s$|and/.test(r.thing)?'are':'is'} kept<small>Lulu says it when ${esc(P())} asks "where is it?"</small></span><span class="v">${esc(r.where)}<i class="chev2"></i></span></button></div>
+  <div class="glabel">Steps, one instruction each</div>
+  <div class="grp2 gpad"><ol class="steps">${r.steps.map((s,i)=>`<li><input data-step="${i}" value="${esc(s)}" aria-label="Step ${i+1}"><button data-a="delstep" data-i="${i}" aria-label="Remove step ${i+1}">×</button></li>`).join('')}</ol><button class="link" data-a="addstep">+ Add a step</button></div>
+  <div class="glabel">Personal touches</div>
+  <div class="grp2">${['voice','after','speed','lang'].map(k=>`<button class="row btnrow" data-a="pick" data-k="${k}">${OPTT[k]}<span class="v">${esc(r.o[k])}<i class="chev2"></i></span></button>`).join('')}</div>
+  <div class="glabel">If something changes</div>
+  <div class="grp2"><button class="row btnrow" data-a="pick" data-k="help"><span>If ${esc(P())} asks for help</span><span class="v">${esc(r.o.help)}<i class="chev2"></i></span></button><button class="row btnrow" data-a="pick" data-k="post"><span>If ${esc(P())} postpones<small>Only if ${esc(P())} agrees</small></span><span class="v">${esc(r.o.post)}<i class="chev2"></i></span></button></div>
+  <div class="btnrow" style="margin-top:4px"><button class="pri" data-a="try">${dDirty||isNew?'Save and try on Lulu':'Try it on Lulu'}</button>${!isNew&&(r.id.startsWith('new')||r.oneoff)?'<button class="sec" data-a="delroutine">Delete</button>':''}</div>
+  <p class="disc">If ${esc(P())} says "help" or "how", Lulu moves up a level: hint, then step-by-step, then offers to ask ${esc(CG())}.</p>`}
+
+/* ---------- Family tab ---------- */
+function vFamily(){
+  return `<div class="sech"><h3>Memory library</h3><button class="lnk" data-a="addphoto">Add</button></div>
+  <div class="lib">${store.lib.map((it,i)=>`<button class="mem" data-a="mem" data-i="${i}"><div class="img">${photo(it[0])}</div><div class="t"><b>${esc(it[1])}</b><small><img src="assets/avatars/${it[2]}.jpg" alt="">${esc(it[3])}</small></div></button>`).join('')}</div>
+  <div class="card">${chdr('chat','Voice messages','var(--l1)',store.vm.length+' new')}${store.vm.map(([a,n,q,d],i)=>`<div class="vm"><img src="assets/avatars/${a}.jpg" alt=""><span><b>${esc(n)} <small>${d}</small></b><small>"${esc(q)}"</small></span><button class="mini-btn" data-a="playvm" data-i="${i}">Play on Lulu</button></div>`).join('')}</div>`}
 function vInsights(){
   const rows=store.routines.filter(r=>WEEK[r.id]||r.today).map(r=>({r,w:weekOf(r)}));
   const appt=store.routines.find(r=>r.id==='appt'),aw=weekOf(appt);
@@ -764,6 +894,10 @@ function vProfile(){
   const NO='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>';
   const sw=(a,on,l)=>`<button class="sw2" data-a="${a}" aria-pressed="${on}" aria-label="${l}"></button>`;
   return `<div class="pf-hero"><div class="pf-av"><img src="assets/avatars/mary.jpg" alt=""></div><div><b>${esc(p.full)}</b><span>${p.age} · Alzheimer's disease, early-to-moderate</span></div><div class="eyes" aria-hidden="true"><i></i><i></i></div><div class="pf-meta"><em>Profile kept by ${esc(CG())}</em><em>Lulu since Oct 2026</em></div></div>
+  <section class="grp"><h4>Lulu</h4><div class="rows">
+    <button class="prow prowb" data-a="pick" data-k="pause"><span>Pause Lulu<small>No reminders or check-ins. ${esc(p.name)} can still ask for help.</small></span><span class="pv2">${esc(s.pause)}<i class="chev2"></i></span></button>
+    <div class="prow"><span>Let ${esc(p.name)} pause Lulu<small>She can say "Lulu, take a break"</small></span>${sw('marypause',s.marypause,'Let Mary pause Lulu')}</div>
+    <div class="prow"><span>Allow notifications<small${s.notif?'':' style="color:#d70015"'}>${s.notif?'A banner when '+esc(p.name)+' asks for help or replies':"Off. You won't see it when "+esc(p.name)+' asks for help.'}</small></span>${sw('notif',s.notif,'Allow notifications')}</div></div></section>
   <section class="grp"><h4>About ${esc(p.name)}</h4><div class="rows">
     <div class="prow"><span><span class="k">Preferred name</span>${esc(p.name)}</span></div>
     <div class="prow"><span><span class="k">Lives</span>At home on her own, 10 minutes from ${esc(CG())}</span></div>
@@ -787,52 +921,82 @@ function renderApp(){
   const scr=$('#appBody');
   if(scr.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){appDirty=true;return}
   appDirty=false;
-  const T={today:'Summary',routines:'Routines',insights:'Insights',profile:'Care profile'};
-  $('#appHead').innerHTML=sub==='chat'?`<div><button class="back" data-a="unchat">‹ Today</button><h2>${esc(P())}</h2></div><button class="callb" data-a="call" aria-label="Call ${esc(P())}"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg></button>`:appTab==='routines'&&editId?`<div><button class="back" data-a="back">‹ Routines</button><h2>Edit routine</h2></div>`:`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div><span class="me" aria-label="Signed in as ${esc(CG())}"><img src="assets/avatars/sarah.jpg" alt=""></span>`;
-  scr.innerHTML=sub==='chat'?vChat():appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='insights'?vInsights():vProfile();
+  const T={today:'Summary',routines:'Routines',family:'Family',insights:'Insights',profile:'Care profile'};
+  const live=dDirty||isNew;
+  $('#appHead').innerHTML=sub==='chat'?`<div><button class="back" data-a="unchat">‹ Today</button><h2>${esc(P())}</h2></div><button class="callb" data-a="call" aria-label="Call ${esc(P())}"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg></button>`
+    :appTab==='routines'&&editId?`<div class="navrow"><button class="back" data-a="back">${isNew?'Cancel':'‹ Routines'}</button><button class="savebtn" data-a="save" ${live?'':'disabled'}>${live?'Save':'Saved'}</button></div>`
+    :`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div>${appTab==='routines'?'<button class="addr" data-a="newr" aria-label="New routine">+</button>':`<span class="me" aria-label="Signed in as ${esc(CG())}"><img src="assets/avatars/sarah.jpg" alt=""></span>`}`;
+  scr.innerHTML=sub==='chat'?vChat():appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='family'?vFamily():appTab==='insights'?vInsights():vProfile();
   $('#tabbar').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${appTab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
   $('#sbTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
 }
 $('#appBody').addEventListener('focusout',()=>{setTimeout(()=>{if(appDirty)renderApp()},50)});
 const phone=$('#phone');
+/* leaving the editor with unsaved changes asks first */
+function guard(fn){if(editId&&dDirty)openSheet(isNew?'Discard this new routine?':'Discard changes?',['Discard','Keep editing'],null,v=>{closeSheet();if(v==='Discard'){dDirty=false;isNew=false;D=null;editId=null;fn()}});else{D=null;editId=null;isNew=false;dDirty=false;fn()}}
+const mark=()=>{dDirty=true;const b=$('#appHead .savebtn');if(b){b.disabled=false;b.textContent='Save'}};
+function saveDraft(){if(!D.name.trim()){ptoast('Give the routine a name');const t=$('#appBody .tname');if(t)t.focus();return false}
+  D.name=D.name.trim();D.steps=D.steps.filter(s=>String(s).trim());D.hint=hintOf(D);
+  let r=store.routines.find(x=>x.id===D.id);if(!r){r={...D,today:null};store.routines.push(r)}else{const t=r.today;Object.assign(r,JSON.parse(JSON.stringify(D)));r.today=t}
+  log('setup',`${CG()} ${isNew?'added':'updated'} "${r.name}"`);dDirty=false;isNew=false;ptoast("Saved · sent to Mary's Lulu");return r}
 phone.addEventListener('click',e=>{
-  const tb=e.target.closest('[data-tab]');if(tb){appTab=tb.dataset.tab;editId=null;sub=null;$('#appBody').scrollTop=0;renderApp();return}
-  const b=e.target.closest('[data-a]');if(!b)return;
+  const tb=e.target.closest('[data-tab]');if(tb){const k=tb.dataset.tab;guard(()=>{appTab=k;sub=null;$('#appBody').scrollTop=0;renderApp()});return}
+  const b=e.target.closest('[data-a]');if(!b){if(e.target.closest('#scrim2'))closeSheet();return}
   const a=b.dataset.a,r=store.routines.find(x=>x.id===(b.dataset.id||editId));
+  if(a==='sopt'){if(sheetCb)sheetCb(+b.dataset.i);return}
+  if(a==='sclose'){closeSheet();return}
   if(a==='run'&&r){runRoutine(r,'app');return}
-  if(a==='edit'){appTab='routines';editId=b.dataset.id;sub=null;$('#appBody').scrollTop=0}
+  if(a==='edit'){const id=b.dataset.id,go=()=>{const x=store.routines.find(q=>q.id===id);appTab='routines';editId=id;sub=null;D=JSON.parse(JSON.stringify({...x,today:null}));dDirty=false;isNew=false;renderApp();$('#appBody').scrollTop=0};if(editId&&editId!==id)guard(go);else go();return}
+  if(a==='back'){guard(()=>renderApp());return}
+  if(a==='save'){if(saveDraft())renderApp();return}
+  if(a==='newr'){openSheet('New routine',OPTS.newr,null,v=>{closeSheet();const scratch=v==='Start from scratch',id='new'+Date.now(),name=scratch?'':v;
+    D={...mkR(id,name,nowHM().slice(0,3)+'00',' ',1,scratch?'':`It's time to ${name[0].toLowerCase()+name.slice(1)}.`,'',scratch?[]:['Get ready','Do it together','Tell Lulu when it is done']),days:'',dw:[1,1,1,1,1,1,1],qs:'21:00',qe:'07:00',thing:'what you need',where:'Not set',o:{voice:"Sarah's recording",after:'Nothing',speed:'Gentle',lang:'English',help:'Notify Sarah',post:'Ask again in 30 min'},custom:true};
+    editId=id;isNew=true;dDirty=true;appTab='routines';renderApp();$('#appBody').scrollTop=0;if(scratch)setTimeout(()=>{const t=$('#appBody .tname');if(t)t.focus()},50)});return}
+  if(a==='day'&&D){D.dw[+b.dataset.i]^=1;mark();renderApp();return}
+  if(a==='lv'&&D){D.level=+b.dataset.i;mark();renderApp();return}
+  if(a==='addstep'&&D){D.steps.push('');mark();renderApp();const ins=$('#appBody').querySelectorAll('.steps input');if(ins.length)ins[ins.length-1].focus();return}
+  if(a==='delstep'&&D){D.steps.splice(+b.dataset.i,1);mark();renderApp();return}
+  if(a==='pick'){const k=b.dataset.k;
+    if(k==='pause'){openSheet(OPTT.pause,OPTS.pause,store.settings.pause,v=>{closeSheet();setPause(v,CG());say(v==='Off'?"I'm back on. Just talk to me whenever you like.":`${CG()} asked me to rest for a while. I'll be quiet, but you can still ask me for help.`,v==='Off'?'happy':'tired');renderApp()});return}
+    openSheet(OPTT[k],OPTS[k],k==='where'?D.where:D.o[k],v=>{closeSheet();if(k==='where'){D.where=v;D.hint=hintOf(D)}else D.o[k]=v;mark();renderApp()});return}
+  if(a==='try'&&D){const x=(dDirty||isNew)?saveDraft():store.routines.find(q=>q.id===D.id);if(!x)return;D=JSON.parse(JSON.stringify({...x,today:null}));renderApp();runRoutine(x,'app');return}
+  if(a==='delroutine'&&r){store.routines=store.routines.filter(x=>x!==r);editId=null;D=null;dDirty=false}
   if(a==='chat'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q&&q.kind==='message')q.done=true;sub='chat';renderApp();$('#appBody').scrollTop=1e6;return}
   if(a==='unchat'){sub=null}
   if(a==='qr'){chatSend(b.dataset.t);return}
   if(a==='sugp-x'){store.sugPlants=true}
+  if(a==='gotoset'){appTab='profile';sub=null;renderApp();$('#appBody').scrollTop=0;return}
   if(a==='endcall'){log('call',`Call with ${P()} ended`);callUI('end');return}
   if(a==='mute'||a==='spk'){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
-  if(a==='back'){if(editId&&r)log('setup',`${CG()} updated "${r.name}"`);editId=null}
-  if(a==='lv'&&r){r.level=+b.dataset.i}
-  if(a==='addstep'&&r){r.steps.push('')}
-  if(a==='delstep'&&r){r.steps.splice(+b.dataset.i,1)}
-  if(a==='try'&&r){runRoutine(r,'app');return}
-  if(a==='delroutine'&&r){store.routines=store.routines.filter(x=>x!==r);editId=null}
-  if(a==='new'){const id='new'+Date.now();store.routines.push(mkR(id,'New routine',nowHM(),'',1,"It's time to ...",'',['']));editId=id}
   if(a==='call'){callReq=b.dataset.id||null;callUI('ring');callMary();return}
-  if(a==='reply'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q)q.done=true;renderApp();const i=$('#msgIn');if(i){i.focus();i.scrollIntoView({block:'center'})}return}
   if(a==='handled'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q)q.done=true}
   if(a==='note-ok'){store.notes[+b.dataset.i].done=true}
   if(a==='sug-x'){store.sugDismissed=true}
   if(a==='wait'){store.settings.wait=+b.dataset.v}
   if(a==='privacy'){store.settings.privacy=!store.settings.privacy;log('setup',store.settings.privacy?'Privacy mode on':'Privacy mode off');return}
   if(a==='share'){store.settings.share=!store.settings.share;log('care',store.settings.share?'Sharing with care team turned on':'Sharing with care team paused');return}
+  if(a==='marypause'){store.settings.marypause=!store.settings.marypause;log('setup',store.settings.marypause?`${P()} can pause Lulu by voice`:`${P()} can no longer pause Lulu by voice`);return}
+  if(a==='notif'){store.settings.notif=!store.settings.notif;log('setup',store.settings.notif?'Notifications on':'Notifications off');return}
+  if(a==='nbopen'){$('#nBanner').hidden=true;guard(()=>{appTab='today';sub=null;renderApp();$('#appBody').scrollTop=0});return}
+  /* family */
+  if(a==='mem'){const it=store.lib[+b.dataset.i];openPanel(`<div class="vimg">${photo(it[0])}</div><div class="pbody"><b>${esc(it[1])}</b><small>Shared by ${esc(it[3])}</small><div class="say"><small>Lulu tells ${esc(P())}</small>${esc(tellLine(it))}</div><div class="btnrow"><button class="pri" data-a="tellmem" data-i="${b.dataset.i}">Tell ${esc(P())} now</button><button class="sec" data-a="sclose">Close</button></div></div>`);return}
+  if(a==='tellmem'){const it=store.lib[+b.dataset.i];closeSheet();log('engage',`Lulu told ${P()} about ${it[3]}'s photo`);say(tellLine(it),'happy');return}
+  if(a==='addphoto'){openPanel(`<header><button data-a="sclose">Cancel</button><b>Share with ${esc(P())}</b><button class="add" data-a="sharelib">Share</button></header><div class="pbody"><div class="pgrid2">${['beach','grad','cat','roses','window'].map((k,i)=>`<button data-a="pickph" data-k="${k}" aria-pressed="${i===0}">${photo(k)}</button>`).join('')}</div><input class="iin" id="phAbout" placeholder="What's it of? Like: our trip to Napa" aria-label="What the picture is of"><input class="iin" id="phMsg" placeholder="A message for Lulu to read to ${esc(P())}" aria-label="Message"></div>`);return}
+  if(a==='pickph'){$('#sheet2').querySelectorAll('[data-a=pickph]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+  if(a==='sharelib'){const k=$('#sheet2 [data-a=pickph][aria-pressed=true]').dataset.k,ab=$('#phAbout').value.trim()||'something special',m=$('#phMsg').value.trim()||'Thinking of you.';
+    const it=[k,cap(ab),'sarah',CG(),ab,m];store.lib.unshift(it);closeSheet();log('engage',`${CG()} shared a photo: ${ab}`);if(!isPaused())say(tellLine(it),'happy');ptoast(`Lulu will tell ${P()}`);renderApp();return}
+  if(a==='playvm'){const [,n,q]=store.vm[+b.dataset.i];log('message',`Played ${n}'s voice message for ${P()}`);say(`Here's a voice message from ${n}. ${q}`,'happy');return}
   renderAll();
 });
 phone.addEventListener('input',e=>{
-  const r=store.routines.find(x=>x.id===editId),el=e.target;
+  const el=e.target;
   if(el.dataset.set==='rate'){store.settings.rate=+el.value;return}
-  if(!r)return;
-  if(el.dataset.f)r[el.dataset.f]=el.value;
-  if(el.dataset.step!=null)r.steps[+el.dataset.step]=el.value;
-  const pv=$('#pv');if(pv)pv.textContent=previewText(r);
+  if(!D)return;
+  if(el.dataset.d){D[el.dataset.d]=el.value;if(el.dataset.d==='name'&&D.custom)D.reminder=el.value.trim()?`It's time to ${el.value.trim()[0].toLowerCase()+el.value.trim().slice(1)}.`:'';mark()}
+  if(el.dataset.step!=null){D.steps[+el.dataset.step]=el.value;mark()}
+  const pv=$('#pv');if(pv)pv.textContent=previewText({...D,hint:hintOf(D)});
 });
-phone.addEventListener('change',e=>{if(e.target.dataset.set==='rate'){renderApp();say("This is how fast I'll talk.",null)}});
+phone.addEventListener('change',e=>{if(e.target.dataset.set==='rate'){renderApp();say("This is how fast I'll talk.",null)}if(D&&/^(time|qs|qe)$/.test(e.target.dataset.d||''))renderApp()});
 phone.addEventListener('submit',e=>{
   e.preventDefault();
   if(e.target.id==='msgForm'){const v=$('#msgIn').value.trim();if(!v)return;$('#msgIn').value='';$('#msgIn').blur();chatSend(v)}
@@ -1039,10 +1203,11 @@ const WORDS=['apple','river','chair','garden','penny','violet','candle','bridge'
 const JOKES=['Why did the robot go on holiday? It needed to recharge its batteries.','What do you call a sleeping dinosaur? A dino-snore.','Why did the cookie go to the doctor? It was feeling crumby.','What does a robot have for lunch? A byte to eat.'];
 const PHOTOS=['Leo at his graduation last spring, in his blue gown','You and Sarah at the beach in Santa Cruz, holding ice cream cones','Biscuit asleep on the blue chair by the window','Your garden in June, full of yellow roses'];
 let photoI=0;
+const libLine=i=>{const it=store.lib[i%store.lib.length];return `the picture ${it[3]} sent of ${it[4]}`};
 const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
 const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$/.test(s)?s:s+'.'};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-function askCaregiver(text,kind){store.requests.unshift({id:String(Date.now()+Math.random()),t:clock(),text,kind,done:false});log(kind==='alert'?'alert':'request',text)}
+function askCaregiver(text,kind){store.requests.unshift({id:String(Date.now()+Math.random()),t:clock(),text,kind,done:false});notify(text);log(kind==='alert'?'alert':'request',text)}
 function upcoming(n){const hm=nowHM();return todayRoutines().filter(r=>!(r.today&&r.today.done)&&r.time>=hm).slice(0,n)}
 let planAt=0;
 function planOnce(){if(Date.now()-planAt<10*60000)return 'What would you like to do now?';planAt=Date.now();return dayPlan()}
@@ -1062,10 +1227,11 @@ function runRoutine(r,src){
   log('routine',`${r.name}: started${src==='app'?' from the app':src==='schedule'?' on schedule':''} · ${LV[r.level].n}`);
   return say(routineIntro(ctx))}
 function finishRoutine(c){const T=c.r.today;T.done=true;T.t=clock();ctx=null;log('routine',`${c.r.name}: done · ${LV[T.max].n}`);
-  return say(pick([`Well done, ${P()}. That's done.`,'Nice work. All finished.',"That's everything. Well done."]),'happy')}
+  const af=c.r.o&&c.r.o.after!=='Nothing'?c.r.o.after:'';if(af)log('engage',`${af.replace('Play','Played')} after ${c.r.name.toLowerCase()}`);
+  return say(pick([`Well done, ${P()}. That's done.`,'Nice work. All finished.',"That's everything. Well done."])+(af?` I'll ${af.toLowerCase()} for you now.`:''),'happy')}
 function routineCtx(t){
   const c=ctx,r=c.r,T=r.today;
-  if(/\b(later|not now|stop|skip|another time|cancel)\b/.test(t)){ctx=null;T.postponed=true;log('routine',`${r.name}: postponed by ${P()}`);return say("That's okay. We can do it a little later.")}
+  if(/\b(later|not now|stop|skip|another time|cancel)\b/.test(t)){ctx=null;T.postponed=true;log('routine',`${r.name}: postponed by ${P()}`);const pm=r.o&&(r.o.post.match(/(\d+) min/)||(/1 hour/.test(r.o.post)?[0,60]:null));if(pm)setTimeout(()=>{if(r.today&&!r.today.done&&!isPaused()&&mode==='idle'&&!ctx){r.today=null;runRoutine(r,'schedule')}},pm[1]*60000);return say(pm?`That's okay. I'll ask again in ${pm[1]==60?'an hour':pm[1]+' minutes'}.`:"That's okay. We can do it a little later.")}
   const helpRe=/\b(help|hint|how|where|don'?t know|can'?t|cannot|not sure|confused|lost|forgot)\b/;
   const doneRe=/\b(done|finished|complete|completed|did it|all set|next|got it|ok|okay|yes|ready)\b/;
   const repRe=/\b(repeat|again|say that|what was|pardon|sorry|what\?)\b/;
@@ -1101,11 +1267,11 @@ function onCtx(t,raw){
   if(c.type==='msg-hear'){if(NO.test(t)){ctx=null;return say("Okay, I'll keep it for later.")}if(YES.test(t)){ctx={type:'msg-ask',to:c.m.from};return say(`${c.m.from} says: ${ok(c.m.text)} Would you like to reply?`,'happy')}}
   if(c.type==='msg-ask'){if(NO.test(t)){ctx=null;return say('Okay. Just ask me if you change your mind.')}if(YES.test(t)){ctx={type:'msg-reply',to:c.to};return say("Say your reply, and I'll send it.")}}
   if(c.type==='msg-reply'){ctx={type:'msg-confirm',to:c.to,text:raw};return say(`You said: ${ok(raw)} Should I send it?`)}
-  if(c.type==='msg-confirm'){if(NO.test(t)){ctx={type:'msg-reply',to:c.to};return say('Okay. What would you like to say instead?')}if(YES.test(t)){ctx=null;store.chat.push({t:c.text,meta:`${P()}, by voice · ${clock()}`});store.requests.unshift({id:String(Date.now()),t:clock(),text:`${P()} replied: "${c.text}"`,kind:'message',done:false});log('message',`${P()} replied to ${c.to}`+(store.settings.privacy?'':`: "${c.text}"`));return say('Your message has been sent.','happy')}}
+  if(c.type==='msg-confirm'){if(NO.test(t)){ctx={type:'msg-reply',to:c.to};return say('Okay. What would you like to say instead?')}if(YES.test(t)){ctx=null;store.chat.push({t:c.text,meta:`${P()}, by voice · ${clock()}`});store.requests.unshift({id:String(Date.now()),t:clock(),text:`${P()} replied: "${c.text}"`,kind:'message',done:false});notify(`${P()} replied: "${c.text}"`);log('message',`${P()} replied to ${c.to}`+(store.settings.privacy?'':`: "${c.text}"`));return say('Your message has been sent.','happy')}}
   if(c.type==='call'){if(NO.test(t)){ctx=null;callUI('declined');log('call',`Call from ${c.who} declined`);return say(`I'll let ${c.who} know you'll talk later.`)}if(YES.test(t)||/pick|answer/.test(t)){ctx=null;callUI('connected');log('call',`Video call with ${c.who} (simulated)`);return say(`Connecting you to ${c.who}. Enjoy your chat.`,'happy')}}
   if(c.type==='call-offer'){if(NO.test(t)){ctx=null;return say("Okay. I'm right here if you want to talk.")}if(YES.test(t)){ctx=null;askCaregiver(`${P()} would like ${c.who} to call her`,'call');return say(`I've asked ${c.who} to call you. She'll be in touch soon.`,'happy')}}
   if(c.type==='start-offer'){if(NO.test(t)){ctx=null;return say("Okay. I'll remind you when it's time.")}if(YES.test(t))return runRoutine(c.r,'voice')}
-  if(c.type==='photos'){if(YES.test(t)||/another|more|next/.test(t)){photoI=(photoI+1)%PHOTOS.length;log('engage','Looked at family photos');return say(`Here's another: ${PHOTOS[photoI]}. Would you like to see one more?`,'happy')}if(NO.test(t)){ctx=null;return say('Those are lovely memories.','happy')}}
+  if(c.type==='photos'){if(YES.test(t)||/another|more|next/.test(t)){photoI=(photoI+1)%store.lib.length;log('engage','Looked at family photos');return say(`Here's another: ${libLine(photoI)}. Would you like to see one more?`,'happy')}if(NO.test(t)){ctx=null;return say('Those are lovely memories.','happy')}}
   if(c.type==='game'){ctx=null;const got=c.words.filter(w=>t.includes(w)).length;store.lastGame=`${got}/3`;log('game',`Memory game: ${got} of 3 words`);
     if(got===3)return say('Wonderful, you got all three!','happy','laugh');
     if(got===2)return say(`Two out of three, very good. The words were ${c.words.join(', ')}.`,'happy');
@@ -1113,6 +1279,10 @@ function onCtx(t,raw){
   if(c.type==='mood'){ctx=null;return moodReply(t)}
   return null}
 const INTENTS=[
+  [/\b(take a break|be quiet|quiet for a while|pause|leave me alone|stop reminding|no more reminders)\b/,()=>{if(isPaused())return say("I'm resting already. Just say \"Lulu, I'm back\" when you want me.",'tired');if(!store.settings.marypause)return say(`${CG()} asked me to keep helping today, so I'll stay on. I'll keep my reminders gentle.`);ctx=null;setPause('For 1 hour',P());return say(`Of course. I'll be quiet for an hour. Just say "Lulu, I'm back" when you want me.`,'tired')}],
+  [/\b(i'?m back|wake up|you can talk( now)?|come back|resume|unpause)\b/,()=>{if(!isPaused())return null;setPause('Off',P());return say(`I'm back. It's nice to hear from you, ${P()}.`,'happy')}],
+  [/\bwhere('?s| is| are| did i (put|leave))\b/,t=>{const r=store.routines.find(r=>(KW[r.id]||[]).some(k=>t.includes(k)));if(!r)return null;store.whereAsks[r.id]=(store.whereAsks[r.id]||0)+1;log('voice',`Asked where ${r.thing.replace(/^your /,'her ')} ${/s$|and/.test(r.thing)?'are':'is'}`);
+    if(r.where&&r.where!=='Not set')return say(hintOf(r),'happy');ctx={type:'call-offer',who:CG()};return say(`I'm not sure where ${r.thing} ${/s$|and/.test(r.thing)?'are':'is'}. Would you like me to ask ${CG()}?`)}],
   [/\b(help me|i fell|i'?ve fallen|fallen|emergency|can'?t breathe|chest pain|call 911|ambulance)\b/,()=>{store.alerts++;ctx=null;askCaregiver(`Help alert: ${P()} asked for urgent help`,'alert');S.mood='tired';cfg.hAmp=1;setTimeout(()=>{cfg.hAmp=0},4000);return say(`I'm letting ${CG()} and your care team know right now. Stay where you are. Someone is on the way.`,'tired')}],
   [/\b(when (is|will|does) (sarah|my daughter)|is (sarah|my daughter) (coming|visiting)|(sarah|my daughter) (coming|visiting))\b/,()=>{store.repeats++;if(store.repeats===1||store.repeats%3===0)log('voice',`Asked when ${CG()} is visiting (${store.repeats} today)`);return say(`${CG()} is visiting ${store.profile.nextVisit}. She's looking forward to seeing you.`,'happy')}],
   [/\b(talk to|speak (to|with)|call|ring|phone|see)\b.*\b(sarah|daughter|leo|grandson)\b/,t=>{const p=who(t)||CG();askCaregiver(`${P()} would like to talk to ${p}`,'call');return say(`I've let ${p} know you'd like to talk. ${p==='Leo'?'He':'She'}'ll call you soon.`,'happy')}],
@@ -1122,7 +1292,7 @@ const INTENTS=[
   [/\bremind me\b/,t=>{const m=t.match(/remind me (?:to )?(.+?)(?: in (\d+|a|one|two|five|ten|fifteen|twenty|thirty) minutes?)?$/);const label=(m&&m[1]||'check in').trim(),mins=m&&m[2]?(NUM[m[2]]||+m[2]):60;const at=new Date(Date.now()+mins*60000);const r=mkR('one'+Date.now(),cap(label),nowHM(),'',0,`Reminder to ${label}.`,'',[]);r.oneoff=true;r.time=String(at.getHours()).padStart(2,'0')+':'+String(at.getMinutes()).padStart(2,'0');store.routines.push(r);setTimeout(()=>{if(!r.today)runRoutine(r,'schedule')},mins*60000);log('setup',`${P()} set a reminder: ${label} (in ${mins} min)`);return say(`Okay, I'll remind you to ${label} in ${mins===60?'an hour':mins+' minute'+(mins>1?'s':'')}.`)}],
   [/\b(send|text|message|tell)\b/,t=>{const p=who(t);if(!p)return null;ctx={type:'msg-reply',to:p};return say(`What would you like to say to ${p}?`)}],
   [/\b(music|song|songs|sinatra|sing)\b/,()=>{store.music++;log('engage',`Listened to ${store.profile.music}`);return say(`Here's some ${store.profile.music} for you. I'll keep it soft. Tell me when you'd like me to stop.`,'happy')}],
-  [/\b(photo|photos|picture|pictures|album)\b/,()=>{ctx={type:'photos'};log('engage','Looked at family photos');return say(`Here's one of my favorites: ${PHOTOS[photoI]}. Would you like to see another?`,'happy')}],
+  [/\b(photo|photos|picture|pictures|album)\b/,()=>{ctx={type:'photos'};log('engage','Looked at family photos');return say(`Here's one of my favorites: ${libLine(photoI)}. Would you like to see another?`,'happy')}],
   [/\b(game|memory|brain|play)\b/,()=>{const w=[...WORDS].sort(()=>Math.random()-.5).slice(0,3);ctx={type:'game',words:w};return say(`Let's play. Listen to three words: ${w.join(', ')}. Now say them back to me.`,'happy')}],
   [/\b(joke|funny|make me laugh)\b/,()=>say(pick(JOKES),'happy','laugh')],
   [/\b(how are you|how'?re you)\b/,()=>{ctx={type:'mood'};return say(`I'm well, thank you. How are you feeling, ${P()}?`,'happy')}],
@@ -1177,7 +1347,7 @@ Reply with only JSON: {"reply": string, "mood": "default"|"happy"|"tired"|"angry
 const CHIPS=['Good morning','What should I do next?','When is Sarah visiting?','I want to talk to Sarah','Play some music','Show me a photo','Play a memory game','Tell me a joke'];
 $('#chips').innerHTML=CHIPS.map(c=>`<button>${esc(c)}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textContent)};
-setInterval(()=>{const hm=nowHM();todayRoutines().forEach(r=>{if(r.time===hm&&!r.today&&mode==='idle'&&!ctx)runRoutine(r,'schedule')});if(view==='home'&&appTab==='today')renderApp()},30000);
+setInterval(()=>{const hm=nowHM();if(isPaused()&&store.settings.pauseUntil&&Date.now()>store.settings.pauseUntil)setPause('Off','Lulu');const quiet=r=>r.qs>r.qe?(hm>=r.qs||hm<r.qe):(hm>=r.qs&&hm<r.qe);todayRoutines().forEach(r=>{if(r.time===hm&&!r.today&&mode==='idle'&&!ctx&&!isPaused()&&!quiet(r))runRoutine(r,'schedule')});if(view==='home'&&appTab==='today')renderApp()},30000);
 /* full-screen panel mirrors the conversation and status */
 const mirror=(from,to,wrap)=>new MutationObserver(()=>{$(to).textContent=$(from).textContent;if(wrap)$(wrap).hidden=!$(from).textContent}).observe($(from),{childList:true,characterData:true,subtree:true});
 mirror('#samT','#dSam');mirror('#youT','#dYou','#dYouW');$('#dSam').textContent=$('#samT').textContent;
