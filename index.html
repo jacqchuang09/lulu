@@ -130,7 +130,36 @@ main.face .side{width:420px}
 body.clin-on .status{visibility:hidden}
 .kpis b.word{font-size:20px;white-space:normal;padding-top:6px}
 .phone{width:min(392px,100%);height:clamp(660px,calc(100svh - 120px),830px);background:#111214;border-radius:50px;padding:11px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);position:sticky;top:12px;margin:0 auto}
-.scr{height:100%;border-radius:40px;overflow:hidden;background:#f5f5f2;color:#1b1c1e;display:flex;flex-direction:column;font-size:15px;color-scheme:light;--ink2:#1b1c1e;--mut:#62666d;--ln:#e4e3de}
+.scr{height:100%;border-radius:40px;overflow:hidden;background:#f5f5f2;color:#1b1c1e;display:flex;flex-direction:column;font-size:15px;color-scheme:light;--ink2:#1b1c1e;--mut:#62666d;--ln:#e4e3de;--brand:#c8392b;--brand-soft:#fbeae7;--ice:#8ff0ff}
+.pf-hero{background:var(--brand);color:#fff;border-radius:20px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;position:relative}
+.pf-hero .eyes{position:absolute;right:14px;top:14px;width:46px;height:26px;border-radius:7px;background:#0a0b0e;display:flex;gap:5px;align-items:center;justify-content:center}
+.pf-hero .eyes i{width:11px;height:10px;border-radius:3px;background:var(--ice)}
+.pf-av{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:22px}
+.pf-hero b{display:block;font-size:18px;padding-right:56px}
+.pf-hero span{font-size:13px;opacity:.92}
+.pf-meta{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.pf-meta em{font-style:normal;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.grp{display:grid;gap:6px}
+.grp h4{margin:6px 6px 0;font-size:13px;font-weight:700;color:var(--mut)}
+.rows{background:#fff;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:11px 14px;border-top:1px solid var(--ln);font-size:14px;color:var(--ink2)}
+.prow:first-child{border-top:0}
+.prow .k{display:block;color:var(--mut);font-size:12px;font-weight:700}
+.prow small{display:block;color:var(--mut);font-size:12px}
+.prow.person{grid-template-columns:36px minmax(0,1fr) auto}
+.prow.guide{grid-template-columns:24px minmax(0,1fr)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:14px}
+.av.ice{background:#e1f8fb;color:#0e6774}
+.pill{font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.pill.ice{background:#e1f8fb;color:#0e6774}
+.pill.grey{background:#efefec;color:var(--mut)}
+.ico{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.ico svg{width:12px;height:12px}
+.ico.do{background:#e3f4eb;color:#1f7a4d}
+.ico.no{background:var(--brand-soft);color:var(--brand)}
+.grp .tags{padding:12px 14px 4px}
+.grp .tag{background:var(--brand-soft);border-color:#f3cdc6;color:#8d2a20;font-weight:700}
+.grp .compose{padding:8px 14px 12px}
 .sbar{display:flex;justify-content:space-between;align-items:center;padding:14px 28px 4px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
 .sbar svg{width:44px;height:12px}
 .ah{padding:6px 18px 10px;display:grid;gap:2px}
@@ -152,11 +181,11 @@ body.clin-on .status{visibility:hidden}
 .req{border-left:5px solid var(--l3)}
 .req.call{border-left-color:var(--app)}
 .req.alert{border-left-color:#d1242f}
-.note-card{background:#eef6f5;border-color:#cfe4e1}
+.note-card{background:var(--brand-soft);border-color:#f3cdc6}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
 .pri,.sec{border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;border:1px solid transparent}
 .pri{background:var(--app);color:#fff}
-.scr .pri{background:#2b6f6a}
+.scr .pri{background:var(--brand)}
 .sec{background:#fff;border-color:var(--ln);color:var(--ink2)}
 .rlist{display:grid}
 .rrow{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
@@ -164,7 +193,7 @@ body.clin-on .status{visibility:hidden}
 .rrow time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;white-space:nowrap}
 .rrow b{display:block;font-size:15px}
 .rrow small{font-size:13px;color:var(--mut)}
-.mini-btn{border:1px solid var(--ln);background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;color:#2b6f6a}
+.mini-btn{border:1px solid var(--ln);background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;color:var(--brand)}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#f0f0ec;color:var(--ink2);white-space:nowrap}
 .chip i{width:8px;height:8px;border-radius:50%}
 .feed2{list-style:none;margin:0;padding:0}
@@ -173,7 +202,7 @@ body.clin-on .status{visibility:hidden}
 .feed2 time{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .feed2 i{width:8px;height:8px;border-radius:50%;background:#a5a8ae}
 .feed2 .s{color:var(--mut)}
-.k-voice i{background:#56c3d6}.k-routine i{background:var(--l0)}.k-mood i{background:#e0a21e}.k-request i,.k-message i{background:var(--l3)}.k-alert i{background:#d1242f}.k-game i,.k-engage i{background:#7b61ff}.k-care i,.k-setup i{background:#2b6f6a}
+.k-voice i{background:#56c3d6}.k-routine i{background:var(--l0)}.k-mood i{background:#e0a21e}.k-request i,.k-message i{background:var(--l3)}.k-alert i{background:#d1242f}.k-game i,.k-engage i{background:#7b61ff}.k-care i,.k-setup i{background:var(--brand)}
 .compose{display:flex;gap:8px}
 .compose input,.fl input,.fl textarea,.fl select{width:100%;border:1px solid #d6d5cf;border-radius:12px;padding:10px 12px;font-size:16px;background:#fff;color:var(--ink2);font-family:inherit}
 .compose button{flex:none}
@@ -183,17 +212,17 @@ body.clin-on .status{visibility:hidden}
 .lvseg button{border:1px solid var(--ln);background:#fff;border-radius:12px;padding:8px 10px;text-align:left;display:grid;gap:1px}
 .lvseg button b{font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:6px}
 .lvseg button span{font-size:12px;color:var(--mut);font-weight:400}
-.lvseg button[aria-pressed=true]{border-color:#2b6f6a;box-shadow:inset 0 0 0 1px #2b6f6a;background:#f3faf9}
+.lvseg button[aria-pressed=true]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:#fff7f5}
 .lvseg i{width:9px;height:9px;border-radius:50%}
 .preview{background:#111214;color:#e9fbff;border-radius:14px;padding:12px 14px}
 .preview small{color:#8ff0ff;font-size:12px;font-weight:700}
 .preview p{margin:2px 0 0;color:#e9fbff;font-size:15px}
 .steps{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:1.6em minmax(0,1fr) 36px;gap:6px;align-items:center;counter-increment:s}
-.steps li::before{content:counter(s);font-family:Fredoka,sans-serif;font-weight:600;color:#2b6f6a;text-align:center}
+.steps li::before{content:counter(s);font-family:Fredoka,sans-serif;font-weight:600;color:var(--brand);text-align:center}
 .steps button{height:36px;border:1px solid var(--ln);background:#fff;border-radius:10px;font-size:18px;color:var(--mut)}
-.link{border:0;background:none;color:#2b6f6a;font-weight:700;padding:4px 0;text-align:left;font-size:14px}
-.back{border:0;background:none;color:#2b6f6a;font-weight:700;padding:0;text-align:left;font-size:15px}
+.link{border:0;background:none;color:var(--brand);font-weight:700;padding:4px 0;text-align:left;font-size:14px}
+.back{border:0;background:none;color:var(--brand);font-weight:700;padding:0;text-align:left;font-size:15px}
 .dist{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#eceae5;min-width:60px}
 .dist span{display:block;height:100%}
 .itab{display:grid;gap:0}
@@ -210,22 +239,22 @@ body.clin-on .status{visibility:hidden}
 .tag{border:1px solid var(--ln);background:#f7f7f4;border-radius:999px;padding:5px 10px;font-size:13px}
 .people{display:grid;gap:6px}
 .people div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
-.people em{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e3efed;color:#2b6f6a;font-style:normal;font-weight:700}
+.people em{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-style:normal;font-weight:700}
 .people small{display:block;color:var(--mut)}
 .set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:6px 0}
 .set small{display:block;color:var(--mut);font-size:12px}
 .sw2{width:46px;height:28px;border-radius:999px;border:0;background:#cfd1d4;position:relative}
 .sw2::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
-.sw2[aria-pressed=true]{background:#2b6f6a}
+.sw2[aria-pressed=true]{background:var(--brand)}
 .sw2[aria-pressed=true]::after{left:21px}
 .seg3{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
 .seg3 button{border:0;background:#fff;padding:6px 10px;font-size:13px}
-.seg3 button[aria-pressed=true]{background:#2b6f6a;color:#fff}
-.scr input[type=range]{accent-color:#2b6f6a;width:120px}
+.seg3 button[aria-pressed=true]{background:var(--brand);color:#fff}
+.scr input[type=range]{accent-color:var(--brand);width:120px}
 .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);background:#fff;padding:6px 6px 20px}
 .tabbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:700;color:#8a8d93;padding:6px 0}
 .tabbar svg{width:24px;height:24px}
-.tabbar button[aria-current=true]{color:#2b6f6a}
+.tabbar button[aria-current=true]{color:var(--brand)}
 .disc{font-size:12px;color:var(--mut);margin:0;line-height:1.4}
 /* clinician portal */
 .clin{padding-bottom:28px;display:grid;gap:16px}
@@ -572,16 +601,29 @@ function vInsights(){
   return h}
 function vProfile(){
   const p=store.profile,s=store.settings;
-  return `<div class="card st"><div class="mini" style="background:#e3efed;color:#2b6f6a;font-family:Fredoka,sans-serif;font-size:24px;font-weight:600">MT</div><div><b>${esc(p.full)}, ${p.age}</b><span>Alzheimer's disease, early-to-moderate</span></div></div>
-  <div class="card"><h3>People Lulu knows</h3><div class="people">${p.people.map(([i,n,d])=>`<div><em>${esc(i)}</em><span><b>${esc(n)}</b><small>${esc(d)}</small></span></div>`).join('')}</div></div>
-  <div class="card"><h3>Interests</h3><p>Lulu uses these for conversation, music and activities.</p><div class="tags">${p.interests.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><form class="compose" id="intForm"><input id="intIn" placeholder="Add an interest" aria-label="Add an interest" autocomplete="off"><button class="sec">Add</button></form></div>
-  <div class="card"><h3>How to talk with ${esc(p.name)}</h3><ul class="feed2">${p.phrases.map(x=>`<li style="grid-template-columns:minmax(0,1fr)"><span>${esc(x)}</span></li>`).join('')}</ul><p>Avoid: ${esc(p.avoid.join(', '))}</p></div>
-  <div class="card"><h3>Lulu settings</h3>
-    <div class="set"><span>Speech speed<small>${s.rate<.86?'Slower':s.rate>.98?'Faster':'Gentle'}</small></span><input type="range" min="0.75" max="1.05" step="0.05" value="${s.rate}" data-set="rate" aria-label="Speech speed"></div>
-    <div class="set"><span>Time to answer<small>How long Lulu waits after Mary pauses</small></span><div class="seg3">${[[1500,'Short'],[3000,'Longer'],[5000,'Longest']].map(([v,l])=>`<button data-a="wait" data-v="${v}" aria-pressed="${s.wait===v}">${l}</button>`).join('')}</div></div>
-    <div class="set"><span>Privacy mode<small>Family sees that Mary talked, not what she said</small></span><button class="sw2" data-a="privacy" aria-pressed="${s.privacy}" aria-label="Privacy mode"></button></div>
-    <div class="set"><span>Share weekly summary with care team<small>Riverside Memory Clinic, with Mary's consent</small></span><button class="sw2" data-a="share" aria-pressed="${s.share}" aria-label="Share with care team"></button></div></div>
-  <div class="card"><h3>Family and care team</h3><div class="people"><div><em>S</em><span><b>Sarah (you)</b><small>All requests, daily summary</small></span></div><div><em>L</em><span><b>Leo</b><small>Messages and photos</small></span></div><div><em>R</em><span><b>Riverside Memory Clinic</b><small>${s.share?'Weekly summary':'Sharing paused'}</small></span></div></div></div>`}
+  const CHK='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5l2.2 2.2 4.8-5"/></svg>';
+  const NO='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>';
+  const sw=(a,on,l)=>`<button class="sw2" data-a="${a}" aria-pressed="${on}" aria-label="${l}"></button>`;
+  return `<div class="pf-hero"><div class="pf-av">MT</div><div><b>${esc(p.full)}</b><span>${p.age} · Alzheimer's disease, early-to-moderate</span></div><div class="eyes" aria-hidden="true"><i></i><i></i></div><div class="pf-meta"><em>Profile kept by ${esc(CG())}</em><em>Lulu since Oct 2026</em></div></div>
+  <section class="grp"><h4>About ${esc(p.name)}</h4><div class="rows">
+    <div class="prow"><span><span class="k">Preferred name</span>${esc(p.name)}</span></div>
+    <div class="prow"><span><span class="k">Lives</span>At home on her own, 10 minutes from ${esc(CG())}</span></div>
+    <div class="prow"><span><span class="k">Best time for activities</span>Mornings, before lunch</span></div>
+    <div class="prow"><span><span class="k">Hearing and vision</span>Reading glasses; speak at a calm, even pace</span></div></div></section>
+  <section class="grp"><h4>People Lulu knows</h4><div class="rows">${p.people.map(([i,n,d],k)=>`<div class="prow person"><span class="av${k===2?' ice':''}">${esc(i)}</span><span>${esc(n)}<small>${esc(d)}</small></span><span class="pill${k===2?' ice':''}">${k===0?'Caregiver':k===1?'Family':'Care team'}</span></div>`).join('')}</div></section>
+  <section class="grp"><h4>Interests Lulu draws on</h4><div class="rows"><div class="tags">${p.interests.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><form class="compose" id="intForm"><input id="intIn" placeholder="Add an interest" aria-label="Add an interest" autocomplete="off"><button class="sec">Add</button></form></div></section>
+  <section class="grp"><h4>Communication guide</h4><div class="rows">${p.phrases.map(x=>`<div class="prow guide"><span class="ico do">${CHK}</span><span>${esc(x)}</span></div>`).join('')}${p.avoid.map(x=>`<div class="prow guide"><span class="ico no">${NO}</span><span>Avoid: ${esc(x.toLowerCase())}</span></div>`).join('')}</div></section>
+  <section class="grp"><h4>How Lulu speaks</h4><div class="rows">
+    <div class="prow"><span>Speech speed<small>${s.rate<.86?'Slower':s.rate>.98?'Faster':'Gentle'}</small></span><input type="range" min="0.75" max="1.05" step="0.05" value="${s.rate}" data-set="rate" aria-label="Speech speed"></div>
+    <div class="prow"><span>Time to answer<small>How long Lulu waits after ${esc(p.name)} pauses</small></span><div class="seg3">${[[1500,'Short'],[3000,'Longer'],[5000,'Longest']].map(([v,l])=>`<button data-a="wait" data-v="${v}" aria-pressed="${s.wait===v}">${l}</button>`).join('')}</div></div></div></section>
+  <section class="grp"><h4>Privacy and sharing</h4><div class="rows">
+    <div class="prow"><span>Privacy mode<small>Family sees that ${esc(p.name)} talked, not what she said</small></span>${sw('privacy',s.privacy,'Privacy mode')}</div>
+    <div class="prow"><span>Share weekly summary with care team<small>Riverside Memory Clinic, with ${esc(p.name)}'s consent</small></span>${sw('share',s.share,'Share with care team')}</div></div></section>
+  <section class="grp"><h4>Care circle</h4><div class="rows">
+    <div class="prow person"><span class="av">S</span><span>${esc(CG())} (you)<small>Edits routines and profile</small></span><span class="pill">Owner</span></div>
+    <div class="prow person"><span class="av">L</span><span>${esc(p.grandson)}<small>Sends messages and photos</small></span><span class="pill grey">Family</span></div>
+    <div class="prow person"><span class="av ice">R</span><span>Riverside Memory Clinic<small>${s.share?'Receives the weekly summary':'Sharing paused'}</small></span><span class="pill ${s.share?'ice':'grey'}">${s.share?'Summary only':'Paused'}</span></div></div></section>
+  <p class="disc">Only people ${esc(CG())} invites can see this profile. ${esc(p.name)} can ask Lulu what it knows about her at any time.</p>`}
 function renderApp(){
   const scr=$('#appBody');
   if(scr.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){appDirty=true;return}
