@@ -1,0 +1,45 @@
+// Answers open-ended questions as Sam using the Claude API. Needs ANTHROPIC_API_KEY.
+const PERSONA = `You are Sam, a small friendly robot companion with a pixel face that sits on a shelf in the home of an older adult (their name and situation are in the context below). You only speak aloud, so reply in one or two short, warm, plain sentences (under 40 words): no lists, emoji or markdown. Be patient and kind; never rush them. You are not a doctor: for health questions give general comfort and suggest their nurse or family. If they describe an emergency, a fall or chest pain, say you are alerting their care team.
+Reply with only JSON: {"reply": string, "mood": "default"|"happy"|"tired"|"angry", "anim": "none"|"laugh"|"confused"}. "mood" is the face Sam makes; use "tired" for sad, sympathetic or sleepy. Use "laugh" only for jokes.`;
+
+export default async (req) => {
+  if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) return new Response("No ANTHROPIC_API_KEY configured", { status: 501 });
+
+  let body = {};
+  try { body = await req.json(); } catch {}
+  const raw = Array.isArray(body.messages) ? body.messages.slice(-8) : [];
+  const messages = [];
+  for (const m of raw) {
+    if (!m || (m.role !== "user" && m.role !== "assistant") || typeof m.content !== "string" || !m.content.trim()) continue;
+    const content = m.content.slice(0, 600);
+    const prev = messages[messages.length - 1];
+    if (prev && prev.role === m.role) prev.content += "\n" + content;
+    else messages.push({ role: m.role, content });
+  }
+  while (messages.length && messages[0].role !== "user") messages.shift();
+  if (!messages.length || messages[messages.length - 1].role !== "user") return new Response("Bad messages", { status: 400 });
+
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify({
+        model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
+        max_tokens: 200,
+        system: PERSONA + "\n\nContext: " + String(body.context || "").slice(0, 800),
+        messages,
+      }),
+    });
+    if (!r.ok) return new Response(`Claude API error ${r.status}: ${(await r.text()).slice(0, 300)}`, { status: 502 });
+    const data = await r.json();
+    const text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
+    let out = { reply: text.trim(), mood: "default", anim: "none" };
+    const m = text.match(/\{[\s\S]*\}/);
+    if (m) { try { out = { ...out, ...JSON.parse(m[0]) }; } catch {} }
+    return Response.json(out);
+  } catch {
+    return new Response("Chat request failed", { status: 502 });
+  }
+};

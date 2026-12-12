@@ -378,14 +378,79 @@ function setMode(m){mode=m;statusEl.dataset.m=m;statusText.textContent=STAT[m];
   robot.classList.toggle('bob',m==='speaking');mic.classList.toggle('on',m==='listening')}
 let tts=null,dict=null,sample=null,ttsOff=false,dictState='loading';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* Outside Claude: the browser's own speech recognition (Chrome, Edge, Safari over https) and speech synthesis */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const HINT_OK='Each turn: tap the mic (or press Space), speak, then pause. Sam answers out loud.';
 const cl=window.claude;
 if(cl&&cl.use){
   cl.use('tts').then(t=>{tts=t;if(t){t.onState(({state})=>{if(mode==='speaking')S.speaking=state==='speaking'||state==='starting'})}}).catch(()=>{});
   cl.use('sample').then(s=>{sample=s}).catch(()=>{});
   cl.use('dictation').then(d=>{dict=d;dictState=d?'ready':'none';if(d)wireDict(d);else noVoice()}).catch(()=>{dictState='none';noVoice()});
 }else{dictState='none';noVoice()}
-function noVoice(){$('#hint').textContent='Voice input needs Chrome or the Claude desktop app. Type below or tap an idea; Sam still answers out loud where it can.'}
-function synth(text){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(text);u.rate=.92;u.onend=u.onerror=()=>res();speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(res,16000)}catch(e){res()}})}
+function noVoice(){$('#hint').textContent=SR?HINT_OK:'Voice input needs Chrome, Edge or Safari. Type below or tap an idea; Sam still answers out loud.'}
+let voice=null,utt=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices(),lang=(navigator.language||'en-US').slice(0,2);
+  voice=['Samantha','Google US English','Microsoft Aria Online (Natural) - English (United States)','Microsoft Jenny Online (Natural) - English (United States)','Karen','Moira','Daniel'].map(n=>vs.find(v=>v.name===n)).find(Boolean)
+    ||vs.find(v=>v.lang&&v.lang.startsWith(lang)&&v.localService)||vs.find(v=>v.lang&&v.lang.startsWith(lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+function synth(text){return new Promise(res=>{
+  let done=false,i=0,guard;
+  const finish=()=>{if(!done){done=true;clearTimeout(guard);res()}};
+  try{
+    const parts=(text.match(/[^.!?]+[.!?]*/g)||[text]).map(s=>s.trim()).filter(Boolean);
+    guard=setTimeout(finish,4000+text.length*90);
+    const next=()=>{if(done)return;if(i>=parts.length)return finish();
+      const u=new SpeechSynthesisUtterance(parts[i++]);utt=u;
+      if(voice){u.voice=voice;u.lang=voice.lang}else u.lang=navigator.language||'en-US';
+      u.rate=.95;u.onend=next;u.onerror=e=>{if(e.error==='not-allowed')$('#hint').textContent='Tap anywhere on the page once so the browser lets Sam speak.';finish()};
+      speechSynthesis.speak(u)};
+    if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+    speechSynthesis.resume();
+    next();
+  }catch(e){finish()}
+})}
+/* Hosted outside Claude: /.netlify/functions/tts gives Sam a natural voice; the browser voice is the backup */
+let cloudVoiceOff=false;
+const audioEl=new Audio();audioEl.preload='auto';
+const SILENT='data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+let audioUnlocked=false;
+document.addEventListener('pointerdown',()=>{if(audioUnlocked||window.claude)return;audioUnlocked=true;try{audioEl.src=SILENT;audioEl.play().catch(()=>{})}catch(e){}},true);
+async function cloudSpeak(text,id){
+  S.speaking=false;
+  let r;
+  try{r=await fetch('/.netlify/functions/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})})}
+  catch(e){cloudVoiceOff=true;throw e}
+  if(!r.ok){cloudVoiceOff=true;const msg=await r.text().catch(()=>'');if(r.status===502){console.warn('Sam voice:',msg);$('#hint').textContent='The natural voice is not working (check the voice API key in Netlify), so Sam is using the browser voice.'}throw new Error('tts '+r.status)}
+  const blob=await r.blob();
+  if(id!==sayId)return;
+  const url=URL.createObjectURL(blob);
+  try{
+    await new Promise((res,rej)=>{
+      audioEl.onplaying=()=>{S.speaking=true};
+      audioEl.onended=()=>res();
+      audioEl.onerror=()=>rej(new Error('audio'));
+      audioEl.src=url;
+      audioEl.play().catch(rej);
+    });
+  }finally{URL.revokeObjectURL(url);audioEl.onplaying=audioEl.onended=audioEl.onerror=null}
+}
+function stopSpeech(){sayId++;S.speaking=false;try{audioEl.pause()}catch(e){}try{if(tts)tts.stop().catch(()=>{});else speechSynthesis.cancel()}catch(e){}if(mode==='speaking')setMode('idle')}
+let rec=null;
+function browserListen(){
+  if(rec){try{rec.stop()}catch(e){}return}
+  stopSpeech();
+  let fin='',part='';
+  rec=new SR();
+  rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  rec.onstart=()=>{setMode('listening');$('#hint').textContent=HINT_OK};
+  rec.onresult=e=>{part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}showYou((fin+part).trim(),true)};
+  rec.onerror=e=>{
+    const M={'not-allowed':'Microphone access is blocked. Allow it from the lock icon in the address bar, or type below.','service-not-allowed':'Microphone access is blocked. Allow it from the lock icon in the address bar, or type below.','no-speech':"I didn't hear anything. Tap the mic and try again.",'audio-capture':'No microphone was found.','network':'Speech recognition needs an internet connection.'};
+    if(M[e.error])$('#hint').textContent=M[e.error];
+  };
+  rec.onend=()=>{rec=null;const t=(fin||part).trim();if(t)handle(t);else if(mode==='listening')setMode('idle')};
+  try{rec.start()}catch(e){rec=null;setMode('idle');$('#hint').textContent='Could not start the microphone. Try again, or type below.'}
+}
 let sayId=0;
 async function say(text,mood,anim){
   const id=++sayId;
@@ -394,6 +459,7 @@ async function say(text,mood,anim){
   setMode('speaking');S.speaking=true;
   try{
     if(tts&&!ttsOff)await tts.speak(text,{voice:'rounded',rate:.92});
+    else if(!tts&&!cloudVoiceOff){try{await cloudSpeak(text,id)}catch(e){if(id===sayId&&'speechSynthesis' in window){S.speaking=true;await synth(text)}}}
     else if(!tts&&'speechSynthesis' in window)await synth(text);
     else await wait(Math.min(6000,900+text.length*45));
   }catch(e){
@@ -418,7 +484,9 @@ function wireDict(d){
 }
 function arm(){clearTimeout(silT);silT=setTimeout(()=>{if((heard+partial).trim()&&dict)dict.stop().catch(()=>{})},1500)}
 function micToggle(){
-  if(!dict){$('#typeIn').focus();if(dictState==='none')noVoice();else $('#hint').textContent='Voice is still starting. You can type in the meantime.';return}
+  if(!dict){
+    if(SR&&dictState==='none')return browserListen();
+    $('#typeIn').focus();if(dictState==='none')noVoice();else $('#hint').textContent='Voice is still starting. You can type in the meantime.';return}
   if(dict.active()){dict.stop().catch(()=>{});return}
   sayId++;S.speaking=false;heard='';partial='';
   dict.start().catch(e=>{
@@ -501,19 +569,30 @@ async function handle(raw){
   const m=moodReply(t);if(m)return m;
   return askClaude();
 }
+/* Hosted outside Claude (e.g. Netlify): /.netlify/functions/chat answers with the Claude API */
+let cloudChatOff=false;
+async function cloudChat(context){
+  let r;
+  try{r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:turns.slice(-8),context})})}
+  catch(e){cloudChatOff=true;throw {code:'cloud_unavailable'}}
+  if(!r.ok){if(r.status===404||r.status===405||r.status===501)cloudChatOff=true;else console.warn('Sam chat:',await r.text().catch(()=>''));throw {code:'cloud_error'}}
+  return r.json();
+}
 async function askClaude(){
-  if(!sample)return say("I'm not sure about that one, but I'm right here with you. You can ask me to call Mei, set a reminder or play a game.",'default','confused');
+  if(!sample&&cloudChatOff)return say("I'm not sure about that one, but I'm right here with you. You can ask me to call Mei, set a reminder or play a game.",'default','confused');
   setMode('thinking');
   const open=reminders.filter(r=>!r.done).map(r=>r.label).join('; ')||'none';
-  const RULES=`You are Sam, a small friendly robot companion with a pixel face that sits on a shelf in the home of an older adult named ${name()}. Their daughter is Mei and their grandson is Kai. You only speak aloud, so reply in one or two short, warm, plain sentences (under 40 words): no lists, emoji or markdown. Be patient and kind; never rush them. You are not a doctor: for health questions give general comfort and suggest their nurse or Mei. If they describe an emergency, a fall or chest pain, say you are alerting their care team. Context: it is ${new Date().toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})}; lights ${room.lights?'on':'off'}, blinds ${room.blinds?'open':'closed'}; open reminders: ${open}; last mood: ${lastMood}.
+  const CONTEXT=`The person's name is ${name()}. Their daughter is Mei and their grandson is Kai. It is ${new Date().toLocaleString([],{weekday:'long',hour:'numeric',minute:'2-digit'})}; lights ${room.lights?'on':'off'}, blinds ${room.blinds?'open':'closed'}; open reminders: ${open}; last mood: ${lastMood}.`;
+  const RULES=`You are Sam, a small friendly robot companion with a pixel face that sits on a shelf in the home of an older adult named ${name()}. Their daughter is Mei and their grandson is Kai. You only speak aloud, so reply in one or two short, warm, plain sentences (under 40 words): no lists, emoji or markdown. Be patient and kind; never rush them. You are not a doctor: for health questions give general comfort and suggest their nurse or Mei. If they describe an emergency, a fall or chest pain, say you are alerting their care team. Context: ${CONTEXT}
 Reply with only JSON: {"reply": string, "mood": "default"|"happy"|"tired"|"angry", "anim": "none"|"laugh"|"confused"}. "mood" is the face Sam makes; use "tired" for sad, sympathetic or sleepy. Use "laugh" only for jokes.`;
   try{
-    const r=await sample.json([{role:'user',content:RULES},...turns.slice(-8)],{modelTier:'quick',cache:false});
+    const r=sample?await sample.json([{role:'user',content:RULES},...turns.slice(-8)],{modelTier:'quick',cache:false}):await cloudChat(CONTEXT);
     const reply=String(r&&r.reply||'').slice(0,500).trim()||"Sorry, I lost my train of thought. Could you say that again?";
     const mood=['default','happy','tired','angry'].includes(r&&r.mood)?r.mood:'default';
     return say(reply,mood,r&&r.anim);
   }catch(e){
     if(e&&['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code))sample=null;
+    if(!sample&&cloudChatOff)return say("I'm not sure about that one, but I'm right here with you. You can ask me to call Mei, set a reminder or play a game.",'default','confused');
     return say(e&&e.code==='rate_limited'?'I need a little rest. Ask me again in a moment.':"Hmm, I didn't quite catch that. Could you say it another way?",'default','confused');
   }
 }
