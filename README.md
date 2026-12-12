@@ -25,7 +25,24 @@ Open `index.html` in a browser. There is nothing to install or build.
 | Where it's opened | Voice in | Voice out | Open-ended answers |
 |---|---|---|---|
 | As a Claude artifact (Chrome or Claude desktop) | Claude dictation | Claude voice | Claude |
-| Plain browser (local file, GitHub Pages) | Type or tap suggestions | Browser speech synthesis | Built-in replies only |
+| Netlify with the functions set up | Browser speech recognition | Natural voice (OpenAI or ElevenLabs) | Claude API |
+| Any plain browser, no functions | Browser speech recognition | Browser speech synthesis | Built-in replies only |
+
+Speech recognition works in Chrome, Edge and Safari, over https (not from a `file://` page). Firefox can type or tap suggestions.
+
+### Netlify setup for the natural voice and Claude replies
+
+The two serverless functions in `netlify/functions/` keep your API keys on the server.
+
+1. In Netlify, use **Add new site > Import an existing project** and pick this GitHub repo. A drag-and-drop upload does not deploy functions.
+2. Under **Site configuration > Environment variables**, add:
+   - `ANTHROPIC_API_KEY`: for Claude replies to open-ended questions
+   - `OPENAI_API_KEY` **or** `ELEVENLABS_API_KEY`: for the natural voice (ElevenLabs is used if both are set)
+3. Redeploy.
+
+Optional settings: `ANTHROPIC_MODEL` (default `claude-haiku-5-5`), `OPENAI_TTS_VOICE` (default `coral`), `OPENAI_TTS_MODEL` (default `gpt-4o-mini-tts`), `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL`.
+
+Anyone who can open the site can make it call these APIs on your keys, so set a spending limit with each provider (or password-protect the site) before sharing the link.
 
 Calls, messages and alerts are simulated. The grey morning events in the feed are sample data.
 
