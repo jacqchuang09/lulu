@@ -716,6 +716,15 @@ body.k3 .stage.three-on .rail{bottom:auto;max-height:calc(100% - 130px)}
 /* one page: no view tabs, no status pill */
 header .nav,#status{display:none!important}
 body.k3 header{padding-block:14px 12px}
+
+.k3x,.k3card{display:none}
+body.k3 .stage.three-on .k3x{display:block;position:absolute;top:14px;right:14px;z-index:5;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;color:#17181b;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px -14px rgba(0,0,0,.35);cursor:pointer}
+body.k3 .stage.three-on .k3x[aria-pressed=true]{background:#1b1c1e;color:#fff}
+body.k3 .stage.three-on .k3card:not([hidden]){display:grid;gap:3px;position:absolute;top:62px;right:14px;z-index:5;width:min(300px,calc(100% - 28px));background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px -16px rgba(0,0,0,.35);color:#17181b;animation:bpop .3s cubic-bezier(.2,1.3,.4,1)}
+body.k3 .k3card small{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#a0412e}
+body.k3 .k3card b{font-size:17px}
+body.k3 .k3card p{margin:0;font-size:14px;line-height:1.4;color:#4a4643}
+@media(max-width:900px){body.k3 .stage.three-on .k3x{top:12px;right:12px;font-size:13px;padding:8px 13px}body.k3 .stage.three-on .k3card:not([hidden]){top:56px;right:12px}}
 </style>
 </head>
 <body>
@@ -729,6 +738,7 @@ body.k3 header{padding-block:14px 12px}
 
 <main id="mainView">
 <section class="stage" aria-label="Lulu">
+  <button class="k3x" id="k3x" aria-pressed="false">See inside Lulu</button><div class="k3card" id="k3card" hidden aria-live="polite"></div>
   <div class="scene3d" id="scene3d" aria-label="Lulu on a kitchen counter. Drag to look around, tap Lulu to say hi."></div>
   <div class="dcap" id="dcap" hidden aria-live="polite"><small id="dcapK"></small><span id="dcapT"></span><div class="dbar"><i id="dcapP"></i></div></div>
   <div class="robot" id="robot" title="Poke Lulu">
@@ -1450,7 +1460,7 @@ let tts=null,dict=null,sample=null,ttsOff=false,dictState='loading';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* Outside Claude: the browser's own speech recognition (Chrome, Edge, Safari over https) and speech synthesis */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const HINT_OK='Each turn: tap the mic (or press Space), speak, then pause. Lulu answers out loud.';
+const HINT_OK='Tap the mic (or press Space), speak, then pause. Tap Lulu to see inside her.';
 const cl=window.claude;
 if(cl&&cl.use){
   cl.use('tts').then(t=>{tts=t;if(t){t.onState(({state})=>{if(mode==='speaking')S.speaking=state==='speaking'||state==='starting'})}}).catch(()=>{});
@@ -1828,6 +1838,163 @@ $('#dMic').onclick=micToggle;
 $('#dForm').onsubmit=e=>{e.preventDefault();const v=$('#dIn').value.trim();if(!v)return;$('#dIn').value='';handle(v)};
 $('#dChips').innerHTML=CHIPS.slice(0,6).map(c=>`<button>${esc(c)}</button>`).join('');
 $('#dChips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textContent)};
+
+/* The soft pebble Lulu, built part by part (18 parts) so it can come apart and go back together */
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+function buildPebble(T){
+const root=new T.Group(),head=new T.Group();root.add(head);head.position.y=-.53;
+function obj(parent,geo,mat,x=0,y=0,z=0){let m=new T.Mesh(geo,mat);parent.add(m);m.position.set(x,y,z);return m}
+const lin=c=>new T.Color(c).convertSRGBToLinear(),std=(color,roughness=.56)=>new T.MeshStandardMaterial({color:lin(color),roughness,envMapIntensity:.5}),flat=color=>new T.MeshBasicMaterial({color:lin(color),toneMapped:false});
+function tex(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;let t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return [c.getContext('2d'),t]}
+const [kc,kt]=tex(512,256);kc.fillStyle='#d94030';kc.fillRect(0,0,512,256);
+for(let y=-8;y<268;y+=12)for(let x=0;x<512;x+=8){for(let i of [-1,1]){kc.beginPath();kc.moveTo(x+4,y+10);kc.quadraticCurveTo(x+4+i*4,y+5,x+4+i*2,y);kc.lineWidth=3.5;kc.strokeStyle=i==1?'#f97155':'#af3323';kc.stroke()}}
+kt.wrapS=kt.wrapT=T.RepeatWrapping;kt.repeat.set(3,1.32);let knit=std(0xffffff,.96);knit.map=kt;knit.bumpMap=kt;knit.bumpScale=.004;
+const red=std(0xef5139),lip=std(0x8b2c21),dk=std(0x231e21),smooth=std(0xe24830),PI=Math.PI;
+function power(a,b){return Math.sign(a)*Math.pow(Math.abs(a),b)}
+function width(y){return y>.57?1.15*Math.pow(Math.max(.000001,1-((y-.57)/.90)**2.18),1/2.18):y<-.96?.725+.425*Math.sqrt(Math.max(0,1-((y+.96)/.46)**2)):1.15}
+function depth(x,y){let w=width(y);return .79*w*Math.pow(Math.max(0,1-Math.pow(Math.abs(x)/w,2.65)),1/2.65)}
+function grid(n,m,fn){let g=new T.BufferGeometry(),pts=[],uv=[],idx=[];for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){let u=i/n,v=j/m;pts.push(...fn(u,v));uv.push(u,v);let k=j*(n+1)+i;if(i<n&&j<m)idx.push(k,k+1,k+n+1,k+1,k+n+2,k+n+1)}
+g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}
+function shell(a,b,par,mat,extra=0){return obj(par,grid(128,64,(u,v)=>{let y=a+(b-a)*v,w=width(y)+extra,t=(u-.5)*PI*2;return [w*power(Math.sin(t),.755),y-(par===head?-.53:0),w*.79*power(Math.cos(t),.755)]}),mat)}
+shell(-.53,1.47,head,red);shell(-.69,-.425,root,lip,-.036);let sleeve=shell(-1.42,-.64,root,knit,.004);
+function disc(p,y,r,h,m){let d=obj(p,new T.CylinderGeometry(r,r,h,100),m,0,y,0);d.scale.z=.79;return d}
+disc(root,-1.426,.753,.062,dk);disc(root,-1.407,.773,.028,lip);disc(head,2,.036,.002,red);disc(root,-.627,1.09,.027,lip);
+let [fc,ft]=tex(1024,680),[bc,bt]=tex(512,256);
+function rr(c,x,y,w,h,r,col){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function label(c,txt,x,y,font,col){c.font='bold '+font+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(txt,x,y)}
+function panel(p,w,h,y,off,t,rear=false){let g=grid(48,32,(u,v)=>{let x=(u-.5)*w,Y=y+(v-.5)*h;return [rear?-x:x,Y+(p===head?.53:0),(rear?-1:1)*(depth(x,Y)+off)]});return obj(p,g,new T.MeshBasicMaterial({map:t,alphaTest:.5}))}
+const face=panel(head,1.74,1.155,.338,.016,ft);
+rr(bc,0,0,512,256,128,'#fff8ed');label(bc,'Help',256,136,112,'#a72e21');
+const help=panel(root,.715,.357,-1.003,.045,bt);let [ec,et]=tex(512,256);rr(ec,0,0,512,256,128,'#9f2d20');panel(root,.765,.4,-1.014,.024,et);
+let led=obj(head,new T.TorusGeometry(.080,.016,16,60),flat(0x8ff0ff),0,.143,.925);
+obj(head,new T.TorusGeometry(.114,.006,12,48),flat(0xffb29c),0,.143,.916);
+let [rc,rt]=tex(512,384);let sw=panel(head,.72,.54,.24,.014,rt,true);
+function rear(){rc.clearRect(0,0,512,384);label(rc,'Lulu',256,62,100,'#fff1e1');rr(rc,95,155,322,125,65,'#752821');rr(rc,muted?110:281,166,120,102,55,'#fff3e7');label(rc,muted?'MIC OFF':'MIC ON',256,338,47,'#fff9ee');rt.needsUpdate=true}
+for(let i=-5;i<=5;i++)for(let j=-2;j<=2;j++){if(i*i+j*j*4>27)continue;let x=.069*i;let hole=obj(head,new T.SphereGeometry(.016,10,8),lip,x,1.41+j*.065,-depth(x,.88+j*.065));hole.scale.z=.62}
+let [pc,pt]=tex(400,180);rr(pc,0,0,400,180,90,'#ae392b');rr(pc,55,38,290,104,55,'#302425');rr(pc,103,82,194,17,8,'#dab1a0');panel(root,.35,.158,-1.12,.02,pt,true);
+let muted=false;
+rear();
+const groups=[],guide=new T.Group();
+function part(name,x,y,z){let g=new T.Group();root.add(g);g.name=name;g.userData.offset=[x,y,z];groups.push(g);return g}
+const rc0=[...root.children],hc=[...head.children];root.updateMatrixWorld(true);
+let shadows=[];
+let housing=part('01  Coral enclosure',0,1.34,0),screen=part('02  Face display',-.8,1.34,2.35),ring=part('03  Listening ring',-.8,.98,2.35),audio=part('04  Speaker',.95,1.52,-1.85),mic=part('05  Mic switch',.95,.56,-1.85),pcb=part('06  Control board',0,-.09,0),band=part('07  Knit sleeve',0,-1.12,0),key=part('08  Help button',-.85,-.95,2.1),sole=part('09  Weighted base',0,-1.85,0);
+hc.forEach(o=>(o===face?screen:o===sw?mic:o.geometry.type==='TorusGeometry'?ring:housing).attach(o));
+for(let o of rc0){if(o===head||shadows.includes(o))continue;let p=o===sleeve?band:o===help||o.material.map===et?key:o.material.map===pt?band:o.position.y< -1.3?sole:band;p.attach(o)}
+root.remove(head);root.name='Lulu_Soft_Pebble';
+function box(p,x,y,z,w,h,d,m){return obj(p,new T.BoxGeometry(w,h,d),m,x,y,z)}
+let metal=std(0xbdbab2,.31),black=std(0x24272d),gold=std(0xe9b465),green=std(0x166959),rubber=std(0x49474b);
+function roundPanel(p,w,h,r,z,y,d,mat,rearward=false){let shape=new T.Shape(),x=-w/2,b=-h/2;shape.moveTo(x+r,b);shape.lineTo(-x-r,b);shape.absarc(-x-r,b+r,r,-PI/2,0);shape.lineTo(-x,-b-r);shape.absarc(-x-r,-b-r,r,0,PI/2);shape.lineTo(x+r,-b);shape.absarc(x+r,-b-r,r,PI/2,PI);shape.lineTo(x,b+r);shape.absarc(x+r,b+r,r,PI,1.5*PI);
+let g=new T.ExtrudeGeometry(shape,{depth:d,bevelEnabled:false,curveSegments:20});let pos=g.attributes.position;
+for(let i=0;i<pos.count;i++){let X=pos.getX(i),Y=pos.getY(i)+y;pos.setXYZ(i,X,Y,(rearward?-1:1)*(depth(X,Y)+z+pos.getZ(i)-d))}
+if(rearward)mat.side=T.DoubleSide;g.computeVertexNormals();return obj(p,g,mat)}
+roundPanel(screen,1.74,1.155,.40,.012,.338,.087,black);
+roundPanel(key,.72,.356,.176,.042,-1.003,.072,std(0xfaf0df));
+roundPanel(mic,.454,.18,.089,.010,.193,.088,std(0x963524),true);
+box(mic,0,.193,-.798,.36,.15,.045,black);
+for(let x of [-.11,0,.11])box(mic,x,.193,-.746,.032,.049,.09,gold);
+for(let g of [band,housing])g.traverse(m=>{if(m.material)m.material.side=T.DoubleSide});
+let floor=disc(sole,-1.356,.815,.106,rubber);disc(sole,-1.30,.74,.03,metal);
+let board=box(pcb,0,-.32,0,1.48,.062,1.04,green);
+for(let i of [-1,1])for(let j of [-1,1]){let st=disc(pcb,-.33,.045,.095,gold);st.position.set(i*.65,-.325,j*.43)}
+for(let [x,z,w,d] of [[-.24,-.03,.48,.43],[.33,.20,.29,.23],[.42,-.2,.23,.27],[-.39,.33,.27,.1]]){box(pcb,x,-.25,z,w,.09,d,black);for(let j=0;j<6;j++)for(let dir of [-1,1])box(pcb,x+(j-2.5)*w/6,-.28,z+dir*(d/2+.02),.018,.016,.057,metal)}
+for(let i=0;i<18;i++)box(pcb,(i-8.5)*.055,-.237,-.425,.024,.132,.023,gold);
+box(pcb,0,-.268,.48,.29,.1,.17,metal);box(pcb,0,-.262,.572,.207,.049,.02,black);
+function speaker(r,z,d,m){let o=obj(audio,new T.CylinderGeometry(r,r,d,72),m,0,.54,z);o.rotation.x=PI/2}
+speaker(.445,-.47,.16,black);speaker(.414,-.374,.035,metal);speaker(.385,-.35,.025,rubber);speaker(.31,-.33,.024,black);
+obj(audio,new T.TorusGeometry(.348,.038,14,72),rubber,0,.54,-.32);
+obj(audio,new T.SphereGeometry(.151,40,24),rubber,0,.54,-.32).scale.z=.51;
+let holder=obj(ring,new T.CylinderGeometry(.117,.117,.052,48),lip,0,-.387,.886);holder.rotation.x=PI/2;
+const bezel=part('10  Display frame',0,0,0),array=part('11  Microphone array',0,0,0),wifi=part('12  Wi-Fi + Bluetooth',0,0,0),servo=part('13  Tilt servo',0,0,0),shaft=part('14  Pivot and yoke',0,0,0),chassis=part('15  Internal chassis',0,0,0),regulator=part('16  Power regulator',0,0,0),port=part('17  USB-C input',0,0,0),pad=part('18  Anti-slip pad',0,0,0);
+const steel=std(0x99a0a7,.34),teal=std(0x13464a),brass=std(0xdf9634),graphite=std(0x3d4049),ivory=std(0xffeccc);
+for(let o of [...band.children])if(o.material.map===pt)port.attach(o);
+for(let o of [...sole.children])if(o.position.y< -1.42)pad.attach(o);
+for(let o of [...screen.children])if(o!==face)bezel.attach(o);
+for(let o of pcb.children)o.position.y-=.55;
+function axis(p,x,y,z,r,len,mat){let o=obj(p,new T.CylinderGeometry(r,r,len,48),mat,x,y,z);o.rotation.z=PI/2;return o}
+function pins(g,x,y,z,n,step){for(let i=0;i<n;i++)box(g,x+i*step,y,z,.025,.022,.056,gold)}
+for(let s of [-1,1]){
+box(bezel,s*.61,.34,.555,.056,.76,.064,graphite);
+box(bezel,0,.338+s*.397,.55,1.29,.058,.062,graphite);
+box(chassis,s*.66,-.892,0,.047,.69,.23,steel);
+box(chassis,s*.66,-.55,0,.08,.18,.24,graphite);
+axis(chassis,s*.66,-.485,0,.124,.074,graphite);
+axis(chassis,s*.66,-.485,0,.086,.084,brass);
+box(shaft,s*.405,-.286,0,.056,.40,.145,steel);
+axis(shaft,s*.405,-.485,0,.095,.083,steel);
+box(chassis,s*.68,-1.235,0,.08,.067,1.08,steel);
+box(chassis,0,-1.235,s*.50,1.31,.067,.08,steel);
+}
+box(shaft,0,-.091,0,.84,.063,.15,steel);
+axis(shaft,0,-.485,0,.048,1.5,metal);
+box(servo,-.25,-.556,0,.30,.342,.29,teal);
+box(servo,-.393,-.542,0,.07,.34,.304,black);
+box(servo,-.274,-.557,.15,.18,.158,.012,brass);
+axis(servo,-.44,-.485,0,.12,.052,ivory);
+box(servo,-.248,-.71,0,.48,.04,.25,graphite);
+for(let s of [-1,1]){box(servo,-.26+s*.25,-.708,0,.04,.044,.12,steel)}
+box(array,0,1.21,.017,1.02,.055,.254,teal);
+for(let i=-1;i<=1;i++){let x=i*.388;box(array,x,1.264,0,.145,.062,.12,metal);let a=disc(array,1.299,.034,.01,black);a.position.x=x}
+pins(array,-.223,1.245,.116,8,.063);
+box(wifi,.142,-.747,-.102,.455,.038,.36,teal);
+box(wifi,.142,-.695,-.139,.368,.069,.216,metal);
+pins(wifi,-.055,-.718,.067,9,.048);
+for(let i=0;i<5;i++)box(wifi,.005+i*.06,-.724,.017,.027,.012,.065,gold);
+box(regulator,0,-1.078,-.03,.94,.044,.52,green);
+for(let x of [-.34,-.17]){let a=disc(regulator,-1,-.0+.068,.11,metal);a.position.set(x,-1,-.108)}
+box(regulator,.113,-1.014,.02,.243,.085,.221,black);
+box(regulator,.358,-1,.03,.109,.105,.27,brass);
+pins(regulator,-.41,-1.05,.21,11,.052);
+box(port,0,-1.12,-.66,.48,.048,.257,teal);
+box(port,0,-1.092,-.748,.28,.088,.154,steel);
+box(port,0,-1.092,-.826,.214,.055,.012,black);
+box(port,0,-1.092,-.836,.171,.016,.01,gold);
+disc(pad,-1.462,.722,.025,black);
+const descriptions=['Rounded shell','Matte face screen','Listening indicator','Voice and music','Audio privacy control','Runs the routine logic','Removable outer cover','Request assistance','Low center of gravity','Supports the face screen','Captures speech','Wireless connection','Drives the nod','Rotates the upper body','Supports the pivot','Distributes regulator','External regulator','Grip on the tabletop'];
+const targets=[[0,2.45,0],[-4.35,2.48,2.6],[-4.26,1.28,2.65],[2.45,2.64,-1.6],[4.34,1.32,-2.6],[0,-.26,0],[0,-1.98,0],[-3.75,-1.96,2.5],[0,-3.09,0],[-2.29,2.48,1.4],[4.38,2.58,-2.55],[2.78,-.26,-1.5],[-2.8,.92,1.8],[0,1.05,0],[2.73,.98,-1.8],[2.7,-1.45,-1.5],[4.28,-1.5,-2.65],[0,-3.94,0]];
+let moving=[0,1,2,3,4,9,10,13],pivot=-.485;
+root.updateMatrixWorld(true);
+groups.forEach((g,i)=>{
+let center=new T.Box3().setFromObject(g).getCenter(new T.Vector3()),[x,y,z]=targets[i],c=Math.cos(.71),s=Math.sin(.71),u=y*Math.cos(.33)+z*Math.sin(.33),v=z*Math.cos(.33)-y*Math.sin(.33);
+let end=new T.Vector3(c*x+s*v,u,-s*x+c*v);g.userData.offset=end.sub(center).toArray();g.userData.center=center.toArray();
+if(moving.includes(i)){g.position.y=pivot;g.children.forEach(o=>o.position.y-=pivot)}
+});
+function nod(a,y=0,z=0){for(let i of moving){groups[i].rotation.set(a,y,z)}}
+for(let g of groups){g.updateMatrixWorld(true);g.userData.bounds=[];g.traverse(o=>{if(!o.isMesh)return;o.material=o.material.clone();o.geometry.computeBoundingBox();let b=o.geometry.boundingBox;for(let i=0;i<8;i++){let a=new T.Vector3(...['x','y','z'].map((k,j)=>i&(1<<j)?b.max[k]:b.min[k])).applyMatrix4(o.matrixWorld);g.userData.bounds.push(a.toArray())}})}
+const info=[
+['Enclosure','The rounded upper shell protects the face and audio components. It moves as one piece when Lulu nods.','The display frame sits behind the front opening. The pivot carries the shell above the fixed base.','Check the seam for pinch points and rubbing through a full nod.'],
+['Interaction','The eyes and smile give Mary a visual cue when Lulu is listening or speaking.','A small screen would receive expressions from the control board. Its cable needs slack at the pivot.','Can Mary distinguish listening from resting across the room, even in daylight?'],
+['Interaction','The ring signals when Lulu is listening. A second cue on the display would make the state clear without relying on color.','The microphone controller should drive the light from the actual capture state.','Verify that the light goes out immediately when the microphone is muted.'],
+['Audio','Plays spoken hints, music and family recordings. A short familiar phrase can guide Mary through one step.','An amplifier would drive the speaker behind the rear grille. A gasket could limit shell vibration.','Check speech clarity with a TV playing and listen for rattles during movement.'],
+['Privacy','A physical switch would let Mary disable audio capture while keeping the Help button available.','The rear slider would disconnect the microphones electrically and signal the muted state to the display.','Verify no audio is captured after a restart with mute on. Can Mary reach the switch?'],
+['Computing','Tracks the current routine and selects an approved cue when Mary asks for help.','Connects to the display, audio system and controls. A local copy of the routine could keep saved prompts available offline.','Disconnect Wi-Fi mid-routine. Check that pause still works and failed requests are clearly reported.'],
+['Enclosure','The textured lower sleeve gives the base a soft finish and could be removed for washing.','It wraps around the fixed chassis with openings for Help and power. The top edge sits below the moving seam.','After washing, check for shrinkage, loose fabric and interference with the button.'],
+['Interaction','Mary can request a call without speaking. Lulu should distinguish a request from a confirmed response.','A tactile switch would signal the control board. The proposed long press pauses reminders.','Compare tap versus hold with a separate Pause button. Count unintended requests and missed pauses.'],
+['Stability','Low ballast helps Lulu stay upright when Mary presses Help or the upper shell nods.','A dense plate would fasten below the chassis, above the rubber pad.','Check tipping and sliding with an off-center button press or a tug on the power cable.'],
+['Enclosure','Holds the display in place so the visible eyes stay centered as Lulu moves.','A rigid frame behind the curved front window supports the display and attaches it to the upper shell.','Check screen alignment and clearance after repeated nods. Inspect for pressure marks and glare.'],
+['Audio','Multiple microphones would capture Mary’s voice from different positions around a table.','The small board beneath the top shell would need clear acoustic openings and a connection to the mute circuit.','Try soft speech at several distances with background noise and the servo running.'],
+['Connectivity','Wi-Fi would sync family-approved routines and route help requests. Bluetooth could support initial phone pairing.','The radio is integrated into the main board. Its antenna needs clearance from metal parts.','Test pairing, reconnection and delayed messages. Confirm that old alerts are not replayed.'],
+['Motion','A small motor turns the upper body forward and back for a brief acknowledgment. The animation shows about six degrees of tilt.','The servo housing stays fixed to the chassis. Its output drives the horizontal pivot through the yoke.','Measure torque, noise and current with the full head installed. Check that motion stops without binding.'],
+['Motion','The horizontal shaft defines the axis of the nod. The yoke carries the moving shell while the base stays still.','The shaft sits in two chassis supports. The servo rotates it, and the yoke transfers that rotation to the shell.','Check play, cable clearance and pinch gaps throughout the tilt range.'],
+['Structure','This inner frame carries the moving assembly and keeps its pivot aligned above the electronics.','The uprights support the shaft. The lower rails connect to the weighted base and provide mounting points.','Check that the frame stays square under load and that the electronics can be removed for service.'],
+['Power','Provides a shared 5 V supply for the board and peripherals.','It sits between the USB-C input and the electronics. Motor current spikes could interrupt the processor.','Measure heat and voltage during a nod with sound playing. Check for unexpected resets.'],
+['Power','The rear connector provides plug-in power so the device can remain in one familiar spot.','A chassis-mounted input board would route power to the regulator and keep cable strain off the main board.','Check connector fit, cable bend clearance and stability during repeated plug cycles.'],
+['Stability','A compliant pad under the weight helps Lulu grip the tabletop and damp vibration.','The pad follows the underside of the base. Its contact area and material determine grip.','Try glass, wood and laminate after cleaning. Check sliding and surface marks.']
+];
+
+let guides=[[0,9],[9,1],[0,3],[3,10],[10,4],[1,2],[13,12],[13,14],[0,13],[13,5],[5,11],[5,6],[6,7],[6,15],[15,16],[6,8],[8,17]].map(([a,b])=>{
+  let line=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineDashedMaterial({color:0x927465,dashSize:.065,gapSize:.055,transparent:true,opacity:.54}));line.frustumCulled=false;guide.add(line);return {line,a,b}});
+root.add(guide);
+function layout(e){groups.forEach((g,i)=>{g.position.fromArray(g.userData.offset).multiplyScalar(e);if(moving.includes(i))g.position.y+=pivot});guide.visible=e>.04;
+  for(let {line,a,b} of guides){let p=line.geometry.attributes.position;[a,b].forEach((i,j)=>{let d=groups[i].userData,v=new T.Vector3().fromArray(d.offset).multiplyScalar(e).add(new T.Vector3().fromArray(d.center));p.setXYZ(j,v.x,v.y,v.z)});p.needsUpdate=true;line.computeLineDistances()}}
+layout(0);
+root.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material&&o.material.isMeshBasicMaterial);o.receiveShadow=true}});
+face.material.toneMapped=false;
+function paintFace(src){fc.clearRect(0,0,1024,680);rr(fc,0,0,1024,680,248,'#262226');rr(fc,15,16,994,648,235,'#393638');let bg=fc.createLinearGradient(0,0,280,650);bg.addColorStop(0,'#2c2c31');bg.addColorStop(.56,'#121419');bg.addColorStop(1,'#0b0c10');rr(fc,24,25,976,630,225,bg);
+  fc.save();fc.beginPath();fc.roundRect(24,25,976,630,225);fc.clip();fc.imageSmoothingEnabled=false;fc.globalCompositeOperation='screen';fc.drawImage(src,96,130,832,416);fc.restore();ft.needsUpdate=true}
+function focusPart(i){groups.forEach((g,j)=>g.traverse(o=>{if(!o.material)return;const low=i>=0&&i!==j;o.material.transparent=low||!!o.material.userData.wasT;o.material.opacity=low?.12:1;o.material.depthWrite=!low;o.material.needsUpdate=true}))}
+const helpMeshes=[help];root.traverse(o=>{if(o.material&&o.material.map===et)helpMeshes.push(o)});
+return {root,groups,moving,pivot,layout,nod,led,paintFace,focusPart,helpMeshes,info,descriptions}}
 /* ---------- 3D kitchen: Lulu as a soft pebble on the counter ---------- */
 const K3=(()=>{
   const host=$('#scene3d');if(!window.THREE||!host||/no3d/.test(location.search))return null;
@@ -1896,6 +2063,7 @@ const K3=(()=>{
   const glow=new T.PointLight('#fff4e3',.45,34);glow.position.set(5,11,-2);scene.add(glow);
 
   /* props: herbs, rosemary on the sill, lemons, a watering can, a mug */
+  const p0=scene.children.length;
   const lathe=(pts,seg=48)=>new T.LatheGeometry(pts.map(([x,y])=>new T.Vector2(x,y)),seg);
   const terra=M({color:'#c46f47',roughness:.88});
   const leaves=(n,cx,cy,cz,rad,hgt,geo,cols,sc)=>{const im=new T.InstancedMesh(geo,M({roughness:.7}),n),o=new T.Object3D(),c=new T.Color();
@@ -1917,31 +2085,17 @@ const K3=(()=>{
   add(lathe([[0,0],[.42,0],[.46,.04],[.46,1.05],[.42,1.05],[.42,.1],[0,.1]],40),M({color:'#f5f3ee',roughness:.35}),2.4,0,1.6);
   add(new T.TorusGeometry(.26,.06,10,24),M({color:'#f5f3ee',roughness:.35}),2.88,.55,1.6);
 
-  /* Lulu: soft pebble, smooth upper shell, knit sleeve, live pixel face */
-  const RAD=.95,SEAM=.55,TOP=1.3,FACEY=1.2,FH=.64,FW=1.3;
-  const lulu=new T.Group();lulu.position.set(-.5,0,.9);lulu.rotation.y=.22;lulu.scale.set(1,1,.86);scene.add(lulu);
-  const shellM=M({color:cfg.body,roughness:.55,envMapIntensity:.55});
-  const sleeveM=M({color:cfg.body,map:knit,bumpMap:knit,bumpScale:.035,roughness:.96,envMapIntensity:.2});
-  const basePts=[[0,0]];for(let i=0;i<=8;i++){const a=-Math.PI/2+i/8*Math.PI/2;basePts.push([RAD-.12+.12*Math.cos(a),.12+.12*Math.sin(a)])}basePts.push([RAD,SEAM-.01],[0,SEAM-.01]);
-  const base=add(lathe(basePts,72),sleeveM,0,0,0,lulu);
-  const head=new T.Group();head.position.y=SEAM;lulu.add(head);
-  const hp=[[0,0],[RAD-.03,0],[RAD,.03],[RAD,TOP-SEAM]];for(let i=1;i<=20;i++){const a=i/20*Math.PI/2;hp.push([RAD*Math.cos(a),TOP-SEAM+.8*Math.sin(a)])}
-  const shell=add(lathe(hp,72),shellM,0,0,0,head);
-  add(new T.TorusGeometry(RAD+.004,.014,8,96),M({color:'#2a1a17',roughness:.8}),0,SEAM,0,lulu).rotation.x=Math.PI/2;
-  const mask=ctex(256,128,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#fff';rrp(g,3,3,w-6,h-6,40);g.fill()},0,1);
-  const seg=(r,h,w)=>new T.CylinderGeometry(r,r,h,48,1,true,-w/r/2,w/r);
-  const bezel=add(seg(RAD+.006,FH+.16,FW+.2),M({color:'#14161a',roughness:.5,alphaMap:mask,alphaTest:.5}),0,FACEY-SEAM,0,head,false);
-  const faceTex=new T.CanvasTexture(cv);faceTex.magFilter=T.NearestFilter;faceTex.minFilter=T.LinearFilter;faceTex.encoding=T.sRGBEncoding;
-  const face=add(seg(RAD+.012,FH,FW),new T.MeshBasicMaterial({map:faceTex,alphaMap:mask,alphaTest:.5,toneMapped:false}),0,FACEY-SEAM,0,head,false);
-  const ringM=new T.MeshBasicMaterial({color:'#8ff0ff',toneMapped:false});
-  add(new T.CircleGeometry(.13,32),M({color:'#14161a',roughness:.5}),0,.735-SEAM,RAD+.004,head,false);
-  const ring=add(new T.TorusGeometry(.1,.02,12,48),ringM,0,.735-SEAM,RAD+.01,head,false);
-  /* Help pill on the sleeve */
-  const hs=new T.Shape();{const w=.54,h=.22,r=.11;hs.moveTo(-w/2+r,-h/2);hs.lineTo(w/2-r,-h/2);hs.absarc(w/2-r,0,r,-Math.PI/2,Math.PI/2);hs.lineTo(-w/2+r,h/2);hs.absarc(-w/2+r,0,r,Math.PI/2,Math.PI*1.5)}
-  const helpB=add(new T.ExtrudeGeometry(hs,{depth:.06,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:3,curveSegments:16}),M({color:'#fbfaf7',roughness:.5}),0,.27,RAD-.05,lulu);
-  const lbl=new T.Mesh(new T.PlaneGeometry(.46,.18),new T.MeshBasicMaterial({transparent:true,toneMapped:false,map:ctex(256,100,(g,w,h)=>{g.fillStyle='#c0392b';g.font='600 62px Fredoka, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Help',w/2,h/2+4)})}));
-  lbl.position.set(0,.27,RAD+.03);lulu.add(lbl);
-  const pokeables=[shell,face,bezel,base],helpables=[helpB,lbl];
+  const props=scene.children.slice(p0);
+  /* Lulu: the soft pebble model (18 parts); tap her to see inside */
+  const RAD=.88,FACEY=1.3,TOP=1.3,SC=.72,YAW0=.22,YAWX=-.63,LIFT=2.62;
+  const lulu=new T.Group();lulu.position.set(-.5,0,.9);lulu.rotation.y=YAW0;scene.add(lulu);
+  const PB=buildPebble(T),mdl=new T.Group();mdl.add(PB.root);mdl.scale.setScalar(SC);mdl.position.y=1.476*SC;lulu.add(mdl);
+  let ex=0,exT=0,sel=-1;const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  const xb=$('#k3x'),card=$('#k3card');
+  function showCard(i){sel=i;PB.focusPart(i);if(i<0){card.hidden=true;return}const [kind,role]=PB.info[i];
+    card.innerHTML=`<small>${String(i+1).padStart(2,'0')} / 18 · ${esc(kind)}</small><b>${esc(PB.groups[i].name.slice(4).trim())}</b><p>${esc(PB.descriptions[i])}. ${esc(role)}</p>`;card.hidden=false}
+  function setApart(on){exT=on?1:0;if(!on)showCard(-1);xb.textContent=on?'Put Lulu back together':'See inside Lulu';xb.setAttribute('aria-pressed',on)}
+  xb.onclick=()=>setApart(exT<.5);
 
   /* camera: drag to look around, scroll to zoom, double-click to reset */
   const tgt=new T.Vector3(-1.5,1.7,-.4),V={yaw:.08,pitch:.13,dist:16.5},home={...V};let px=0,py=0,drag=null,moved=0;const rest={...V};
@@ -1950,13 +2104,16 @@ const K3=(()=>{
   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();px=(e.clientX-r.left)/r.width*2-1;py=(e.clientY-r.top)/r.height*2-1;
     if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));V.yaw=Math.max(-.75,Math.min(.75,drag.yaw-dx*.005));V.pitch=Math.max(.06,Math.min(.62,drag.pitch+dy*.004))}
     else{const hit=pick(e);el.style.cursor=hit?'pointer':'grab'}});
-  el.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was){rest.yaw=V.yaw;rest.pitch=V.pitch}if(was&&moved<6){const hit=pick(e);if(hit==='help')handle('Can you help me?');else if(hit==='poke')robot.onclick()}});
+  el.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was){rest.yaw=V.yaw;rest.pitch=V.pitch}if(was&&moved<6){const hit=pick(e);
+    if(exT>.5){if(hit&&hit.part>=0)showCard(hit.part===sel?-1:hit.part);else setApart(false)}
+    else if(hit&&hit.help)handle('Can you help me?');else if(hit)setApart(true)}});
   el.addEventListener('pointercancel',()=>{drag=null});
   el.addEventListener('wheel',e=>{e.preventDefault();V.dist=Math.max(9,Math.min(22,V.dist+e.deltaY*.01))},{passive:false});
   el.addEventListener('dblclick',()=>{Object.assign(V,home);Object.assign(rest,home)});
   const ray=new T.Raycaster(),mv=new T.Vector2();
   function pick(e){const r=el.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
-    if(ray.intersectObjects(helpables).length)return 'help';return ray.intersectObjects(pokeables).length?'poke':null}
+    const h=ray.intersectObject(PB.root,true).find(x=>x.object.isMesh);if(!h)return null;
+    let o=h.object;while(o&&!PB.groups.includes(o))o=o.parent;return {help:PB.helpMeshes.includes(h.object),part:PB.groups.indexOf(o)}}
 
   /* speech bubbles follow Lulu */
   const sB=$('#samB'),yB=$('#youB'),rail=$('#rail'),pv=new T.Vector3();
@@ -1984,8 +2141,8 @@ const K3=(()=>{
   let lastR=0;
   function tick(now){requestAnimationFrame(tick);
     if(!(view==='home'||view==='face')||document.hidden||now-lastR<28)return;lastR=now;
-    const t=now/1000;faceTex.needsUpdate=true;
-    if(cfg.body!==lastBody){lastBody=cfg.body;shellM.color.set(cfg.body).convertSRGBToLinear();sleeveM.color.set(cfg.body).convertSRGBToLinear().multiplyScalar(.8)}
+    const t=now/1000,dt=Math.min(.1,(now-(tick.p||now))/1000);tick.p=now;PB.paintFace(cv);
+    if(ex!==exT){ex+=Math.sign(exT-ex)*Math.min(Math.abs(exT-ex),dt*1.1);PB.layout(ex);const k=ease(ex);lulu.rotation.y=YAW0+(YAWX-YAW0)*k;mdl.position.y=(1.476+LIFT*k)*SC;props.forEach(o=>o.visible=ex<.15)}
     const sp=mode==='speaking',li=mode==='listening',th=mode==='thinking',pz=typeof isPaused==='function'&&isPaused();
     let tx=0,tz=0,ty=0;
     if(sp)tx=.035+.045*Math.sin(t*5.4);
@@ -1994,12 +2151,12 @@ const K3=(()=>{
     if(pz)tx=.07;
     if(now<S.laugh)ty=.09*Math.sin(t*38);
     if(now<S.conf)tz=.09*Math.sin(t*22);
-    rx+=(tx-rx)*.12;rz+=(tz-rz)*.12;ry+=(ty-ry)*.3;head.rotation.set(rx,ry,rz);head.position.y=SEAM+.006*Math.sin(t*1.7);
+    rx+=(tx-rx)*.12;rz+=(tz-rz)*.12;ry+=(ty-ry)*.3;PB.nod(rx*1.4,ry,rz);
     if(pz)tmp.copy(off);else if(li)tmp.copy(ice).multiplyScalar(.85+.15*Math.sin(t*6));else if(th)tmp.copy(amber).multiplyScalar(.6+.4*Math.sin(t*5));else if(sp)tmp.copy(ice).multiplyScalar(.75);else tmp.copy(ice).multiplyScalar(.28+.08*Math.sin(t*1.5));
-    ringM.color.copy(tmp);
+    PB.led.material.color.copy(tmp);
     if(!drag){V.yaw+=((rest.yaw+px*.05)-V.yaw)*.03;V.pitch+=((rest.pitch-py*.025)-V.pitch)*.03}
-    const cp=Math.cos(V.pitch);cam.position.set(tgt.x+V.dist*Math.sin(V.yaw)*cp,tgt.y+V.dist*Math.sin(V.pitch),tgt.z+V.dist*Math.cos(V.yaw)*cp);cam.lookAt(tgt);
-    R.render(scene,cam);bubbles(W0,H0)}
+    const k=ease(ex),dd=V.dist*(1-.02*k),ty2=tgt.y+.9*k,tx2=tgt.x-1.25*k,cp=Math.cos(V.pitch);cam.position.set(tx2+dd*Math.sin(V.yaw)*cp,ty2+dd*Math.sin(V.pitch),tgt.z+dd*Math.cos(V.yaw)*cp);cam.lookAt(tx2,ty2,tgt.z);
+    R.render(scene,cam);bubbles(W0,H0);sB.style.visibility=yB.style.visibility=ex>.05?'hidden':''}
   requestAnimationFrame(tick);
   return {fit};
 })();
