@@ -594,7 +594,7 @@ button.person2{cursor:pointer}
 main:not(.face) .side{width:432px;padding:20px;border-radius:28px;background:radial-gradient(90% 60% at 0% 0%,rgba(255,255,255,.22),transparent 60%),linear-gradient(150deg,#f05a6a 0%,#d8608f 35%,#8f86d8 70%,#5aa9f0 100%)}
 @media(max-width:900px){main:not(.face) .side{width:100%;padding:16px}}
 .phone{background:linear-gradient(140deg,#e7e8eb,#9a9ca2 30%,#f1f2f4 55%,#7e8086 80%,#d5d6da);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),0 40px 70px -30px rgba(40,10,60,.55)}
-.phone .scr{box-shadow:0 0 0 3px #0b0b0c;--brand:#e5483a;--brand-soft:#fdeceb}
+.phone .scr{overflow:clip;box-shadow:0 0 0 3px #0b0b0c;--brand:#e5483a;--brand-soft:#fdeceb}
 .scr .wash{position:absolute;inset:0 0 auto 0;height:300px;pointer-events:none;transition:background .4s;background:radial-gradient(120% 90% at 0% 0%,#ffb9ae 0%,rgba(255,185,174,0) 60%),radial-gradient(110% 80% at 100% 0%,#b8efff 0%,rgba(184,239,255,0) 60%)}
 .scr .wash[data-t=routines]{background:radial-gradient(120% 90% at 0% 0%,#bdeccf 0%,rgba(189,236,207,0) 60%),radial-gradient(110% 80% at 100% 0%,#c6dcff 0%,rgba(198,220,255,0) 60%)}
 .scr .wash[data-t=family]{background:radial-gradient(120% 90% at 0% 0%,#ffc4d6 0%,rgba(255,196,214,0) 60%),radial-gradient(110% 80% at 100% 0%,#ffe7a8 0%,rgba(255,231,168,0) 60%)}
@@ -1074,9 +1074,9 @@ function vInsights(){
     const nx=tr.find(r=>!r.today&&r.time>nowHM()),sd=days[wkSel];
     h+=`<div class="card"><div class="tdy"><div><small>Routines today</small><b>${td.done} of ${td.tot} done</b><small>Next</small><b style="font-size:14px;margin:0">${nx?`${esc(nx.name)} · ${t12(nx.time)}`:'Nothing else today'}</b></div>${segRing([[lv[0],LV[0].c],[lv[1],LV[1].c],[lv[2],LV[2].c],[lv[3],LV[3].c],[Math.max(0,td.tot-td.done),'#ececf0']],`${td.done}/${td.tot}`,92)}</div>
       <div class="lvlleg">${LV.map((l,i)=>`<span><i style="background:${l.c}"></i>${l.n}<b>${lv[i]}</b></span>`).join('')}</div>
-      <div class="wkh">This week<small>Color shows the most help Lulu gave that day. Tap a day.</small></div>
+      <div data-t="week" style="display:grid;gap:8px"><div class="wkh">This week<small>Color shows the most help Lulu gave that day. Tap a day.</small></div>
       <div class="wk7">${days.map((d,i)=>{const dt=dayAgo(d.ago);return `<button data-a="wk" data-i="${i}" aria-pressed="${i===wkSel}" aria-label="${dayName(d.ago)}"><small>${dt.toLocaleDateString([],{weekday:'narrow'})}</small><b style="background:${d.lv<0?'#c7c7cc':LV[d.lv].c}">${dt.getDate()}</b><span>${d.done}/${d.tot}</span></button>`}).join('')}</div>
-      <div class="hl"><div class="hlh">${d2(sd)}<span>${sd.done} of ${sd.tot}${sd.today?' so far':''}</span></div>${sd.hl.length?sd.hl.map(([k,w,f])=>`<div class="hlr"><i style="${HLC[k][1]?'background':'border-color'}:${HLC[k][0]}"></i><span>${esc(w)}</span><b>${esc(f)}</b></div>`).join(''):`<div class="hlr quiet"><i style="background:var(--l0)"></i><span>A normal day. Everything with a reminder or hint.</span></div>`}</div></div>
+      <div class="hl"><div class="hlh">${d2(sd)}<span>${sd.done} of ${sd.tot}${sd.today?' so far':''}</span></div>${sd.hl.length?sd.hl.map(([k,w,f])=>`<div class="hlr"><i style="${HLC[k][1]?'background':'border-color'}:${HLC[k][0]}"></i><span>${esc(w)}</span><b>${esc(f)}</b></div>`).join(''):`<div class="hlr quiet"><i style="background:var(--l0)"></i><span>A normal day. Everything with a reminder or hint.</span></div>`}</div></div></div>
     <div class="card">${chdr('chat',`In ${esc(P())}'s words`,'var(--l1)')}${store.settings.privacy?`<p>Privacy mode is on, so Lulu shares that ${esc(P())} talked, not what she said.</p>`:`<div class="lrs">${store.words.slice(0,4).map(([l,q,tm])=>`<div class="lr ln2"><span><b>${esc(l)}</b><small class="quote">"${esc(q)}"</small></span><span class="st2 mut">${esc(tm)}</span></div>`).join('')}</div>`}<p class="fine">Lulu shares what ${esc(P())} says, not a mood score.</p></div>
     <div class="card">${chdr('chat','Repeated questions','var(--l1)')}<h3>Questions Lulu answered for you</h3><p>"When is ${esc(CG())} visiting?" was asked ${store.repeatsWeek+store.repeats} times this week (${store.repeats} today). Lulu gave the same calm answer each time.</p></div>`;
   }
@@ -1143,11 +1143,19 @@ const TOUR=()=>[
  {t:'Welcome to Lulu',b:`Lulu helps ${P()} through her day. This app shows how it's going, lets you shape her routines and keeps the family close. Here's a 1-minute tour.`},
  {tab:'today',s:'[data-t=lulu]',k:'Today',t:`${P()}'s Lulu`,b:`See that Lulu is on and ${P()} is home. When she asks for help, it shows up right under this.`},
  {tab:'today',s:'[data-t=day]',k:'Today',t:`${P()}'s day`,b:'Each routine and how she responded. Start one on Lulu from here, or tap it to edit.'},
- {tab:'routines',edit:'plants',s:'[data-t=level]',k:'Routines',t:'Choose how much help',b:`Pick what Lulu does first, from a simple reminder to step-by-step. It only steps up when ${P()} asks.`},
- {tab:'routines',edit:'plants',s:'[data-t=where]',k:'Routines',t:'Tell Lulu where things are',b:`When ${P()} asks "where is it?", Lulu tells her out loud.`},
- {tab:'family',s:'.lib',k:'Family',t:'Share memories',b:`Share photos and voice messages. Lulu tells ${P()} who sent them and reads the message aloud.`},
- {tab:'family',s:'[data-t=people]',k:'Family',t:'Invite the family',b:`Choose what each person can see. ${P()} can take access back at any time.`},
- {tab:'insights',s:'[data-t=gauge]',k:'Insights',t:'See the week',b:`How much help ${P()} needed compared to her usual. It's about how she uses Lulu, not a clinical score.`},
+ {tab:'routines',edit:'plants',s:'[data-t=level]',k:'Routines',t:'Choose how much help',b:`Pick what Lulu does first. Here Guided is picked, so Lulu walks ${P()} through it one step at a time. It only steps up when she asks.`,
+  act:async h=>{await h.scrollTo(h.topOf(h.q('[data-t=level]')));await h.tap('[data-a=lv][data-i="2"]');await h.wait(800)}},
+ {tab:'routines',edit:'plants',s:'[data-t=where]',k:'Routines',t:'Tell Lulu where things are',b:`Here the watering can is by the kitchen window. When ${P()} asks "where is it?", Lulu tells her out loud.`,
+  act:async h=>{await h.scrollTo(h.topOf(h.q('[data-t=where]'))-40);await h.tap('[data-a=pick][data-k=where]');await h.wait(800);await h.tap($('#sheet2 [data-a=sopt][data-i="1"]'));await h.wait(700)}},
+ {tab:'family',s:'.lib',k:'Family',t:'Share memories',b:`Share photos and voice messages. Lulu tells ${P()} who sent them and reads the message aloud.`,
+  act:async h=>{await h.tap('.lib .mem');await h.wait(1600);closeSheet();await h.wait(500)}},
+ {tab:'family',s:'[data-t=people]',k:'Family',t:'Invite the family',b:`Invite someone and choose what they can see, like visit times only. ${P()} can take access back at any time.`,
+  act:async h=>{await h.scrollTo(h.topOf(h.q('[data-t=people]')));await h.tap('[data-a=invite]');await h.wait(600);const inp=$('#invName');if(inp)for(const c of 'Aunt Linda'){inp.value+=c;await h.wait(70)}
+    await h.wait(300);await h.tap($('#sheet2 [data-a=invrole][data-v=Visits]'));await h.wait(900);await h.tap($('#sheet2 [data-a=sclose]'));await h.wait(500)}},
+ {tab:'insights',s:'[data-t=gauge]',k:'Insights',t:'See the week',b:`How much help ${P()} needed compared to her usual. It's about how she uses Lulu, not a clinical score.`,
+  act:async h=>{if(insView!=='independence'){await h.scrollTo(0);await h.tap('[data-a=iv][data-v=independence]');await h.wait(500)}}},
+ {tab:'insights',s:'[data-t=week]',k:'Insights',t:'Tap any day',b:'See what happened that day: skipped routines, step-by-step help and calls.',
+  act:async h=>{await h.tap('[data-a=iv][data-v=routines]');await h.wait(600);await h.scrollTo(h.topOf(h.q('[data-t=week]')));await h.tap('[data-a=wk][data-i="4"]');await h.wait(800)}},
  {tab:'profile',s:'[data-t=help]',k:'Anytime',t:'Need a refresher?',b:'Profile, then App walkthrough, replays this tour.'}];
 /* the tour moves through the app like a person would: taps the tab, scrolls, taps the row, then explains */
 let tourRun=0;
@@ -1161,7 +1169,8 @@ function startTour(){const T=$('#tourEl'),hole=T.querySelector('.hole'),tc=T.que
   const scrollTo=top=>new Promise(res=>{top=Math.max(0,Math.min(top,sc.scrollHeight-sc.clientHeight));const a=sc.scrollTop,d=top-a;if(Math.abs(d)<4)return res();
     const dur=Math.min(1100,350+Math.abs(d)*.7),t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;sc.scrollTop=a+d*e;p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
   const topOf=el=>sc.scrollTop+(el.getBoundingClientRect().top-sc.getBoundingClientRect().top)/K()-12;
-  const end=()=>{tourRun++;T.classList.remove('on','moving');tap.classList.remove('on');editId=null;D=null;dDirty=false;isNew=false;appTab='today';sub=null;renderApp();sc.scrollTop=0;try{localStorage.setItem('hl-tour','seen')}catch(e){}};
+  const H={wait,scrollTo,topOf,q:sel=>sc.querySelector(sel),tap:async t=>{const el=typeof t==='string'?sc.querySelector(t):t;if(!el)return;await tapAt(el);el.click()}};
+  const end=()=>{tourRun++;closeSheet();wkSel=6;insView='independence';T.classList.remove('on','moving');tap.classList.remove('on');editId=null;D=null;dDirty=false;isNew=false;appTab='today';sub=null;renderApp();sc.scrollTop=0;try{localStorage.setItem('hl-tour','seen')}catch(e){}};
   const card=st=>{tc.innerHTML=`${i?'':`<div class="mini">${miniFace()}</div>`}<small>${st.k||'Lulu'}</small><h5>${esc(st.t)}</h5><p>${esc(st.b)}</p>
       <div class="tb"><span class="dots">${steps.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span>${i<steps.length-1?'<button class="sk">Skip</button>':''}${i?'<button class="bk">Back</button>':''}<button class="nx">${i===0?'Start':i===steps.length-1?'Done':'Next'}</button></div>`};
   const place=tg=>{const W=scr.offsetWidth,H=scr.offsetHeight,ch=tc.offsetHeight;
@@ -1171,11 +1180,12 @@ function startTour(){const T=$('#tourEl'),hole=T.querySelector('.hole'),tc=T.que
     if(top<minT){h-=minT-top;top=minT}if(top+h>maxB)h=maxB-top;h=Math.min(h,H*.5);
     hole.classList.remove('none');Object.assign(hole.style,{left:left+'px',top:top+'px',width:w+'px',height:Math.max(36,h)+'px'});
     tc.style.top=Math.round(top+h+14+ch>H-30?Math.max(56,top-ch-14):top+h+14)+'px'};
-  const show=async()=>{const run=++tourRun,st=steps[i],ok=()=>run===tourRun;
+  const show=async()=>{const run=++tourRun,st=steps[i],ok=()=>run===tourRun;scr.scrollTop=0;
     T.classList.add('moving');await wait(250);if(!ok())return;
     if(st.tab){
       if(appTab!==st.tab||sub||(editId&&!st.edit)){await tapAt($(`#tabbar [data-tab=${st.tab}]`));if(!ok())return;goTo({tab:st.tab});await wait(450);if(!ok())return}
       if(st.edit&&editId!==st.edit){const row=sc.querySelector(`[data-a=edit][data-id="${st.edit}"]`);if(row){await scrollTo(topOf(row)-120);if(!ok())return;await tapAt(row);if(!ok())return}goTo(st);await wait(450);if(!ok())return}}
+    if(st.act){await st.act(H);if(!ok())return;await wait(200)}
     const tg=st.s?sc.querySelector(st.s):null;
     if(tg){await scrollTo(topOf(tg));if(!ok())return;await wait(150)}
     card(st);place(tg);T.classList.remove('moving')};
