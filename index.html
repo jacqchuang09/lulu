@@ -668,7 +668,8 @@ body.k3 .stage.three-on .convo .sam small{color:#c0392b}
 body.k3 .stage.three-on .convo .you{background:#1b1c1e;color:#fff;border-bottom-right-radius:6px}
 body.k3 .stage.three-on .convo .you small{color:#8ff0ff}
 body.k3 .stage.three-on .convo .you.prov span{color:#c9cdd3}
-body.k3 .convo .bub.pop{animation:bpop .32s cubic-bezier(.2,1.4,.4,1)}
+body.k3 .convo .bub.pop{animation:bpop .3s cubic-bezier(.2,1.3,.4,1)}
+.mini-btn.ask{background:#fff4e0;color:#9a5600}
 @keyframes bpop{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
 /* talk bar along the bottom of the kitchen */
 body.k3 .stage.three-on .talkbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(620px,calc(100% - 32px));z-index:4;display:grid;gap:6px}
@@ -1014,7 +1015,7 @@ function gauge(v,base){const cx=150,cy=150,r=110,a0=Math.PI*1.15,a1=-Math.PI*.15
   <path d="M${x0} ${y0}A${r} ${r} 0 ${large} 1 ${xv} ${yv}" fill="none" stroke="url(#gg2)" stroke-width="26" stroke-linecap="round"/>
   <path d="M${tx} ${ty}L${lx} ${ly}L${rx} ${ry}z" fill="#3a3a3c" stroke="#3a3a3c" stroke-width="2" stroke-linejoin="round"/>
   <text x="150" y="150" text-anchor="middle" font-size="72" font-weight="700" fill="#1c1c1e" letter-spacing="-3">${pct(v)}<tspan font-size="34" dx="2" fill="#8a8a8e">%</tspan></text>
-  <text x="150" y="180" text-anchor="middle" font-size="14" font-weight="600" fill="#8a8a8e">done with a reminder or hint</text></svg>`}
+  <text x="150" y="180" text-anchor="middle" font-size="16" font-weight="600" fill="#8a8a8e">Independence</text></svg>`}
 function bars(vals,color){const W=320,H=64,bw=W/vals.length,m=Math.max(1,...vals),hi=vals.length-1;return `<svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto;display:block" aria-hidden="true">${vals.map((v,i)=>`<rect x="${i*bw+3}" y="${H-v/m*H}" width="${bw-6}" height="${Math.max(3,v/m*H)}" rx="3" fill="${color}" opacity="${i===hi?1:.45}"/>`).join('')}<line x1="0" x2="${W}" y1="${H+2}" y2="${H+2}" stroke="#d8d8dc"/><text x="0" y="${H+16}" font-size="11" fill="#8a8a8e">2 WEEKS AGO</text><text x="${W}" y="${H+16}" font-size="11" fill="#8a8a8e" text-anchor="end">TODAY</text></svg>`}
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.2 2.5 12.9 2.5 8.6 2.5 5.7 4.7 3.5 7.5 3.5c1.8 0 3.4.9 4.5 2.4 1.1-1.5 2.7-2.4 4.5-2.4 2.8 0 5 2.2 5 5.1 0 4.3-3.5 7.6-9.5 11.9z" fill="#e5483a"/></svg>';
 const HLC={skip:['#aeaeb2',0],guided:['var(--l2)',1],call:['#e5483a',1],help:['#d70015',1],up:['#0a72e0',0]};
@@ -1046,7 +1047,7 @@ let appTab='today',editId=null,appDirty=false,sub=null;
 const ICON={family:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.8 1.2 5.5 4.4"/>',today:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',routines:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',insights:'<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
 const TABS=[['today','Today'],['routines','Routines'],['family','Family'],['insights','Insights'],['profile','Profile']];
 const miniFace=()=>`<svg viewBox="0 0 42 24"><rect width="42" height="24" rx="5" fill="#0a0b0e"/><rect x="9" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><rect x="24" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><path d="M17 17q4 3 8 0" stroke="${esc(cfg.eye)}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
-function statusOf(r){const T=r.today;if(T){if(T.done)return {txt:`Done · ${LV[T.max].n}`,c:LV[T.max].c};if(T.help)return {txt:'Asked for help',c:'var(--l3)'};if(T.postponed)return {txt:'Postponed',c:'#a5a8ae'};return {txt:'In progress',c:'#56c3d6'}}return r.time<=nowHM()?{txt:'Not done yet',c:'#a5a8ae'}:{txt:'Up next',c:'#d6d5cf'}}
+function statusOf(r){const T=r.today;if(T){if(T.done)return {txt:T.said?`Done · ${P()} said so`:`Done · ${LV[T.max].n}`,c:LV[T.max].c};if(T.help)return {txt:'Asked for help',c:'var(--l3)'};if(T.postponed)return {txt:'Postponed',c:'#a5a8ae'};return {txt:'In progress',c:'#56c3d6'}}return r.time<=nowHM()?{txt:'Not done yet',c:'#a5a8ae'}:{txt:'Up next',c:'#d6d5cf'}}
 function previewText(r){const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$/.test(s)?s:s+'.'};
   if(r.level===0)return ok(r.reminder);
   if(r.level===1)return `${ok(r.reminder)} ${ok(r.hint)}`;
@@ -1068,7 +1069,7 @@ function vToday(){
     open.forEach(q=>{const [ic,l,c]=REQ[q.kind]||REQ.help;h+=`<div class="card req">${chdr(ic,l,c,esc(q.t))}<div class="rq"><img src="assets/avatars/mary.jpg" alt=""><b>${esc(q.text)}</b></div><div class="btnrow">${q.kind==='message'?`<button class="pri" data-a="chat" data-id="${q.id}">Open chat</button><button class="sec" data-a="handled" data-id="${q.id}">Mark handled</button>`:`<button class="pri" data-a="call" data-id="${q.id}">Call ${esc(P())}</button><button class="sec" data-a="chat" data-id="${q.id}">Message</button>`}</div></div>`})}
   h+=`<div class="sech"><h3>Today</h3></div>
   <div class="trio"><div><b>${talks}</b><span>Conversations</span></div><div><b>${done}<small>/${rs.length}</small></b><span>Routines done</span></div><div><b>${store.requests.length}</b><span>Asked for you</span></div></div>
-  <div class="card" data-t="day">${chdr('list',`${esc(P())}'s day`,'var(--l0)',`${done} of ${rs.length}`)}<div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow3" data-a="edit" data-id="${r.id}">${stIcon(r)}<div><b>${esc(r.name)}</b><span class="sub"><span>${esc(t12(r.time))}</span><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></span></div>${r.today&&r.today.done?'':`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>`;
+  <div class="card" data-t="day">${chdr('list',`${esc(P())}'s day`,'var(--l0)',`${done} of ${rs.length}`)}<div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow3" data-a="edit" data-id="${r.id}">${stIcon(r)}<div><b>${esc(r.name)}</b><span class="sub"><span>${esc(t12(r.time))}</span><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></span></div>${r.today&&r.today.done?'':r.today&&!r.today.help?`<button class="mini-btn ask" data-a="checkin" data-id="${r.id}">Ask ${esc(P())}</button>`:`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>`;
   const pl=store.routines.find(r=>r.id==='plants');
   if(!store.sugPlants&&pl&&pl.where==='Not set')h+=`<div class="card note-card">${chdr('spark','Suggestion','var(--brand)')}<div class="sug"><div><h3>Make watering the plants easier</h3><p>${esc(P())} asked Lulu where her watering can is ${store.whereAsks.plants||0} times this week. Tell Lulu where it's kept?</p></div><div class="ph">${WIN}</div></div><div class="btnrow"><button class="pri" data-a="edit" data-id="plants">Open routine</button><button class="sec" data-a="sugp-x">Dismiss</button></div></div>`;
   const last=store.chat.filter(m=>!m.day).slice(-2);
@@ -1170,7 +1171,7 @@ function vInsights(){
     const rows=store.routines.filter(r=>WEEK[r.id]||r.today).map(r=>({r,w:weekOf(r)}));
     const appt=store.routines.find(r=>r.id==='appt'),aw=weekOf(appt);
     h+=`<div data-t="gauge">${gauge(v,base)}<div class="gcmp"><span><i class="gme"></i>This week<b>${pct(v)}%</b></span><span><i class="gus"></i>Her usual<b>${pct(base)}%</b></span><span class="dlt${delta<0?' dn':''}">${delta>0?'+':''}${delta}</span></div></div>
-    <div class="big">${word}</div><p class="disc" style="margin:0 2px">Share of routines ${esc(P())} finished with just a reminder or hint. Her usual is the average of the 3 weeks before.</p>
+    <div class="big">${word}</div><p class="disc" style="margin:0 2px">Routines done with just a reminder or hint. Usual = her last 3 weeks.</p>
     <div class="card">${chdr('list','Routines','var(--l0)','This week')}<h3>Help needed by routine</h3><p>How much help ${esc(P())} asked for in each routine.</p><div class="legend">${LV.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join('')}</div><div class="itab">${rows.map(({r,w})=>`<div class="irow"><b>${esc(r.name)}</b><span style="font-size:13px;color:var(--mut);white-space:nowrap">${w.done}/${w.of} days</span><div class="meta">${distBar(w.d)}<span class="obs ${/More|guided/i.test(w.vs)?'up':/Fewer/.test(w.vs)?'down':''}">${esc(w.vs)}</span></div></div>`).join('')}</div></div>`;
     if(!store.sugDismissed&&aw.d[2]+aw.d[3]>0)h+=`<div class="card note-card">${chdr('spark','Suggestion','var(--brand)')}<h3>Make appointment prep easier</h3><p>${esc(P())} asked for step-by-step guidance getting ready for appointments on ${aw.d[2]+aw.d[3]} of ${aw.of} days. Would you like to add a clearer hint or photo steps to this routine?</p><div class="btnrow"><button class="pri" data-a="edit" data-id="appt">Open routine</button><button class="sec" data-a="sug-x">Dismiss</button></div></div>`;
   }
@@ -1312,6 +1313,7 @@ phone.addEventListener('click',e=>{
   if(a==='sopt'){if(sheetCb)sheetCb(+b.dataset.i);return}
   if(a==='sclose'){closeSheet();return}
   if(a==='run'&&r){runRoutine(r,'app');return}
+  if(a==='checkin'&&r){if(isPaused())return ptoast('Lulu is paused');ptoast(`Lulu will ask ${P()}`);checkIn(r,'app');return}
   if(a==='edit'){const id=b.dataset.id,go=()=>{const x=store.routines.find(q=>q.id===id);appTab='routines';editId=id;sub=null;D=JSON.parse(JSON.stringify({...x,today:null}));dDirty=false;isNew=false;renderApp();$('#appBody').scrollTop=0};if(editId&&editId!==id)guard(go);else go();return}
   if(a==='back'){guard(()=>renderApp());return}
   if(a==='save'){if(saveDraft())renderApp();return}
@@ -1565,12 +1567,13 @@ function micToggle(){
 }
 mic.onclick=micToggle;
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();micToggle()}});
-function showYou(t,prov){$('#youB').hidden=false;$('#youT').textContent=t;$('#youB').classList.toggle('prov',!!prov)}
+function showYou(t,prov){const b=$('#youB'),fresh=b.hidden||!b.classList.contains('prov');b.hidden=false;$('#youT').textContent=t;b.classList.toggle('prov',!!prov);if(fresh){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
 $('#typeForm').onsubmit=e=>{e.preventDefault();const v=$('#typeIn').value.trim();if(!v)return;$('#typeIn').value='';handle(v)};
 robot.onclick=()=>{laugh();setMood('happy',true);if(mode==='idle')say(['Hehe, that tickles!','Boop! Hello there.','Hi! I was just watching the room.'][Math.floor(Math.random()*3)],'happy','laugh')};
 
 /* ---------- brain ---------- */
 const turns=[];let ctx=null;
+const ALLDONE=/\b(all (done|finished|set)|i'?m (all )?(done|finished)|that'?s (it|everything|all)|(already|just) (did|done|finished|took|watered|ate|had)|finished (it|them|everything|all|taking|watering|eating|my|the)|i (already )?(took|watered|ate|had|did) (it|them|my|the|everything|lunch)|did (it|them) (all|already))\b/;
 const YES=/\b(yes|yeah|yep|sure|ok|okay|please|send it|go ahead|hear it|read it|pick up|answer|alright)\b/,NO=/\b(no|nope|not now|cancel|don'?t|ignore|decline|never ?mind|later)\b/;
 const FAM={sarah:'Sarah',daughter:'Sarah',leo:'Leo',grandson:'Leo'};
 const who=t=>{for(const k in FAM)if(t.includes(k))return FAM[k];return null};
@@ -1598,16 +1601,20 @@ function routineIntro(c){const r=c.r;
   return `${ok(r.reminder)} Would you like me to ask ${CG()} to help?`}
 function runRoutine(r,src){
   r.steps=r.steps.filter(s=>String(s).trim());
-  r.today={max:r.level,done:false,t:clock()};
+  r.today={max:r.level,done:false,t:clock(),at:Date.now()};
   ctx={type:'routine',r,level:r.level,step:0};
   log('routine',`${r.name}: started${src==='app'?' from the app':src==='schedule'?' on schedule':''} · ${LV[r.level].n}`);
   return say(routineIntro(ctx))}
-function finishRoutine(c){const T=c.r.today;T.done=true;T.t=clock();ctx=null;log('routine',`${c.r.name}: done · ${LV[T.max].n}`);
+function finishRoutine(c,early){const T=c.r.today;T.done=true;T.t=clock();if(early)T.said=true;ctx=null;log('routine',`${c.r.name}: done · ${early?P()+' said she finished':LV[T.max].n}`);
   const af=c.r.o&&c.r.o.after!=='Nothing'?c.r.o.after:'';if(af)log('engage',`${af.replace('Play','Played')} after ${c.r.name.toLowerCase()}`);
-  return say(pick([`Well done, ${P()}. That's done.`,'Nice work. All finished.',"That's everything. Well done."])+(af?` I'll ${af.toLowerCase()} for you now.`:''),'happy')}
+  return say((early?pick([`Great, you already finished. I'll mark ${c.r.name.toLowerCase()} as done.`,`Wonderful. I'll mark it done.`]):pick([`Well done, ${P()}. That's done.`,'Nice work. All finished.',"That's everything. Well done."]))+(af?` I'll ${af.toLowerCase()} for you now.`:''),'happy')}
+function markSaid(r){if(!r.today)r.today={max:0,done:false,t:clock()};const T=r.today;T.done=true;T.said=true;T.postponed=false;T.t=clock();log('routine',`${r.name}: done · ${P()} said so`)}
+function checkIn(r,src){r.checked=true;ctx={type:'checkin',r};log('routine',`${r.name}: ${src==='app'?`${CG()} asked Lulu to check in`:'Lulu checked in'}`);
+  return say(r.today&&!r.today.done?`${P()}, earlier we started ${r.name.toLowerCase()}. Did you finish it?`:`${P()}, did you get to ${r.name.toLowerCase()} today?`)}
 function routineCtx(t){
   const c=ctx,r=c.r,T=r.today;
   if(/\b(later|not now|stop|skip|another time|cancel)\b/.test(t)){ctx=null;T.postponed=true;log('routine',`${r.name}: postponed by ${P()}`);const pm=r.o&&(r.o.post.match(/(\d+) min/)||(/1 hour/.test(r.o.post)?[0,60]:null));if(pm)setTimeout(()=>{if(r.today&&!r.today.done&&!isPaused()&&mode==='idle'&&!ctx){r.today=null;runRoutine(r,'schedule')}},pm[1]*60000);return say(pm?`That's okay. I'll ask again in ${pm[1]==60?'an hour':pm[1]+' minutes'}.`:"That's okay. We can do it a little later.")}
+  if(ALLDONE.test(t))return finishRoutine(c,c.level>=2&&c.step<r.steps.length-1);
   const helpRe=/\b(help|hint|how|where|don'?t know|can'?t|cannot|not sure|confused|lost|forgot)\b/;
   const doneRe=/\b(done|finished|complete|completed|did it|all set|next|got it|ok|okay|yes|ready)\b/;
   const repRe=/\b(repeat|again|say that|what was|pardon|sorry|what\?)\b/;
@@ -1653,6 +1660,13 @@ function onCtx(t,raw){
     if(got===2)return say(`Two out of three, very good. The words were ${c.words.join(', ')}.`,'happy');
     return say(`That's alright. The words were ${c.words.join(', ')}. We'll play again another time.`)}
   if(c.type==='mood'){ctx=null;return moodReply(t)}
+  if(c.type==='checkin'){const r=c.r;
+    if(YES.test(t)||ALLDONE.test(t)||/\b(did|finished|done|took|watered|ate)\b/.test(t)){ctx=null;markSaid(r);return say(pick([`Wonderful. I'll mark ${r.name.toLowerCase()} as done.`,`Thank you, ${P()}. I'll mark it done.`]),'happy')}
+    if(NO.test(t)||/\b(not yet|forgot|haven'?t|didn'?t)\b/.test(t)){ctx={type:'checkin-now',r};return say("That's okay. Would you like to do it now?")}
+    return say(`Did you finish ${r.name.toLowerCase()}? You can say yes or no.`)}
+  if(c.type==='checkin-now'){const r=c.r;ctx=null;
+    if(YES.test(t)){r.today=null;return runRoutine(r,'checkin')}
+    if(!r.today)r.today={max:r.level,done:false,t:clock()};r.today.postponed=true;log('routine',`${r.name}: ${P()} will do it later`);return say("Okay. I'll remind you a little later.")}
   return null}
 const INTENTS=[
   [/\b(take a break|be quiet|quiet for a while|pause|leave me alone|stop reminding|no more reminders)\b/,()=>{if(isPaused())return say("I'm resting already. Just say \"Lulu, I'm back\" when you want me.",'tired');if(!store.settings.marypause)return say(`${CG()} asked me to keep helping today, so I'll stay on. I'll keep my reminders gentle.`);ctx=null;setPause('For 1 hour',P());return say(`Of course. I'll be quiet for an hour. Just say "Lulu, I'm back" when you want me.`,'tired')}],
@@ -1803,7 +1817,9 @@ function stopDemo(){demoRun++;demoOn=null;stopSpeech();ctx=null;closeSheet();if(
 $('#demos').querySelectorAll('button').forEach(b=>b.dataset.label=b.textContent);
 $('#demos').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(demoOn)return stopDemo();runDemo(b.dataset.demo)};
 
-setInterval(()=>{const hm=nowHM();if(isPaused()&&store.settings.pauseUntil&&Date.now()>store.settings.pauseUntil)setPause('Off','Lulu');const quiet=r=>r.qs>r.qe?(hm>=r.qs||hm<r.qe):(hm>=r.qs&&hm<r.qe);todayRoutines().forEach(r=>{if(r.time===hm&&!r.today&&mode==='idle'&&!ctx&&!isPaused()&&!quiet(r))runRoutine(r,'schedule')});if(view==='home'&&appTab==='today')renderApp()},30000);
+const SESSION_HM=nowHM();
+setInterval(()=>{const hm=nowHM();if(isPaused()&&store.settings.pauseUntil&&Date.now()>store.settings.pauseUntil)setPause('Off','Lulu');const quiet=r=>r.qs>r.qe?(hm>=r.qs||hm<r.qe):(hm>=r.qs&&hm<r.qe);todayRoutines().forEach(r=>{if(r.time===hm&&!r.today&&mode==='idle'&&!ctx&&!isPaused()&&!quiet(r))runRoutine(r,'schedule')});
+  if(mode==='idle'&&!ctx&&!isPaused()&&!demoOn){const now=Date.now(),mins=t=>{const [a,b]=t.split(':').map(Number);return a*60+b},cur=mins(hm);const due=todayRoutines().find(r=>!quiet(r)&&!r.checked&&(r.today?(!r.today.done&&!r.today.help&&r.today.at&&now-r.today.at>30*60000):(r.time>=SESSION_HM&&cur-mins(r.time)>=30)));if(due)checkIn(due,'auto')}if(view==='home'&&appTab==='today')renderApp()},30000);
 /* full-screen panel mirrors the conversation and status */
 const mirror=(from,to,wrap)=>new MutationObserver(()=>{$(to).textContent=$(from).textContent;if(wrap)$(wrap).hidden=!$(from).textContent}).observe($(from),{childList:true,characterData:true,subtree:true});
 mirror('#samT','#dSam');mirror('#youT','#dYou','#dYouW');$('#dSam').textContent=$('#samT').textContent;
@@ -1945,16 +1961,17 @@ const K3=(()=>{
   /* speech bubbles follow Lulu */
   const sB=$('#samB'),yB=$('#youB'),rail=$('#rail'),pv=new T.Vector3();
   const pop=b=>new MutationObserver(()=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}).observe(b,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});
-  pop(sB);pop(yB);
+  pop(sB);
+  const gl={s:null,y:null},glide=(k,b,x,y,ax,ay)=>{const g=gl[k]||(gl[k]={x,y});g.x+=(x-g.x)*.3;g.y+=(y-g.y)*.3;if(Math.abs(x-g.x)<.4)g.x=x;if(Math.abs(y-g.y)<.4)g.y=y;b.style.transform=`translate(${Math.round(g.x)}px,${Math.round(g.y)}px) translate(${ax}%,${ay}%)`};
   function bubbles(w,h){const narrow=w<620,rr=rail&&getComputedStyle(rail).position==='absolute'&&!narrow?rail.offsetLeft+rail.offsetWidth+12:12;
     pv.set(RAD*.92,FACEY+.55,0);lulu.localToWorld(pv);pv.project(cam);let x=(pv.x+1)/2*w,y=(1-pv.y)/2*h;
     const sw=sB.offsetWidth,shh=sB.offsetHeight;let sx=Math.min(x+10,w-sw-14),sy=Math.max(narrow?70:14,y-shh*.85);
     if(narrow){pv.set(0,TOP+.95,0);lulu.localToWorld(pv);pv.project(cam);const cx=(pv.x+1)/2*w,ty=(1-pv.y)/2*h;sx=Math.max(12,Math.min(w-sw-12,cx-sw/2));sy=Math.max(64,ty-shh-12)}
-    sB.style.transform=`translate(${Math.round(Math.max(rr,sx))}px,${Math.round(sy)}px)`;
+    glide('s',sB,Math.max(rr,sx),sy+shh,0,-100);
     pv.set(-RAD*.9,FACEY+.7,0);lulu.localToWorld(pv);pv.project(cam);x=(pv.x+1)/2*w;y=(1-pv.y)/2*h;
     const yw=yB.offsetWidth,yh=yB.offsetHeight;let yx=Math.max(rr,x-yw-10),yy=Math.max(narrow?70:14,y-yh-26);
     if(narrow){yx=Math.max(12,Math.min(w-yw-12,w-yw-16));yy=Math.max(56,sy-yh-10)}
-    yB.style.transform=`translate(${Math.round(yx)}px,${Math.round(yy)}px)`}
+    glide('y',yB,yx+yw,yy+yh,-100,-100)}
 
   /* size */
   let W0=0,H0=0;
