@@ -1704,13 +1704,13 @@ async function cloudSpeak(text,id){
 }
 function stopSpeech(){sayId++;S.speaking=false;try{audioEl.pause()}catch(e){}try{if(tts)tts.stop().catch(()=>{});else speechSynthesis.cancel()}catch(e){}if(mode==='speaking')setMode('idle')}
 let rec=null;
-function browserListen(){
+function browserListen(auto){
   if(rec){try{rec.stop()}catch(e){}return}
   stopSpeech();
   let fin='',part='';
   rec=new SR();
   rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
-  rec.onstart=()=>{setMode('listening');$('#hint').textContent=HINT_OK;clearTimeout(silT);silT=setTimeout(()=>{try{rec&&rec.stop()}catch(e){}},9000)};
+  rec.onstart=()=>{setMode('listening');$('#hint').textContent=HINT_OK;clearTimeout(silT);silT=setTimeout(()=>{try{rec&&rec.stop()}catch(e){}},auto?6000:9000)};
   rec.onresult=e=>{part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}showYou((fin+part).trim(),true);clearTimeout(silT);silT=setTimeout(()=>{try{rec&&rec.stop()}catch(e){}},store.settings.wait)};
   rec.onerror=e=>{
     const M={'not-allowed':'Microphone access is blocked. Allow it from the lock icon in the address bar, or type below.','service-not-allowed':'Microphone access is blocked. Allow it from the lock icon in the address bar, or type below.','no-speech':"I didn't hear anything. Tap the mic and try again.",'audio-capture':'No microphone was found.','network':'Speech recognition needs an internet connection.'};
@@ -1737,7 +1737,16 @@ async function say(text,mood,anim){
     if(e&&e.code!=='stopped'&&id===sayId)await wait(Math.min(5000,800+text.length*40));
   }
   if(id===sayId&&mode==='speaking'){S.speaking=false;setMode('idle')}
+  if(id===sayId&&/\?["”']?\s*$/.test(text))autoListen();
 }
+/* after a question, Lulu keeps listening for a few seconds so Mary can just answer */
+let micUsed=false,autoT=0;
+function autoListen(){if(demoOn||isPaused()||mode!=='idle')return;clearTimeout(autoT);
+  const real=micUsed&&(dict?!dict.active():SR&&dictState==='none'&&!rec);
+  if(real&&dict){heard='';partial='';dict.start().catch(()=>{if(mode==='idle')setMode('listening')})}
+  else if(real)browserListen(true);
+  else setMode('listening'); // no live mic yet: the light still shows Lulu is waiting, and typing or tapping answers
+  autoT=setTimeout(()=>{if(mode!=='listening')return;if(dict&&dict.active()){if(!(heard+partial).trim())dict.stop().catch(()=>{})}else if(!rec)setMode('idle')},6000)}
 
 let heard='',partial='',silT;
 function wireDict(d){
@@ -1754,6 +1763,7 @@ function wireDict(d){
 }
 function arm(){clearTimeout(silT);silT=setTimeout(()=>{if((heard+partial).trim()&&dict)dict.stop().catch(()=>{})},store.settings.wait)}
 function micToggle(){
+  micUsed=true;clearTimeout(autoT);
   if(!dict){
     if(SR&&dictState==='none')return browserListen();
     $('#typeIn').focus();if(dictState==='none')noVoice();else $('#hint').textContent='Voice is still starting. You can type in the meantime.';return}
@@ -2402,8 +2412,8 @@ const K3=(()=>{
     if(now<S.laugh)ty=.09*Math.sin(t*38);
     if(now<S.conf)tz=.09*Math.sin(t*22);
     rx+=(tx-rx)*.12;rz+=(tz-rz)*.12;ry+=(ty-ry)*.3;PB.nod(rx*1.4,ry,rz);
-    if(pz)tmp.copy(off);else if(li)tmp.copy(ice).multiplyScalar(.85+.15*Math.sin(t*6));else if(th)tmp.copy(amber).multiplyScalar(.6+.4*Math.sin(t*5));else if(sp)tmp.copy(ice).multiplyScalar(.75);else tmp.copy(ice).multiplyScalar(.28+.08*Math.sin(t*1.5));
-    PB.led.material.color.copy(tmp);
+    if(pz)tmp.copy(off);else if(li)tmp.copy(ice).multiplyScalar(1.15+.15*Math.sin(t*6));else if(th)tmp.copy(amber).multiplyScalar(.6+.4*Math.sin(t*5));else if(sp)tmp.copy(ice).multiplyScalar(.75);else tmp.copy(ice).multiplyScalar(.28+.08*Math.sin(t*1.5));
+    PB.led.material.color.copy(tmp);{const ls=li?1.5+.1*Math.sin(t*6):1,sc=PB.led.scale.x+(ls-PB.led.scale.x)*.2;PB.led.scale.set(sc,sc,1)}
     if(!drag){V.yaw+=((rest.yaw+px*.05)-V.yaw)*.03;V.pitch+=((rest.pitch-py*.025)-V.pitch)*.03}
     const k=ease(ex),dd=V.dist*(1-.26*k),ty2=tgt.y+(cam.aspect>1.45?.65:1)*k,tx2=tgt.x-.5*k,cp=Math.cos(V.pitch);cam.position.set(tx2+dd*Math.sin(V.yaw)*cp,ty2+dd*Math.sin(V.pitch),tgt.z+dd*Math.cos(V.yaw)*cp);cam.lookAt(tx2,ty2,tgt.z);
     R.render(scene,cam);bubbles(W0,H0);sB.style.visibility=yB.style.visibility=ex>.05?'hidden':''}
