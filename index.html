@@ -725,6 +725,42 @@ body.k3 .k3card small{font-size:11px;font-weight:700;letter-spacing:.05em;text-t
 body.k3 .k3card b{font-size:17px}
 body.k3 .k3card p{margin:0;font-size:14px;line-height:1.4;color:#4a4643}
 @media(max-width:900px){body.k3 .stage.three-on .k3x{top:12px;right:12px;font-size:13px;padding:8px 13px}body.k3 .stage.three-on .k3card:not([hidden]){top:56px;right:12px}}
+
+/* routines list v5 + medications */
+.scr .rrow5{display:grid;grid-template-columns:40px 38px minmax(0,1fr) 10px;gap:10px;align-items:center;width:100%;border:0;border-top:.5px solid var(--ln);background:none;padding:11px 12px 11px 8px;text-align:left;font:inherit;cursor:pointer;color:var(--ink2)}
+.scr .rrow5:first-child{border-top:0}
+.scr .rrow5 .rt{text-align:right;line-height:1.05}.scr .rrow5 .rt b{display:block;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.scr .rrow5 .rt small{font-size:10.5px;color:var(--mut);font-weight:600}
+.scr .rrow5 .ri,.scr .medcard .mi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c)}
+.scr .rrow5 .ri svg,.scr .medcard .mi svg{width:20px;height:20px}
+.scr .rrow5.off .ri{filter:grayscale(1);opacity:.55}
+.scr .rrow5 .rm b{display:block;font-size:14.5px;font-weight:600;line-height:1.2}
+.scr .rrow5 .rm>small{display:block;font-size:12px;color:var(--mut);margin-top:1px}
+.scr .rrow5 .rs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:5px}
+.scr .rrow5 .st{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut)}.scr .rrow5 .st i{width:7px;height:7px;border-radius:50%;flex:none}
+.scr .chev2{width:10px;height:14px;color:#c7c7cc}
+.scr .medcard{--c:#e5483a;display:grid;grid-template-columns:38px minmax(0,1fr) auto 10px;gap:10px;align-items:center;width:100%;border:0;border-radius:14px;background:#fff;padding:12px;text-align:left;font:inherit;cursor:pointer;color:var(--ink2)}
+.scr .medcard b{display:block;font-size:15px;font-weight:600}.scr .medcard small{display:block;font-size:12px;color:var(--mut);margin-top:1px}.scr .medcard em{font-style:normal;color:#d1242f;font-weight:600}
+.scr .mcaps{display:flex;gap:3px}.scr .mcaps svg{width:11px;height:18px}
+.scr .mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.scr .mstats div{background:#f6f6f3;border-radius:11px;padding:7px 4px}.scr .mstats b{display:block;font-size:20px;font-weight:700;line-height:1.1}.scr .mstats span{font-size:11px;color:var(--mut)}
+.scr .mstats .ok b{color:#248a3d}.scr .mstats .no b{color:#d1242f}
+.scr .mwk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.scr .mwk button{border:0;background:none;padding:5px 0 4px;border-radius:12px;cursor:pointer;font:inherit;color:inherit;display:grid;justify-items:center;gap:3px}
+.scr .mwk small{font-size:10.5px;color:var(--mut);font-weight:600}.scr .mwk span{font-size:11px;color:var(--mut)}
+.scr .mwk svg{width:18px;height:29px}
+.scr .mwk button[aria-pressed=true]{background:#f2f2f7}.scr .mwk button[aria-pressed=true] span{color:var(--ink2);font-weight:700}
+.scr .dose{gap:8px}
+.scr .dose .dh{display:flex;justify-content:space-between;align-items:baseline}.scr .dose .dh b{font-size:15px}.scr .dose .dh span{font-size:12.5px;color:var(--mut)}
+.scr .med{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:9px;align-items:center}
+.scr .med .pi{width:28px;height:28px;border-radius:8px;background:#f6f6f3;display:grid;place-items:center;color:#8e8e93}.scr .med .pi svg{width:16px;height:16px}
+.scr .med b{display:block;font-size:14px;font-weight:600}.scr .med small{display:block;font-size:12px;color:var(--mut)}
+.scr .crit{font-size:10.5px;font-weight:700;color:#b42318;background:#fde8e6;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.scr .dst{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;border-radius:10px;padding:7px 9px;background:#f6f6f3;color:#3a3a3c}
+.scr .dst svg{width:12px;height:19px;flex:none}
+.scr .dst.ok{background:#e9f7ee;color:#1d6b33}.scr .dst.no,.scr .dst.miss{background:#fdecea;color:#a3221a}.scr .dst.help{background:color-mix(in srgb,var(--l3) 12%,#fff);color:var(--l3)}
+.scr .dst time{margin-left:auto;font-weight:500;opacity:.8}
+.scr .dose blockquote{margin:0;font-size:13.5px;line-height:1.35;color:#3a3a3c;border-left:3px solid #f3b4ad;padding:2px 0 2px 9px}
+body.k3 .stage.three-on:has(.dcap:not([hidden])) .k3x,body.k3 .stage.three-on:has(.dcap:not([hidden])) .k3card{display:none!important}
 </style>
 </head>
 <body>
@@ -777,7 +813,7 @@ body.k3 .k3card p{margin:0;font-size:14px;line-height:1.4;color:#4a4643}
   </div>
   <p class="hint" id="hint">Tap the mic (or press Space), speak, then pause. Drag the kitchen to look around.</p></div>
   <div class="rail" id="rail"><p class="rh">Try saying</p><div class="chips" id="chips"></div>
-  <div class="demos" id="demos"><span>Demos</span><button data-demo="help">Asking for help</button><button data-demo="levels">Levels of help</button><button data-demo="family">Family messages</button><button data-demo="mood">Mood + pause</button></div></div>
+  <div class="demos" id="demos"><span>Demos</span><button data-demo="help">Asking for help</button><button data-demo="levels">Levels of help</button><button data-demo="family">Family messages</button><button data-demo="mood">Mood + pause</button><button data-demo="parts">Inside Lulu</button></div></div>
 </section>
 
 <div class="side">
@@ -1057,18 +1093,18 @@ let appTab='today',editId=null,appDirty=false,sub=null;
 const ICON={family:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.8 1.2 5.5 4.4"/>',today:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',routines:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',insights:'<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
 const TABS=[['today','Today'],['routines','Routines'],['family','Family'],['insights','Insights'],['profile','Profile']];
 const miniFace=()=>`<svg viewBox="0 0 42 24"><rect width="42" height="24" rx="5" fill="#0a0b0e"/><rect x="9" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><rect x="24" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><path d="M17 17q4 3 8 0" stroke="${esc(cfg.eye)}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
-function statusOf(r){const T=r.today;if(T){if(T.done)return {txt:T.said?`Done · ${P()} said so`:`Done · ${LV[T.max].n}`,c:LV[T.max].c};if(T.help)return {txt:'Asked for help',c:'var(--l3)'};if(T.postponed)return {txt:'Postponed',c:'#a5a8ae'};return {txt:'In progress',c:'#56c3d6'}}return r.time<=nowHM()?{txt:'Not done yet',c:'#a5a8ae'}:{txt:'Up next',c:'#d6d5cf'}}
+function statusOf(r){const T=r.today;if(T){if(T.refused&&!T.done)return {txt:'Not taken',c:'#d1242f'};if(T.done)return {txt:T.said?`Done · ${P()} said so`:`Done · ${LV[T.max].n}`,c:LV[T.max].c};if(T.help)return {txt:'Asked for help',c:'var(--l3)'};if(T.postponed)return {txt:'Postponed',c:'#a5a8ae'};return {txt:'In progress',c:'#56c3d6'}}return r.time<=nowHM()?{txt:'Not done yet',c:'#a5a8ae'}:{txt:'Up next',c:'#d6d5cf'}}
 function previewText(r){const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$/.test(s)?s:s+'.'};
   if(r.level===0)return ok(r.reminder);
   if(r.level===1)return `${ok(r.reminder)} ${ok(r.hint)}`;
   if(r.level===2)return r.steps.length?`${ok(r.reminder)} Let's do it together, one step at a time. First: ${ok(r.steps[0])}`:ok(r.reminder);
   return `${ok(r.reminder)} Would you like me to ask ${CG()} to help?`}
-const IC={cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.8 1.2 5.5 4.4"/>',robot:'<rect x="3" y="7" width="18" height="13" rx="4"/><path d="M8.5 13h.01M15.5 13h.01M12 7V4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',heart:'<path d="M12 20s-7-4.4-9.2-8.9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5.1C19 15.6 12 20 12 20z"/>',steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/>'};
+const IC={pill:'<path d="M10.6 3.6a4.9 4.9 0 0 1 6.9 6.9l-7 7a4.9 4.9 0 0 1-6.9-6.9z"/><path d="M7.1 7.1l6.9 6.9"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.8 1.2 5.5 4.4"/>',robot:'<rect x="3" y="7" width="18" height="13" rx="4"/><path d="M8.5 13h.01M15.5 13h.01M12 7V4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',heart:'<path d="M12 20s-7-4.4-9.2-8.9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5.1C19 15.6 12 20 12 20z"/>',steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/>'};
 const chdr=(ic,label,color,right)=>`<div class="chdr" style="color:${color}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[ic]}</svg>${label}${right!=null?`<time>${right}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></time>`:''}</div>`;
-const REQ={call:['bell','Call request','var(--brand)'],help:['bell','Help request','var(--l3)'],message:['chat','Reply from '+'Mary','var(--l1)'],alert:['bell','Help alert','#d1242f']};
+const REQ={call:['bell','Call request','var(--brand)'],help:['bell','Help request','var(--l3)'],message:['chat','Reply from '+'Mary','var(--l1)'],alert:['bell','Help alert','#d1242f'],meds:['pill','Medication','#d1242f']};
 const WIN=`<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#f3e3cf"/><rect x="18" y="10" width="84" height="70" rx="3" fill="#fff"/><rect x="23" y="15" width="35" height="60" fill="#b9e1fb"/><rect x="62" y="15" width="35" height="60" fill="#b9e1fb"/><circle cx="84" cy="30" r="7" fill="#fff4b8"/><path d="M23 62q12-8 24-2t26 0t24-4v19H23z" fill="#a8d88c" opacity=".8"/><rect x="10" y="80" width="100" height="8" rx="2" fill="#c99a6b"/><rect x="10" y="88" width="100" height="32" fill="#e8d3bb"/><path d="M28 80l3-14h12l3 14z" fill="#d9734e"/><path d="M37 66c-8-6-9-15-3-20 1 8 4 11 3 20zm0 0c6-7 14-8 18-4-7 1-11 2-18 4z" fill="#3f9e6b"/><rect x="62" y="62" width="24" height="18" rx="4" fill="#2f9e6b"/><path d="M86 66l14-9" stroke="#2f9e6b" stroke-width="4" stroke-linecap="round"/><path d="M66 62q8-14 16 0" fill="none" stroke="#257d55" stroke-width="3.5"/><path d="M99 55l4-3" stroke="#257d55" stroke-width="4" stroke-linecap="round"/></svg>`;
 const SI={check:'<circle cx="12" cy="12" r="10" fill="#34c759"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',ack:'<circle cx="12" cy="12" r="9" fill="none" stroke="#aeaeb2" stroke-width="2"/>',later:'<circle cx="12" cy="12" r="10" fill="#ff9f0a"/><path d="M12 7v5.2l3.2 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',run:'<circle cx="12" cy="12" r="10" fill="#8a5cc4"/><path d="M9.5 8.5v7l6-3.5z" fill="#fff"/>',up:'<circle cx="12" cy="12" r="9" fill="none" stroke="#0a84ff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#0a84ff"/>',hand:'<circle cx="12" cy="12" r="10" fill="#e5483a"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'};
-const stIcon=r=>{const T=r.today;const k=T?(T.done?'check':T.help?'hand':T.postponed?'later':'run'):(r.time<=nowHM()?'ack':'up');return `<svg class="sti" viewBox="0 0 24 24" aria-hidden="true">${SI[k]}</svg>`};
+const stIcon=r=>{const T=r.today;const k=T?(T.done?'check':T.refused?'ack':T.help?'hand':T.postponed?'later':'run'):(r.time<=nowHM()?'ack':'up');return `<svg class="sti" viewBox="0 0 24 24" aria-hidden="true">${SI[k]}</svg>`};
 function vToday(){
   const rs=todayRoutines(),done=rs.filter(r=>r.today&&r.today.done).length,open=store.requests.filter(q=>!q.done),notes=store.notes.filter(n=>!n.done);
   const talks=store.feed.filter(f=>f.k==='voice').length;
@@ -1135,9 +1171,61 @@ let toastT=null;function ptoast(m){const t=$('#toast2');t.textContent=m;t.classL
 
 /* ---------- Routines tab ---------- */
 let D=null,dDirty=false,isNew=false;
+/* routines list: grouped by part of the day */
+const RIC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',drop:'<path d="M12 3c3.6 4.2 6 7.3 6 10.2a6 6 0 0 1-12 0C6 10.3 8.4 7.2 12 3z"/>',meal:'<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 1.6-3 4.5-3 8h3"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
+const rIcon=r=>{const n=(r.id+' '+r.name).toLowerCase();return /med|pill/.test(n)?IC.pill:/water|plant/.test(n)?RIC.drop:/lunch|breakfast|dinner|meal|eat/.test(n)?RIC.meal:/appt|doctor|dr\.|appointment/.test(n)?IC.cal:/evening|night|bed|wind/.test(n)?RIC.moon:/morning|wake/.test(n)?RIC.sun:IC.bell};
+const svgI=(x,c='')=>`<svg ${c?`class="${c}" `:''}viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x}</svg>`;
+const CHEV=svgI('<path d="M9 6l6 6-6 6"/>','chev2');
 function vRoutines(){
-  return `<div class="grp2">${store.routines.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(r=>`<button class="rrow4" data-a="edit" data-id="${r.id}"><i style="background:${LV[r.level].c}"></i><span><b>${esc(r.name)}</b><small>${esc(t12(r.time))} · ${esc(rep7(r.dw))} · ${r.steps.length} steps</small><small class="pv">${esc(previewText(r))}</small></span><span class="lp" style="--c:${LV[r.level].c}">${LV[r.level].n}</span></button>`).join('')}</div>
-  <p class="disc">The color shows how much help Lulu gives first. Tap a routine to change it.</p>`}
+  const rs=store.routines.slice().sort((a,b)=>a.time.localeCompare(b.time)),tdy=todayRoutines();
+  const row=r=>{const on=tdy.includes(r),s=on?{...statusOf(r)}:{txt:'Not today',c:'#d1d1d6'};if(on&&r.today&&r.today.done&&!r.today.said)s.txt=r.today.max>r.level?'Done · more help':'Done';const [tt,ap]=t12(r.time).split(/\s+/),n=r.steps.filter(Boolean).length;
+    return `<button class="rrow5${on?'':' off'}" data-a="edit" data-id="${r.id}" style="--c:${LV[r.level].c}"><span class="rt"><b>${esc(tt)}</b><small>${esc(ap||'')}</small></span><span class="ri">${svgI(rIcon(r))}</span><span class="rm"><b>${esc(r.name)}</b><small>${esc(rep7(r.dw))} · ${n} step${n===1?'':'s'}</small><span class="rs"><span class="lp">${LV[r.level].n}</span><span class="st"><i style="background:${s.c}"></i>${esc(s.txt)}</span></span></span>${CHEV}</button>`};
+  return medCard()+[['Morning',r=>r.time<'12:00'],['Afternoon',r=>r.time>='12:00'&&r.time<'17:00'],['Evening',r=>r.time>='17:00']].map(([l,f])=>{const g=rs.filter(f);return g.length?`<div class="glabel">${l}</div><div class="grp2">${g.map(row).join('')}</div>`:''}).join('')+
+  `<p class="disc">The color shows how much help Lulu gives first. Tap a routine to change it.</p>`}
+
+/* medications: Lulu records what Mary tells her about each dose. Self-report, not a pill sensor. */
+const MEDS=[
+ {slot:'meds-am',l:'Morning',meds:[['Donepezil','10 mg','Memory',1],['Lisinopril','10 mg','Blood pressure',0]]},
+ {slot:'meds-pm',l:'Afternoon',meds:[['Vitamin D3','1,000 IU','Bones',0]]},
+ {slot:'evening',l:'Evening',meds:[['Memantine','10 mg','Memory',1]]}];
+const MEDNOTE={0:{evening:"I'm too tired tonight. I'll take them tomorrow."}};
+let medSel=6;
+const medR=s=>store.routines.find(r=>r.id===s.slot);
+const isMedR=r=>!!r&&MEDS.some(s=>s.slot===r.id);
+function doseState(s,ago){const r=medR(s);if(!r)return null;const tm=r.time;
+  if(ago>0){const i=6-ago,v=(DLOG[i]||{})[s.slot],q=(MEDNOTE[i]||{})[s.slot];if(v==null)return null;
+    if(v>=0){const [h,m]=tm.split(':').map(Number);return {k:'ok',txt:`${P()} said taken`,t:clock(new Date(2000,0,1,h,m+(ago*7+h)%13+1))}}
+    return q?{k:'no',txt:`${P()} said not taken`,q}:{k:'miss',txt:`No answer from ${P()}`}}
+  if(!todayRoutines().includes(r))return null;
+  const T=r.today;
+  if(T){if(T.refused&&!T.done)return {k:'no',txt:`${P()} said not taken`,t:T.t,q:T.why};
+    if(T.done)return {k:'ok',txt:`${P()} said taken`,t:T.t};
+    if(T.help)return {k:'help',txt:`${P()} asked for help`,t:T.t};
+    return {k:'open',txt:T.postponed?'Postponed':'In progress'}}
+  return tm<=nowHM()?{k:'open',txt:'Not reported yet'}:{k:'due',txt:'Due '+t12(tm)}}
+const CAPS={ok:'<rect x="1" y="1" width="18" height="30" rx="9" fill="#34c759"/><path d="M5.6 16.4l3 3 5.8-6.8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  no:'<rect x="1" y="1" width="18" height="30" rx="9" fill="#ff3b30"/><path d="M6 16h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+  open:'<rect x="1.5" y="1.5" width="17" height="29" rx="8.5" fill="#fff" stroke="#c7c7cc" stroke-width="1.4"/><path d="M1.5 16h17v6a8.5 8.5 0 0 1-17 0z" fill="#c7c7cc"/>',
+  due:'<rect x="1.5" y="1.5" width="17" height="29" rx="8.5" fill="#fff" stroke="#c7c7cc" stroke-width="1.4"/>'};
+const capK=k=>k==='miss'?'no':k==='help'?'open':k;
+const capSvg=k=>`<svg viewBox="0 0 20 32" aria-hidden="true">${CAPS[capK(k)]}</svg>`;
+const daySum=ds=>ds.some(d=>d.k==='no'||d.k==='miss')?'no':ds.length&&ds.every(d=>d.k==='ok')?'ok':ds.some(d=>d.k!=='due')?'open':'due';
+function medCard(){const st=MEDS.map(s=>({s,d:doseState(s,0)})).filter(x=>x.d),ok=st.filter(x=>x.d.k==='ok').length,no=st.filter(x=>x.d.k==='no').length,nx=st.find(x=>x.d.k==='due');
+  return `<button class="medcard" data-a="meds"><span class="mi">${svgI(IC.pill)}</span><span><b>Medications</b><small>${ok} of ${st.length} doses today${no?` · <em>${no} not taken</em>`:nx?` · next ${esc(t12(medR(nx.s).time))}`:''}</small></span><span class="mcaps">${st.map(x=>capSvg(x.d.k)).join('')}</span>${CHEV}</button>`}
+function vMeds(){
+  const days=[0,1,2,3,4,5,6].map(i=>{const a=6-i;return {a,ds:MEDS.map(s=>({s,d:doseState(s,a)})).filter(x=>x.d)}});
+  const all=days.flatMap(x=>x.ds.map(y=>y.d)),cnt=k=>all.filter(d=>d.k===k).length,sel=days[medSel];
+  const kn=sel.ds.filter(x=>x.d.k==='ok').length;
+  let h=`<div class="card">${chdr('pill','This week','#e5483a')}<div class="mstats"><div class="ok"><b>${cnt('ok')}</b><span>Taken</span></div><div class="no"><b>${cnt('no')}</b><span>Not taken</span></div><div><b>${cnt('miss')}</b><span>No answer</span></div></div>
+    <div class="mwk">${days.map((x,i)=>{const dt=dayAgo(x.a);return `<button data-a="medday" data-i="${i}" aria-pressed="${i===medSel}" aria-label="${esc(dayName(x.a))}"><small>${dt.toLocaleDateString([],{weekday:'narrow'})}</small>${capSvg(daySum(x.ds.map(y=>y.d)))}<span>${dt.getDate()}</span></button>`}).join('')}</div></div>
+  <div class="sech"><h3>${esc(dayName(sel.a))}</h3><span>${kn} of ${sel.ds.length} taken</span></div>`;
+  sel.ds.forEach(({s,d})=>{const r=medR(s),ask=sel.a===0&&['no','open'].includes(d.k)&&!(r.today&&r.today.help);
+    h+=`<div class="card dose" data-t="dose-${s.slot}"><div class="dh"><b>${s.l}</b><span>${esc(t12(r.time))}</span></div>
+      ${s.meds.map(([n,dz,w,c])=>`<div class="med"><span class="pi">${svgI(IC.pill)}</span><span><b>${esc(n)} ${esc(dz)}</b><small>${esc(w)}</small></span>${c?'<span class="crit">Critical</span>':''}</div>`).join('')}
+      <div class="dst ${d.k}">${capSvg(d.k)}<span>${esc(d.txt)}</span>${d.t?`<time>${esc(d.t)}</time>`:''}</div>
+      ${d.q&&!store.settings.privacy?`<blockquote>“${esc(d.q)}”</blockquote>`:''}
+      ${ask?`<div class="btnrow">${d.k==='no'?`<button class="pri" data-a="call">Call ${esc(P())}</button>`:''}<button class="${d.k==='no'?'sec':'pri'}" data-a="checkin" data-id="${s.slot}">Ask ${esc(P())}</button></div>`:''}</div>`});
+  return h+`<p class="disc">Lulu records what ${esc(P())} tells her. It can't see the pills, so treat this as her report. Check with ${esc(store.profile.doctor)} before changing anything.</p>`}
 function vEdit(){const r=D;
   return `<input class="tname" data-d="name" value="${esc(r.name)}" placeholder="Name this routine" aria-label="Routine name">
   <div class="glabel">Schedule</div>
@@ -1244,11 +1332,11 @@ function renderApp(){
   appDirty=false;
   const T={today:'Summary',routines:'Routines',family:'Family',insights:'Insights',profile:'Care profile'};
   const live=dDirty||isNew;
-  $('#appHead').innerHTML=sub==='chat'?`<div><button class="back" data-a="unchat">‹ Today</button><h2>${esc(P())}</h2></div><button class="callb" data-a="call" aria-label="Call ${esc(P())}"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg></button>`
+  $('#appHead').innerHTML=sub==='meds'?`<div><button class="back" data-a="unmeds">‹ Routines</button><h2>Medications</h2></div>`:sub==='chat'?`<div><button class="back" data-a="unchat">‹ Today</button><h2>${esc(P())}</h2></div><button class="callb" data-a="call" aria-label="Call ${esc(P())}"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg></button>`
     :appTab==='routines'&&editId?`<div class="navrow"><button class="back" data-a="back">${isNew?'Cancel':'‹ Routines'}</button><button class="savebtn" data-a="save" ${live?'':'disabled'}>${live?'Save':'Saved'}</button></div>`
     :`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div>${appTab==='routines'?'<button class="addr" data-a="newr" aria-label="New routine">+</button>':`<span class="me" aria-label="Signed in as ${esc(CG())}"><img src="assets/avatars/sarah.jpg" alt=""></span>`}`;
-  scr.innerHTML=sub==='chat'?vChat():appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='family'?vFamily():appTab==='insights'?vInsights():vProfile();
-  $('#wash').dataset.t=sub==='chat'?'today':appTab==='routines'&&editId?'edit':appTab;
+  scr.innerHTML=sub==='meds'?vMeds():sub==='chat'?vChat():appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='family'?vFamily():appTab==='insights'?vInsights():vProfile();
+  $('#wash').dataset.t=sub==='meds'?'routines':sub==='chat'?'today':appTab==='routines'&&editId?'edit':appTab;
   $('#tabbar').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${appTab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
   $('#sbTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
 }
@@ -1341,6 +1429,9 @@ phone.addEventListener('click',e=>{
   if(a==='delroutine'&&r){store.routines=store.routines.filter(x=>x!==r);editId=null;D=null;dDirty=false}
   if(a==='chat'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q&&q.kind==='message')q.done=true;sub='chat';renderApp();$('#appBody').scrollTop=1e6;return}
   if(a==='unchat'){sub=null}
+  if(a==='meds'){appTab='routines';editId=null;sub='meds';medSel=6;renderApp();$('#appBody').scrollTop=0;return}
+  if(a==='unmeds'){sub=null}
+  if(a==='medday'){medSel=+b.dataset.i}
   if(a==='qr'){chatSend(b.dataset.t);return}
   if(a==='sugp-x'){store.sugPlants=true}
   if(a==='gotoset'){appTab='profile';sub=null;renderApp();$('#appBody').scrollTop=0;return}
@@ -1596,6 +1687,16 @@ const libLine=i=>{const it=store.lib[i%store.lib.length];return `the picture ${i
 const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
 const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$/.test(s)?s:s+'.'};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+const REFUSE=/\b(i don'?t (want|wanna)( to)?( take)?|do not want|won'?t take|not (going to|gonna) take|i'?m not taking|refuse|no more pills|(gives?|giving) me (a )?(headache|stomach ?ache|upset stomach)|makes? me (feel )?(sick|dizzy|nauseous|woozy|funny)|(they|it|those|these) (make|makes|give|gives) me)\b/;
+const PILLS=/\b(pill|pills|medicine|medicines|medication|medications|meds|tablet|tablets)\b/;
+function refuseMed(r,raw){const s=MEDS.find(x=>x.slot===r.id);if(!r.today)r.today={max:r.level,done:false,t:clock(),at:Date.now()};
+  const T=r.today;T.refused=true;T.why=raw.trim();T.done=false;T.postponed=false;T.t=clock();ctx=null;
+  const lbl=s?`${s.l.toLowerCase()} medication`:r.name.toLowerCase(),side=/headache|stomach|sick|dizzy|nause|woozy|funny/.test(raw.toLowerCase());
+  log('routine',`${s?s.l+' medication':r.name}: ${P()} said not taken`);
+  askCaregiver(`${P()} didn't take her ${lbl}`+(store.settings.privacy?'':`: "${T.why}"`),'meds');
+  return say(`That's okay, ${P()}. I won't push. `+(side?`I'll tell ${CG()}, so she can ask ${store.profile.doctor} about how it makes you feel.`:`I'll let ${CG()} know.`),'tired')}
+function medNow(){const tr=todayRoutines(),hm=nowHM(),open=MEDS.map(medR).filter(r=>r&&tr.includes(r)&&!(r.today&&(r.today.done||r.today.refused)));
+  return open.filter(r=>r.time<=hm).pop()||open[0]||null}
 function askCaregiver(text,kind){store.requests.unshift({id:String(Date.now()+Math.random()),t:clock(),text,kind,done:false});notify(text);log(kind==='alert'?'alert':'request',text)}
 function upcoming(n){const hm=nowHM();return todayRoutines().filter(r=>!(r.today&&r.today.done)&&r.time>=hm).slice(0,n)}
 let planAt=0;
@@ -1624,6 +1725,7 @@ function checkIn(r,src){r.checked=true;ctx={type:'checkin',r};log('routine',`${r
 function routineCtx(t){
   const c=ctx,r=c.r,T=r.today;
   if(/\b(later|not now|stop|skip|another time|cancel)\b/.test(t)){ctx=null;T.postponed=true;log('routine',`${r.name}: postponed by ${P()}`);const pm=r.o&&(r.o.post.match(/(\d+) min/)||(/1 hour/.test(r.o.post)?[0,60]:null));if(pm)setTimeout(()=>{if(r.today&&!r.today.done&&!isPaused()&&mode==='idle'&&!ctx){r.today=null;runRoutine(r,'schedule')}},pm[1]*60000);return say(pm?`That's okay. I'll ask again in ${pm[1]==60?'an hour':pm[1]+' minutes'}.`:"That's okay. We can do it a little later.")}
+  if(REFUSE.test(t)&&(isMedR(r)&&r.id!=='evening'||PILLS.test(t)||/pill/i.test(r.steps[c.step]||'')))return refuseMed(r,c.raw||t);
   if(ALLDONE.test(t))return finishRoutine(c,c.level>=2&&c.step<r.steps.length-1);
   const helpRe=/\b(help|hint|how|where|don'?t know|can'?t|cannot|not sure|confused|lost|forgot)\b/;
   const doneRe=/\b(done|finished|complete|completed|did it|all set|next|got it|ok|okay|yes|ready)\b/;
@@ -1656,7 +1758,7 @@ function moodReply(t){
   return null}
 function onCtx(t,raw){
   const c=ctx;
-  if(c.type==='routine')return routineCtx(t);
+  if(c.type==='routine'){c.raw=raw;return routineCtx(t)}
   if(c.type==='msg-hear'){if(NO.test(t)){ctx=null;return say("Okay, I'll keep it for later.")}if(YES.test(t)){ctx={type:'msg-ask',to:c.m.from};return say(`${c.m.from} says: ${ok(c.m.text)} Would you like to reply?`,'happy')}}
   if(c.type==='msg-ask'){if(NO.test(t)){ctx=null;return say('Okay. Just ask me if you change your mind.')}if(YES.test(t)){ctx={type:'msg-reply',to:c.to};return say("Say your reply, and I'll send it.")}}
   if(c.type==='msg-reply'){ctx={type:'msg-confirm',to:c.to,text:raw};return say(`You said: ${ok(raw)} Should I send it?`)}
@@ -1671,6 +1773,7 @@ function onCtx(t,raw){
     return say(`That's alright. The words were ${c.words.join(', ')}. We'll play again another time.`)}
   if(c.type==='mood'){ctx=null;return moodReply(t)}
   if(c.type==='checkin'){const r=c.r;
+    if(isMedR(r)&&REFUSE.test(t))return refuseMed(r,raw);
     if(YES.test(t)||ALLDONE.test(t)||/\b(did|finished|done|took|watered|ate)\b/.test(t)){ctx=null;markSaid(r);return say(pick([`Wonderful. I'll mark ${r.name.toLowerCase()} as done.`,`Thank you, ${P()}. I'll mark it done.`]),'happy')}
     if(NO.test(t)||/\b(not yet|forgot|haven'?t|didn'?t)\b/.test(t)){ctx={type:'checkin-now',r};return say("That's okay. Would you like to do it now?")}
     return say(`Did you finish ${r.name.toLowerCase()}? You can say yes or no.`)}
@@ -1679,6 +1782,7 @@ function onCtx(t,raw){
     if(!r.today)r.today={max:r.level,done:false,t:clock()};r.today.postponed=true;log('routine',`${r.name}: ${P()} will do it later`);return say("Okay. I'll remind you a little later.")}
   return null}
 const INTENTS=[
+  [/./,(t)=>{if(!PILLS.test(t)||!REFUSE.test(t))return null;const r=medNow();return r?refuseMed(r,heardRaw||t):null}],
   [/\b(take a break|be quiet|quiet for a while|pause|leave me alone|stop reminding|no more reminders)\b/,()=>{if(isPaused())return say("I'm resting already. Just say \"Lulu, I'm back\" when you want me.",'tired');if(!store.settings.marypause)return say(`${CG()} asked me to keep helping today, so I'll stay on. I'll keep my reminders gentle.`);ctx=null;setPause('For 1 hour',P());return say(`Of course. I'll be quiet for an hour. Just say "Lulu, I'm back" when you want me.`,'tired')}],
   [/\b(i'?m back|wake up|you can talk( now)?|come back|resume|unpause)\b/,()=>{if(!isPaused())return null;setPause('Off',P());return say(`I'm back. It's nice to hear from you, ${P()}.`,'happy')}],
   [/\bwhere('?s| is| are| did i (put|leave))\b/,t=>{const r=store.routines.find(r=>(KW[r.id]||[]).some(k=>t.includes(k)));if(!r)return null;store.whereAsks[r.id]=(store.whereAsks[r.id]||0)+1;log('voice',`Asked where ${r.thing.replace(/^your /,'her ')} ${/s$|and/.test(r.thing)?'are':'is'}`);
@@ -1751,6 +1855,15 @@ $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textCon
 
 /* ---------- demos: Mary talks to Lulu (left) while Sarah uses the app (right) ---------- */
 let demoRun=0,demoOn=null;
+const PARTS_TOUR=()=>[
+ [1,'Face display: big, simple eyes show when Lulu is listening, thinking or talking. No screens or menus to learn.',"This is my face. My eyes show you when I'm listening."],
+ [2,`Listening ring: lights up only while the microphone is on, so ${P()} always knows when Lulu can hear her.`,"This ring lights up when I'm listening, and only then."],
+ [3,'Speaker: slow, clear speech for hints, plus music and voice messages from family.','My speaker plays hints, music, and messages from your family.'],
+ [4,'Mic switch: a physical privacy switch. Slide it and the microphones turn off, but Help still works.','Slide this switch and I stop listening. Help still works.'],
+ [12,'Tilt motor: a small servo lets Lulu nod, a gentle sign that she heard.','This little motor lets me nod when I hear you.'],
+ [7,`Help button: one press asks ${CG()} for help. No words needed.`,`Press my button anytime, and I'll ask ${CG()} to help.`],
+ [6,'Knit sleeve: a soft, washable cover, so Lulu feels like part of the home, not a gadget.','My sleeve is soft, and it comes off for washing.'],
+ [8,`Weighted base: low and heavy, so Lulu stays put when ${P()} presses Help or bumps the counter.`,'My heavy base keeps me steady on the counter.']];
 const DEMOS={
  help:{n:'Asking for help',steps:9,async run(d){
    const r=store.routines.find(x=>x.id==='lunch');r.today=null;
@@ -1785,6 +1898,11 @@ const DEMOS={
    await d.tap($('#sheet2 [data-a=sharelib]'));await d.talk();
    await d.cap('Leo recorded a voice message. Sarah plays it on Lulu.');await d.show('[data-a=playvm][data-i="0"]');await d.tap('[data-a=playvm][data-i="0"]');await d.talk();
    await d.cap("Everything Lulu shares shows up in Sarah's activity feed.");await d.tab('today');await d.show('.feed2');await d.wait(2600)}},
+ parts:{n:'Inside Lulu',steps:10,async run(d){
+   if(!K3)return;d.undo(()=>K3.apart(false));
+   await d.cap('Lulu comes apart so you can see how she works. Each part does one simple job.');K3.apart(true);await d.wait(2000);
+   for(const [i,c,line] of PARTS_TOUR()){K3.card(i);await d.cap(c);await d.lulu(line);await d.wait(500)}
+   await d.cap('That is Lulu. Tap her anytime to take her apart, or tap a part to read more.');K3.apart(false);await d.wait(2400)}},
  mood:{n:'Mood + pause',steps:7,async run(d){
    await d.cap('Lulu checks in on how Mary is feeling.');await d.mary('Hi Lulu.');
    await d.cap('Mary is lonely today. Lulu notices and offers to reach Sarah.');await d.mary("I'm feeling a bit lonely today.");
@@ -1806,6 +1924,7 @@ async function runDemo(key){
     const dur=Math.min(1000,320+Math.abs(dd)*.6),t0=performance.now(),f=t=>{if(my!==demoRun)return res();const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;sc.scrollTop=a+dd*e;p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
   const d={
     cap:async t=>{live();n++;$('#youB').hidden=true;$('#dcapK').textContent=`${D0.n} · ${n} of ${D0.steps}`;$('#dcapT').textContent=t;$('#dcapP').style.width=Math.min(100,n/D0.steps*100)+'%';await wait(900)},
+    lulu:async t=>{live();say(t);await talk()},
     mary:async t=>{live();lastRaw='';$('#youB small').textContent=P();await handle(t);live();await talk()},
     talk,wait,undo:f=>undo.push(f),
     show:async(t,off=90)=>{live();const e=el(t);if(!e||!sc.contains(e))return;await scrollTo(sc.scrollTop+(e.getBoundingClientRect().top-sc.getBoundingClientRect().top)/K()-off);live();await wait(250)},
@@ -1992,7 +2111,7 @@ root.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material&&o.material.isMeshBasic
 face.material.toneMapped=false;
 function paintFace(src){fc.clearRect(0,0,1024,680);rr(fc,0,0,1024,680,248,'#262226');rr(fc,15,16,994,648,235,'#393638');let bg=fc.createLinearGradient(0,0,280,650);bg.addColorStop(0,'#2c2c31');bg.addColorStop(.56,'#121419');bg.addColorStop(1,'#0b0c10');rr(fc,24,25,976,630,225,bg);
   fc.save();fc.beginPath();fc.roundRect(24,25,976,630,225);fc.clip();fc.imageSmoothingEnabled=false;fc.globalCompositeOperation='screen';fc.drawImage(src,96,130,832,416);fc.restore();ft.needsUpdate=true}
-function focusPart(i){groups.forEach((g,j)=>g.traverse(o=>{if(!o.material)return;const low=i>=0&&i!==j;o.material.transparent=low||!!o.material.userData.wasT;o.material.opacity=low?.12:1;o.material.depthWrite=!low;o.material.needsUpdate=true}))}
+function focusPart(i){groups.forEach((g,j)=>g.traverse(o=>{if(!o.material)return;const low=i>=0&&i!==j;o.material.transparent=low||!!o.material.userData.wasT;o.material.opacity=low?.2:1;o.material.depthWrite=!low;o.material.needsUpdate=true}))}
 const helpMeshes=[help];root.traverse(o=>{if(o.material&&o.material.map===et)helpMeshes.push(o)});
 return {root,groups,moving,pivot,layout,nod,led,paintFace,focusPart,helpMeshes,info,descriptions}}
 /* ---------- 3D kitchen: Lulu as a soft pebble on the counter ---------- */
@@ -2155,11 +2274,12 @@ const K3=(()=>{
     if(pz)tmp.copy(off);else if(li)tmp.copy(ice).multiplyScalar(.85+.15*Math.sin(t*6));else if(th)tmp.copy(amber).multiplyScalar(.6+.4*Math.sin(t*5));else if(sp)tmp.copy(ice).multiplyScalar(.75);else tmp.copy(ice).multiplyScalar(.28+.08*Math.sin(t*1.5));
     PB.led.material.color.copy(tmp);
     if(!drag){V.yaw+=((rest.yaw+px*.05)-V.yaw)*.03;V.pitch+=((rest.pitch-py*.025)-V.pitch)*.03}
-    const k=ease(ex),dd=V.dist*(1-.02*k),ty2=tgt.y+.9*k,tx2=tgt.x-1.25*k,cp=Math.cos(V.pitch);cam.position.set(tx2+dd*Math.sin(V.yaw)*cp,ty2+dd*Math.sin(V.pitch),tgt.z+dd*Math.cos(V.yaw)*cp);cam.lookAt(tx2,ty2,tgt.z);
+    const k=ease(ex),dd=V.dist*(1-.26*k),ty2=tgt.y+1*k,tx2=tgt.x-.5*k,cp=Math.cos(V.pitch);cam.position.set(tx2+dd*Math.sin(V.yaw)*cp,ty2+dd*Math.sin(V.pitch),tgt.z+dd*Math.cos(V.yaw)*cp);cam.lookAt(tx2,ty2,tgt.z);
     R.render(scene,cam);bubbles(W0,H0);sB.style.visibility=yB.style.visibility=ex>.05?'hidden':''}
   requestAnimationFrame(tick);
-  return {fit};
+  return {fit,apart:setApart,card:showCard};
 })();
+if(!K3){const b=$('#demos [data-demo=parts]');if(b)b.remove()}
 
 setView(location.hash.slice(1)||'home');
 (()=>{let seen=false;try{seen=!!localStorage.getItem('hl-tour')}catch(e){}if(!seen&&!/notour/.test(location.search+location.hash)&&view==='home')setTimeout(startTour,900)})();
