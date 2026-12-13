@@ -27,7 +27,7 @@ export default async (req) => {
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
         model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
-        max_tokens: 200,
+        max_tokens: 300,
         system: PERSONA + "\n\nContext: " + String(body.context || "").slice(0, 800),
         messages,
       }),
@@ -37,7 +37,14 @@ export default async (req) => {
     const text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
     let out = { reply: text.trim(), mood: "default", anim: "none" };
     const m = text.match(/\{[\s\S]*\}/);
-    if (m) { try { out = { ...out, ...JSON.parse(m[0]) }; } catch {} }
+    let parsed = false;
+    if (m) { try { out = { ...out, ...JSON.parse(m[0]) }; parsed = true; } catch {} }
+    if (!parsed && /"reply"/.test(text)) {
+      // cut-off or messy JSON: pull the fields out one by one so raw JSON never reaches Mary
+      const g = (k) => (text.match(new RegExp(`"${k}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)`)) || [])[1];
+      const rep = g("reply");
+      if (rep) out = { reply: rep.replace(/\\"/g, '"').replace(/\\n/g, " "), mood: g("mood") || "default", anim: g("anim") || "none" };
+    }
     return Response.json(out);
   } catch {
     return new Response("Chat request failed", { status: 502 });

@@ -834,6 +834,13 @@ body.k3 .stage.three-on .mutefab[aria-pressed=true]{background:#1b1c1e;color:#ff
 .yav{display:none}
 body.k3 .stage.three-on .convo .you{overflow:visible}
 body.k3 .stage.three-on .convo .you .yav{display:block;position:absolute;left:-48px;bottom:-4px;width:40px;height:40px;border-radius:50%;object-fit:cover;border:2.5px solid #fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+
+/* no title bar: "Meet Lulu" floats over the kitchen */
+body.k3 .wrap{position:relative}
+body.k3 header{position:absolute;top:0;left:0;z-index:8;padding:14px 20px;background:none;pointer-events:none}
+body.k3 header h1{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+body.k3 .stage.three-on .dcap{top:72px}
+@media(max-width:900px){body.k3 header{padding:12px 16px}body.k3 .stage.three-on .dcap{top:62px}}
 </style>
 </head>
 <body>
@@ -1940,6 +1947,7 @@ You only speak aloud, so reply in one or two short, warm, plain sentences (under
 Reply with only JSON: {"reply": string, "mood": "default"|"happy"|"tired"|"angry", "anim": "none"|"laugh"|"confused"}. "mood" is the face Lulu makes; use "tired" for sad, sympathetic or sleepy. Use "laugh" only for jokes.`;
   try{
     const r=sample?await sample.json([{role:'user',content:RULES},...turns.slice(-8)],{modelTier:'quick',cache:false}):await cloudChat(CONTEXT);
+    const raw=String(r&&r.reply||''),js=/^\s*\{/.test(raw)?(raw.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)/)||[])[1]:null;if(js!=null&&r){r.reply=js.replace(/\\"/g,'"').replace(/\\n/g,' ');const mo=raw.match(/"mood"\s*:\s*"(\w+)/),an=raw.match(/"anim"\s*:\s*"(\w+)/);if(mo)r.mood=mo[1];if(an)r.anim=an[1]}
     const reply=String(r&&r.reply||'').slice(0,500).trim()||"Sorry, I lost my train of thought. Could you say that again?";
     const mood=['default','happy','tired','angry'].includes(r&&r.mood)?r.mood:'default';
     return say(reply,mood,r&&r.anim);
