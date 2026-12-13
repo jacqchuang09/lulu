@@ -779,6 +779,36 @@ body.k3 .stage.three-on:has(.dcap:not([hidden])) .k3x,body.k3 .stage.three-on:ha
 .scr .medr .crt{grid-column:2/4;border:1.5px solid #d1d1d6;background:#fff;border-radius:8px;font-size:10px;font-weight:700;color:#8e8e93;cursor:pointer;padding:0}
 .scr .medr .crt[aria-pressed=true]{background:#fde8e6;border-color:#f3b4ad;color:#b42318}
 .scr .mnote{display:block;font-size:12px;color:var(--mut);margin-top:6px;line-height:1.35}
+
+/* 3D layout: demos menu top right, talk + ideas behind one round button */
+.k3top,.talkfab,.talkpop{display:none}
+body.k3 .stage.three-on .rail{display:none}
+body.k3 .stage.three-on .k3top{display:flex;gap:8px;align-items:flex-start;position:absolute;top:14px;right:14px;z-index:7}
+body.k3 .stage.three-on .k3top .k3x{position:static}
+.dwrap{position:relative}
+body.k3 .stage.three-on .dbtn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#f05a6a,#8f86d8);box-shadow:0 8px 24px -14px rgba(0,0,0,.35);cursor:pointer}
+body.k3 .stage.three-on .dbtn svg{width:12px;height:12px;transition:transform .2s}.dwrap.open .dbtn svg{transform:rotate(180deg)}
+body.k3 .stage.three-on .dbtn.stop{background:#1b1c1e}
+body.k3 .stage.three-on .dwrap .demos{display:none;position:absolute;right:0;top:calc(100% + 8px);width:210px;flex-direction:column;align-items:stretch;gap:6px;padding:10px;border:0;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;box-shadow:0 16px 36px -18px rgba(0,0,0,.4)}
+body.k3 .stage.three-on .dwrap.open .demos{display:flex}
+body.k3 .stage.three-on .dwrap .demos span{display:none}
+body.k3 .stage.three-on .dwrap .demos button{font-size:14px;padding:8px 12px;text-align:left;white-space:nowrap}
+body.k3 .stage.three-on .talkfab{display:grid;place-items:center;position:absolute;left:16px;bottom:16px;z-index:7;width:58px;height:58px;border-radius:50%;border:0;background:#e5483a;color:#fff;box-shadow:0 12px 28px -12px rgba(160,40,30,.6);cursor:pointer;transition:background .2s,transform .15s}
+body.k3 .stage.three-on .talkfab:hover{transform:scale(1.05)}
+body.k3 .stage.three-on .talkfab svg{width:26px;height:26px}
+body.k3 .stage.three-on.talk-open .talkfab{background:#1b1c1e;box-shadow:0 12px 28px -12px rgba(0,0,0,.5)}
+body.k3 .stage.three-on[data-m=listening] .talkfab{animation:fabpulse 1.3s ease-out infinite}
+@keyframes fabpulse{0%{box-shadow:0 0 0 0 rgba(229,72,58,.55)}100%{box-shadow:0 0 0 18px rgba(229,72,58,0)}}
+body.k3 .stage.three-on .talkpop{position:absolute;left:16px;bottom:86px;z-index:7;width:min(420px,calc(100% - 32px));max-height:calc(100% - 110px);overflow:auto;padding:14px;border-radius:22px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px -20px rgba(0,0,0,.45);flex-direction:column;gap:10px}
+body.k3 .stage.three-on.talk-open .talkpop{display:flex;animation:bpop .25s cubic-bezier(.2,1.3,.4,1);transform-origin:bottom left}
+body.k3 .stage.three-on .talkpop .rh{margin:0;color:#6b655e}
+body.k3 .stage.three-on .talkpop .chips{display:flex;flex-wrap:wrap;gap:6px}
+body.k3 .stage.three-on .talkpop .chips button{font-size:13px;padding:6px 11px;background:#fff;border-color:#e6e1da;color:#17181b}
+body.k3 .stage.three-on .talkpop .talkbar{position:static;transform:none;width:auto;left:auto;bottom:auto;padding-top:4px;border-top:1px dashed rgba(0,0,0,.12)}
+body.k3 .stage.three-on .talkpop .talk{box-shadow:none;background:#f4f1ec}
+body.k3 .stage.three-on .talkpop .hint{text-align:left;font-size:12px}
+body.k3 .stage.three-on .dcap{left:14px;right:170px;max-width:640px;margin:0}
+@media(max-width:900px){body.k3 .stage.three-on .k3top{top:12px;right:12px}body.k3 .stage.three-on .dcap{left:12px;right:12px;top:58px}body.k3 .stage.three-on .dwrap .demos{width:190px}}
 </style>
 </head>
 <body>
@@ -792,6 +822,9 @@ body.k3 .stage.three-on:has(.dcap:not([hidden])) .k3x,body.k3 .stage.three-on:ha
 
 <main id="mainView">
 <section class="stage" aria-label="Lulu">
+  <div class="k3top"><div class="dwrap" id="dwrap"><button class="dbtn" id="demosBtn" aria-haspopup="true" aria-expanded="false">Demos</button></div></div>
+  <button class="talkfab" id="talkFab" aria-label="Talk to Lulu: ideas, microphone and typing" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg></button>
+  <div class="talkpop" id="talkPop" role="dialog" aria-label="Talk to Lulu"></div>
   <button class="k3x" id="k3x" aria-pressed="false">See inside Lulu</button><div class="k3card" id="k3card" hidden aria-live="polite"></div>
   <div class="scene3d" id="scene3d" aria-label="Lulu on a kitchen counter. Drag to look around, tap Lulu to say hi."></div>
   <div class="dcap" id="dcap" hidden aria-live="polite"><small id="dcapK"></small><span id="dcapT"></span><div class="dbar"><i id="dcapP"></i></div></div>
@@ -1572,7 +1605,7 @@ addEventListener('hashchange',()=>setView(location.hash.slice(1)));
 const statusEl=$('#status'),statusText=$('#statusText'),mic=$('#mic');
 const STAT={idle:'Tap the mic or press Space',listening:'Listening…',thinking:'Thinking…',speaking:'Speaking'};
 let mode='idle';
-function setMode(m){mode=m;statusEl.dataset.m=m;statusText.textContent=STAT[m];
+function setMode(m){mode=m;statusEl.dataset.m=m;const sg=document.querySelector('.stage');if(sg)sg.dataset.m=m;statusText.textContent=STAT[m];
   S.boost=m==='listening'?4:0;S.hold=m!=='idle';
   if(m==='listening'){S.fx=.5;S.fy=.5;robot.classList.remove('listen');void robot.offsetWidth;robot.classList.add('listen')}
   if(m==='thinking'){S.fx=.9;S.fy=0}
@@ -1896,6 +1929,8 @@ $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textCon
 
 /* ---------- demos: Mary talks to Lulu (left) while Sarah uses the app (right) ---------- */
 let demoRun=0,demoOn=null;
+const CHEVD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function syncDemoBtn(){const b=$('#demosBtn');if(!b)return;b.innerHTML=demoOn?'■ Stop demo':'Demos '+CHEVD;b.classList.toggle('stop',!!demoOn);b.setAttribute('aria-label',demoOn?'Stop demo':'Demos')}
 const PARTS_TOUR=()=>[
  [1,'Face display: big, simple eyes show when Lulu is listening, thinking or talking. No screens or menus to learn.',"This is my face. My eyes show you when I'm listening."],
  [2,`Listening ring: lights up only while the microphone is on, so ${P()} always knows when Lulu can hear her.`,"This ring lights up when I'm listening, and only then."],
@@ -1978,11 +2013,11 @@ async function runDemo(key){
   stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');
   Object.assign(store.settings,{pause:'Off',pauseUntil:0,notif:true,marypause:true,privacy:false});
   editId=null;D=null;dDirty=false;isNew=false;sub=null;appTab='today';insView='independence';wkSel=6;renderApp();sc.scrollTop=0;
-  demoOn=key;$('#dcap').hidden=false;$('#youB').hidden=true;document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'});$('#demos').querySelectorAll('button').forEach(b=>{const me=b.dataset.demo===key;b.setAttribute('aria-pressed',me);b.textContent=me?'■ Stop demo':b.dataset.label;b.disabled=!me});
+  demoOn=key;syncDemoBtn();$('#dcap').hidden=false;$('#youB').hidden=true;document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'});$('#demos').querySelectorAll('button').forEach(b=>{const me=b.dataset.demo===key;b.setAttribute('aria-pressed',me);b.textContent=me?'■ Stop demo':b.dataset.label;b.disabled=!me});
   try{await D0.run(d);await wait(600);$('#dcapK').textContent=`${D0.n} · done`;$('#dcapT').textContent='Try it yourself: talk to Lulu, or tap around the app.';$('#dcapP').style.width='100%'}
   catch(e){if(e!=='stopped')console.error(e)}
-  finally{undo.forEach(f=>f());if(my===demoRun){demoOn=null;$('#youB small').textContent=P();$('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false});tp.classList.remove('on');setTimeout(()=>{if(!demoOn&&my===demoRun)$('#dcap').hidden=true},5000)}}}
-function stopDemo(){demoRun++;demoOn=null;stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');$('#dcap').hidden=true;$('#youB small').textContent=P();$('#dtap').classList.remove('on');
+  finally{undo.forEach(f=>f());if(my===demoRun){demoOn=null;syncDemoBtn();$('#youB small').textContent=P();$('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false});tp.classList.remove('on');setTimeout(()=>{if(!demoOn&&my===demoRun)$('#dcap').hidden=true},5000)}}}
+function stopDemo(){demoRun++;demoOn=null;syncDemoBtn();stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');$('#dcap').hidden=true;$('#youB small').textContent=P();$('#dtap').classList.remove('on');
   $('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false})}
 $('#demos').querySelectorAll('button').forEach(b=>b.dataset.label=b.textContent);
 $('#demos').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(demoOn)return stopDemo();runDemo(b.dataset.demo)};
@@ -2167,6 +2202,18 @@ const K3=(()=>{
   R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
   R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.98;
   host.appendChild(R.domElement);document.querySelector('.stage').classList.add('three-on');
+  (()=>{const stg=document.querySelector('.stage'),dw=$('#dwrap'),dB=$('#demosBtn'),tf=$('#talkFab'),tp=$('#talkPop');
+    $('.k3top').appendChild($('#k3x'));dw.appendChild($('#demos'));tp.append($('#rail .rh'),$('#chips'),stg.querySelector('.talkbar'));syncDemoBtn();
+    $('#samT').textContent="Hi, I'm Lulu. Tap the pad on my front and say good morning. The phone shows what Sarah sees.";
+    const setTalk=on=>{stg.classList.toggle('talk-open',on);tf.setAttribute('aria-expanded',on)};
+    const setMenu=on=>{dw.classList.toggle('open',on);dB.setAttribute('aria-expanded',on)};
+    tf.onclick=()=>setTalk(!stg.classList.contains('talk-open'));
+    $('#chips').addEventListener('click',e=>{if(e.target.closest('button'))setTalk(false)});
+    $('#typeForm').addEventListener('submit',()=>setTalk(false));
+    dB.onclick=()=>{if(demoOn)return stopDemo();setMenu(!dw.classList.contains('open'))};
+    $('#demos').addEventListener('click',()=>setMenu(false));
+    document.addEventListener('pointerdown',e=>{if(!dw.contains(e.target))setMenu(false);if(!tp.contains(e.target)&&!tf.contains(e.target))setTalk(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){setTalk(false);setMenu(false)}})})();
   const scene=new T.Scene();scene.background=new T.Color('#e9e2d8').convertSRGBToLinear();
   const cam=new T.PerspectiveCamera(33,1,.1,300);
   let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
