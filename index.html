@@ -1582,7 +1582,7 @@ let tts=null,dict=null,sample=null,ttsOff=false,dictState='loading';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* Outside Claude: the browser's own speech recognition (Chrome, Edge, Safari over https) and speech synthesis */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const HINT_OK='Tap the mic (or press Space), speak, then pause. Tap Lulu to see inside her.';
+const HINT_OK='Tap the mic (or press Space), speak, then pause. Tap her front pad to pause her, or tap Lulu to see inside.';
 const cl=window.claude;
 if(cl&&cl.use){
   cl.use('tts').then(t=>{tts=t;if(t){t.onState(({state})=>{if(mode==='speaking')S.speaking=state==='speaking'||state==='starting'})}}).catch(()=>{});
@@ -1728,6 +1728,13 @@ function refuseMed(r,raw){const s=medSlots().find(x=>x.slot===r.id);if(!r.today)
   return say(`That's okay, ${P()}. I won't push. `+(side?`I'll tell ${CG()}, so she can ask ${store.profile.doctor} about how it makes you feel.`:`I'll let ${CG()} know.`),'tired')}
 function medNow(){const tr=todayRoutines(),hm=nowHM(),open=medSlots().map(medR).filter(r=>r&&tr.includes(r)&&!(r.today&&(r.today.done||r.today.refused)));
   return open.filter(r=>r.time<=hm).pop()||open[0]||null}
+/* touch pad: one tap pauses whatever Lulu is doing, the next tap (or talking to her) resumes */
+let held=null;
+function touchPad(){
+  if(held){const h=held;held=null;log('voice',`${P()} tapped Lulu to carry on`);if(h.ctx&&h.ctx.type==='routine'){ctx=h.ctx;const c=ctx,r=c.r;return say(c.level>=2&&r.steps[c.step]?`Okay, let's keep going. Step ${c.step+1}: ${ok(r.steps[c.step])}`:`Okay, let's keep going. ${ok(r.reminder)}`,'happy')}
+    return say(`I'm here, ${P()}. Just talk to me when you're ready.`,'happy')}
+  held={ctx,at:Date.now()};ctx=null;stopSpeech();setMode('idle');log('voice',`${P()} tapped Lulu to pause`);
+  $('#samT').textContent='Paused. Tap me again when you are ready.'}
 function askCaregiver(text,kind){store.requests.unshift({id:String(Date.now()+Math.random()),t:clock(),text,kind,done:false});notify(text);log(kind==='alert'?'alert':'request',text)}
 function upcoming(n){const hm=nowHM();return todayRoutines().filter(r=>!(r.today&&r.today.done)&&r.time>=hm).slice(0,n)}
 let planAt=0;
@@ -1840,6 +1847,7 @@ const heardWords=l=>{if(heardRaw)store.words.unshift([l,heardRaw,clock()])};
 async function handle(raw){
   if(raw.trim().toLowerCase()===lastRaw&&Date.now()-lastRawAt<2500)return;lastRaw=raw.trim().toLowerCase();lastRawAt=Date.now();heardRaw=raw.trim();
   showYou(raw,false);
+  if(held){if(held.ctx&&!ctx)ctx=held.ctx;held=null}
   const t=raw.toLowerCase().replace(/[^\w\s'?]/g,' ').replace(/\s+/g,' ').trim().replace(/^(ok |okay )?(hey |hi )?lulu\b ?/,m=>/hi|hey/.test(m)&&raw.trim().split(/\s+/).length<=3?'hi ':'');
   turns.push({role:'user',content:raw});
   if(!/when (is|will|does)/.test(t))log('voice',store.settings.privacy?'Talked with Lulu':`"${raw.length>70?raw.slice(0,70)+'…':raw}"`);
@@ -1890,9 +1898,9 @@ const PARTS_TOUR=()=>[
  [1,'Face display: big, simple eyes show when Lulu is listening, thinking or talking. No screens or menus to learn.',"This is my face. My eyes show you when I'm listening."],
  [2,`Listening ring: lights up only while the microphone is on, so ${P()} always knows when Lulu can hear her.`,"This ring lights up when I'm listening, and only then."],
  [3,'Speaker: slow, clear speech for hints, plus music and voice messages from family.','My speaker plays hints, music, and messages from your family.'],
- [4,'Mic switch: a physical privacy switch. Slide it and the microphones turn off, but Help still works.','Slide this switch and I stop listening. Help still works.'],
+ [4,'Mic switch: a physical privacy switch. Slide it and the microphones turn off, but the touch pad still works.','Slide this switch and I stop listening. You can still tap me.'],
  [12,'Tilt motor: a small servo lets Lulu nod, a gentle sign that she heard.','This little motor lets me nod when I hear you.'],
- [7,`Help button: one press asks ${CG()} for help. No words needed.`,`Press my button anytime, and I'll ask ${CG()} to help.`],
+ [7,`Touch pad: one gentle tap and Lulu stops talking. Tap again and she picks up where she left off. ${P()} never has to remember a command.`,"If I'm ever too much, just tap me here and I'll pause."],
  [6,'Knit sleeve: a soft, washable cover, so Lulu feels like part of the home, not a gadget.','My sleeve is soft, and it comes off for washing.'],
  [8,`Weighted base: low and heavy, so Lulu stays put when ${P()} presses Help or bumps the counter.`,'My heavy base keeps me steady on the counter.']];
 const DEMOS={
@@ -1979,7 +1987,8 @@ $('#demos').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(demoO
 
 const SESSION_HM=nowHM();
 setInterval(()=>{const hm=nowHM();if(isPaused()&&store.settings.pauseUntil&&Date.now()>store.settings.pauseUntil)setPause('Off','Lulu');const quiet=r=>r.qs>r.qe?(hm>=r.qs||hm<r.qe):(hm>=r.qs&&hm<r.qe);todayRoutines().forEach(r=>{if(r.time===hm&&!r.today&&mode==='idle'&&!ctx&&!isPaused()&&!quiet(r))runRoutine(r,'schedule')});
-  if(mode==='idle'&&!ctx&&!isPaused()&&!demoOn){const now=Date.now(),mins=t=>{const [a,b]=t.split(':').map(Number);return a*60+b},cur=mins(hm);const due=todayRoutines().find(r=>!quiet(r)&&!r.checked&&(r.today?(!r.today.done&&!r.today.help&&r.today.at&&now-r.today.at>30*60000):(r.time>=SESSION_HM&&cur-mins(r.time)>=30)));if(due)checkIn(due,'auto')}if(view==='home'&&appTab==='today')renderApp()},30000);
+  if(held&&Date.now()-held.at>10*60e3){const h=held;held=null;if(h.ctx&&h.ctx.type==='routine'&&h.ctx.r.today)h.ctx.r.today.postponed=true}
+  if(mode==='idle'&&!ctx&&!isPaused()&&!demoOn&&!held){const now=Date.now(),mins=t=>{const [a,b]=t.split(':').map(Number);return a*60+b},cur=mins(hm);const due=todayRoutines().find(r=>!quiet(r)&&!r.checked&&(r.today?(!r.today.done&&!r.today.help&&r.today.at&&now-r.today.at>30*60000):(r.time>=SESSION_HM&&cur-mins(r.time)>=30)));if(due)checkIn(due,'auto')}if(view==='home'&&appTab==='today')renderApp()},30000);
 /* full-screen panel mirrors the conversation and status */
 const mirror=(from,to,wrap)=>new MutationObserver(()=>{$(to).textContent=$(from).textContent;if(wrap)$(wrap).hidden=!$(from).textContent}).observe($(from),{childList:true,characterData:true,subtree:true});
 mirror('#samT','#dSam');mirror('#youT','#dYou','#dYouW');$('#dSam').textContent=$('#samT').textContent;
@@ -2014,8 +2023,10 @@ function rr(c,x,y,w,h,r,col){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r
 function label(c,txt,x,y,font,col){c.font='bold '+font+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(txt,x,y)}
 function panel(p,w,h,y,off,t,rear=false){let g=grid(48,32,(u,v)=>{let x=(u-.5)*w,Y=y+(v-.5)*h;return [rear?-x:x,Y+(p===head?.53:0),(rear?-1:1)*(depth(x,Y)+off)]});return obj(p,g,new T.MeshBasicMaterial({map:t,alphaTest:.5}))}
 const face=panel(head,1.74,1.155,.338,.016,ft);
-rr(bc,0,0,512,256,128,'#fff8ed');label(bc,'Help',256,136,112,'#a72e21');
-const help=panel(root,.715,.357,-1.003,.045,bt);let [ec,et]=tex(512,256);rr(ec,0,0,512,256,128,'#9f2d20');panel(root,.765,.4,-1.014,.024,et);
+function padPaint(on){bc.clearRect(0,0,512,256);if(on){const g=bc.createRadialGradient(256,128,10,256,128,250);g.addColorStop(0,'#fffdf6');g.addColorStop(1,'#ffe2b8');rr(bc,0,0,512,256,128,g)}else rr(bc,0,0,512,256,128,'#f6efe6');
+  rr(bc,10,10,492,236,118,on?'rgba(255,255,255,.35)':'rgba(255,255,255,.22)');const c=on?'#e08a2e':'#d9cbbb';rr(bc,206,78,34,100,17,c);rr(bc,272,78,34,100,17,c);bt.needsUpdate=true}
+padPaint(false);
+const help=panel(root,.715,.357,-1.003,.03,bt);let [ec,et]=tex(512,256);rr(ec,0,0,512,256,128,'#e6d9ca');panel(root,.745,.385,-1.009,.022,et);
 let led=obj(head,new T.TorusGeometry(.080,.016,16,60),flat(0x8ff0ff),0,.143,.925);
 obj(head,new T.TorusGeometry(.114,.006,12,48),flat(0xffb29c),0,.143,.916);
 let [rc,rt]=tex(512,384);let sw=panel(head,.72,.54,.24,.014,rt,true);
@@ -2028,7 +2039,7 @@ const groups=[],guide=new T.Group();
 function part(name,x,y,z){let g=new T.Group();root.add(g);g.name=name;g.userData.offset=[x,y,z];groups.push(g);return g}
 const rc0=[...root.children],hc=[...head.children];root.updateMatrixWorld(true);
 let shadows=[];
-let housing=part('01  Coral enclosure',0,1.34,0),screen=part('02  Face display',-.8,1.34,2.35),ring=part('03  Listening ring',-.8,.98,2.35),audio=part('04  Speaker',.95,1.52,-1.85),mic=part('05  Mic switch',.95,.56,-1.85),pcb=part('06  Control board',0,-.09,0),band=part('07  Knit sleeve',0,-1.12,0),key=part('08  Help button',-.85,-.95,2.1),sole=part('09  Weighted base',0,-1.85,0);
+let housing=part('01  Coral enclosure',0,1.34,0),screen=part('02  Face display',-.8,1.34,2.35),ring=part('03  Listening ring',-.8,.98,2.35),audio=part('04  Speaker',.95,1.52,-1.85),mic=part('05  Mic switch',.95,.56,-1.85),pcb=part('06  Control board',0,-.09,0),band=part('07  Knit sleeve',0,-1.12,0),key=part('08  Touch pad',-.85,-.95,2.1),sole=part('09  Weighted base',0,-1.85,0);
 hc.forEach(o=>(o===face?screen:o===sw?mic:o.geometry.type==='TorusGeometry'?ring:housing).attach(o));
 for(let o of rc0){if(o===head||shadows.includes(o))continue;let p=o===sleeve?band:o===help||o.material.map===et?key:o.material.map===pt?band:o.position.y< -1.3?sole:band;p.attach(o)}
 root.remove(head);root.name='Lulu_Soft_Pebble';
@@ -2100,7 +2111,7 @@ box(port,0,-1.092,-.748,.28,.088,.154,steel);
 box(port,0,-1.092,-.826,.214,.055,.012,black);
 box(port,0,-1.092,-.836,.171,.016,.01,gold);
 disc(pad,-1.462,.722,.025,black);
-const descriptions=['Rounded shell','Matte face screen','Listening indicator','Voice and music','Audio privacy control','Runs the routine logic','Removable outer cover','Request assistance','Low center of gravity','Supports the face screen','Captures speech','Wireless connection','Drives the nod','Rotates the upper body','Supports the pivot','Distributes regulator','External regulator','Grip on the tabletop'];
+const descriptions=['Rounded shell','Matte face screen','Listening indicator','Voice and music','Audio privacy control','Runs the routine logic','Removable outer cover','Tap to pause or resume','Low center of gravity','Supports the face screen','Captures speech','Wireless connection','Drives the nod','Rotates the upper body','Supports the pivot','Distributes regulator','External regulator','Grip on the tabletop'];
 const targets=[[0,2.45,0],[-4.35,2.48,2.6],[-4.26,1.28,2.65],[2.45,2.64,-1.6],[4.34,1.32,-2.6],[0,-.26,0],[0,-1.98,0],[-3.75,-1.96,2.5],[0,-3.09,0],[-2.29,2.48,1.4],[4.38,2.58,-2.55],[2.78,-.26,-1.5],[-2.8,.92,1.8],[0,1.05,0],[2.73,.98,-1.8],[2.7,-1.45,-1.5],[4.28,-1.5,-2.65],[0,-3.94,0]];
 let moving=[0,1,2,3,4,9,10,13],pivot=-.485;
 root.updateMatrixWorld(true);
@@ -2116,10 +2127,10 @@ const info=[
 ['Interaction','The eyes and smile give Mary a visual cue when Lulu is listening or speaking.','A small screen would receive expressions from the control board. Its cable needs slack at the pivot.','Can Mary distinguish listening from resting across the room, even in daylight?'],
 ['Interaction','The ring signals when Lulu is listening. A second cue on the display would make the state clear without relying on color.','The microphone controller should drive the light from the actual capture state.','Verify that the light goes out immediately when the microphone is muted.'],
 ['Audio','Plays spoken hints, music and family recordings. A short familiar phrase can guide Mary through one step.','An amplifier would drive the speaker behind the rear grille. A gasket could limit shell vibration.','Check speech clarity with a TV playing and listen for rattles during movement.'],
-['Privacy','A physical switch would let Mary disable audio capture while keeping the Help button available.','The rear slider would disconnect the microphones electrically and signal the muted state to the display.','Verify no audio is captured after a restart with mute on. Can Mary reach the switch?'],
+['Privacy','A physical switch would let Mary disable audio capture while the touch pad keeps working.','The rear slider would disconnect the microphones electrically and signal the muted state to the display.','Verify no audio is captured after a restart with mute on. Can Mary reach the switch?'],
 ['Computing','Tracks the current routine and selects an approved cue when Mary asks for help.','Connects to the display, audio system and controls. A local copy of the routine could keep saved prompts available offline.','Disconnect Wi-Fi mid-routine. Check that pause still works and failed requests are clearly reported.'],
 ['Enclosure','The textured lower sleeve gives the base a soft finish and could be removed for washing.','It wraps around the fixed chassis with openings for Help and power. The top edge sits below the moving seam.','After washing, check for shrinkage, loose fabric and interference with the button.'],
-['Interaction','Mary can request a call without speaking. Lulu should distinguish a request from a confirmed response.','A tactile switch would signal the control board. The proposed long press pauses reminders.','Compare tap versus hold with a separate Pause button. Count unintended requests and missed pauses.'],
+['Interaction','A gentle tap stops Lulu mid-sentence and pauses what she is doing. Tap again and she picks up where she left off. Nothing to remember or press hard.','A capacitive sensor such as a TTP223 reads a copper electrode behind the thin front shell and signals the control board. The pad and the face light up to confirm the pause.','Test sensitivity through the shell, accidental touches when Lulu is moved, and whether older adults find and use it without instructions.'],
 ['Stability','Low ballast helps Lulu stay upright when Mary presses Help or the upper shell nods.','A dense plate would fasten below the chassis, above the rubber pad.','Check tipping and sliding with an off-center button press or a tug on the power cable.'],
 ['Enclosure','Holds the display in place so the visible eyes stay centered as Lulu moves.','A rigid frame behind the curved front window supports the display and attaches it to the upper shell.','Check screen alignment and clearance after repeated nods. Inspect for pressure marks and glare.'],
 ['Audio','Multiple microphones would capture Mary’s voice from different positions around a table.','The small board beneath the top shell would need clear acoustic openings and a connection to the mute circuit.','Try soft speech at several distances with background noise and the servo running.'],
@@ -2140,11 +2151,11 @@ function layout(e){groups.forEach((g,i)=>{g.position.fromArray(g.userData.offset
 layout(0);
 root.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material&&o.material.isMeshBasicMaterial);o.receiveShadow=true}});
 face.material.toneMapped=false;
-function paintFace(src){fc.clearRect(0,0,1024,680);rr(fc,0,0,1024,680,248,'#262226');rr(fc,15,16,994,648,235,'#393638');let bg=fc.createLinearGradient(0,0,280,650);bg.addColorStop(0,'#2c2c31');bg.addColorStop(.56,'#121419');bg.addColorStop(1,'#0b0c10');rr(fc,24,25,976,630,225,bg);
-  fc.save();fc.beginPath();fc.roundRect(24,25,976,630,225);fc.clip();fc.imageSmoothingEnabled=false;fc.globalCompositeOperation='screen';fc.drawImage(src,96,130,832,416);fc.restore();ft.needsUpdate=true}
+function paintFace(src,pz){fc.clearRect(0,0,1024,680);rr(fc,0,0,1024,680,248,'#262226');rr(fc,15,16,994,648,235,'#393638');let bg=fc.createLinearGradient(0,0,280,650);bg.addColorStop(0,'#2c2c31');bg.addColorStop(.56,'#121419');bg.addColorStop(1,'#0b0c10');rr(fc,24,25,976,630,225,bg);
+  fc.save();fc.beginPath();fc.roundRect(24,25,976,630,225);fc.clip();fc.imageSmoothingEnabled=false;fc.globalCompositeOperation='screen';if(pz)fc.globalAlpha=.12;fc.drawImage(src,96,130,832,416);fc.restore();if(pz){fc.globalAlpha=1;rr(fc,466,268,30,144,15,'#8ff0ff');rr(fc,528,268,30,144,15,'#8ff0ff')}ft.needsUpdate=true}
 function focusPart(i){groups.forEach((g,j)=>g.traverse(o=>{if(!o.material)return;const low=i>=0&&i!==j;o.material.transparent=low||!!o.material.userData.wasT;o.material.opacity=low?.2:1;o.material.depthWrite=!low;o.material.needsUpdate=true}))}
 const helpMeshes=[help];root.traverse(o=>{if(o.material&&o.material.map===et)helpMeshes.push(o)});
-return {root,groups,moving,pivot,layout,nod,led,paintFace,focusPart,helpMeshes,info,descriptions}}
+return {root,groups,moving,pivot,layout,nod,led,paintFace,focusPart,helpMeshes,info,descriptions,padPaint}}
 /* ---------- 3D kitchen: Lulu as a soft pebble on the counter ---------- */
 const K3=(()=>{
   const host=$('#scene3d');if(!window.THREE||!host||/no3d/.test(location.search))return null;
@@ -2256,7 +2267,7 @@ const K3=(()=>{
     else{const hit=pick(e);el.style.cursor=hit?'pointer':'grab'}});
   el.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was){rest.yaw=V.yaw;rest.pitch=V.pitch}if(was&&moved<6){const hit=pick(e);
     if(exT>.5){if(hit&&hit.part>=0)showCard(hit.part===sel?-1:hit.part);else setApart(false)}
-    else if(hit&&hit.help)handle('Can you help me?');else if(hit)setApart(true)}});
+    else if(hit&&hit.help)touchPad();else if(hit)setApart(true)}});
   el.addEventListener('pointercancel',()=>{drag=null});
   el.addEventListener('wheel',e=>{e.preventDefault();V.dist=Math.max(9,Math.min(22,V.dist+e.deltaY*.01))},{passive:false});
   el.addEventListener('dblclick',()=>{Object.assign(V,home);Object.assign(rest,home)});
@@ -2287,13 +2298,13 @@ const K3=(()=>{
 
   /* animate with Lulu's mode */
   const ice=new T.Color('#8ff0ff'),amber=new T.Color('#f0a500'),off=new T.Color('#3a3d42'),tmp=new T.Color();
-  let ry=0,rx=0,rz=0,lastBody='';
+  let ry=0,rx=0,rz=0,lastBody='',padOn=false;
   let lastR=0;
   function tick(now){requestAnimationFrame(tick);
     if(!(view==='home'||view==='face')||document.hidden||now-lastR<28)return;lastR=now;
-    const t=now/1000,dt=Math.min(.1,(now-(tick.p||now))/1000);tick.p=now;PB.paintFace(cv);
+    const t=now/1000,dt=Math.min(.1,(now-(tick.p||now))/1000);tick.p=now;PB.paintFace(cv,!!held);if(padOn!==!!held){padOn=!!held;PB.padPaint(padOn)}
     if(ex!==exT){ex+=Math.sign(exT-ex)*Math.min(Math.abs(exT-ex),dt*1.1);PB.layout(ex);const k=ease(ex);lulu.rotation.y=YAW0+(YAWX-YAW0)*k;mdl.position.y=(1.476+LIFT*k)*SC;props.forEach(o=>o.visible=ex<.15)}
-    const sp=mode==='speaking',li=mode==='listening',th=mode==='thinking',pz=typeof isPaused==='function'&&isPaused();
+    const sp=mode==='speaking',li=mode==='listening',th=mode==='thinking',pz=(typeof isPaused==='function'&&isPaused())||!!held;
     let tx=0,tz=0,ty=0;
     if(sp)tx=.035+.045*Math.sin(t*5.4);
     if(li)tx=-.07;
