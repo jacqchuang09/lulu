@@ -614,6 +614,23 @@ main:not(.face) .side{width:432px;padding:20px;border-radius:28px;background:rad
 .scr .tour .tap2{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(120,120,128,.45);box-shadow:0 0 0 2px rgba(255,255,255,.8),0 4px 14px rgba(0,0,0,.2);pointer-events:none;transform:scale(.4);opacity:0;transition:transform .22s,opacity .22s}
 .scr .tour .tap2.on{transform:scale(1);opacity:1}
 .scr .mav{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.12)}
+
+/* demos */
+.dcap{position:sticky;top:10px;z-index:6;background:#1b1c1e;color:#fff;border-radius:18px;padding:12px 16px 12px;display:grid;gap:3px;box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
+.dcap small{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#ff9a8f}
+.dcap span{font-size:17px;line-height:1.35}
+.dcap .dbar{height:3px;border-radius:2px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}
+.dcap .dbar i{display:block;height:100%;width:0;background:#ff9a8f;transition:width .4s}
+.demos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
+.demos span{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+.demos button{border:0;border-radius:999px;padding:9px 15px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,#f05a6a,#8f86d8)}
+.demos button:nth-of-type(2){background:linear-gradient(135deg,#2f9e6b,#3b82c4)}
+.demos button:nth-of-type(3){background:linear-gradient(135deg,#e5483a,#d99a1e)}
+.demos button:nth-of-type(4){background:linear-gradient(135deg,#8a5cc4,#5aa9f0)}
+.demos button[aria-pressed=true]{background:#1b1c1e}
+.demos button:disabled{opacity:.45;cursor:default}
+.scr .dtap{position:absolute;z-index:40;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(120,120,128,.45);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 14px rgba(0,0,0,.2);pointer-events:none;transform:scale(.4);opacity:0;transition:transform .22s,opacity .22s,left .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1)}
+.scr .dtap.on{transform:scale(1);opacity:1}
 </style>
 </head>
 <body>
@@ -627,6 +644,7 @@ main:not(.face) .side{width:432px;padding:20px;border-radius:28px;background:rad
 
 <main id="mainView">
 <section class="stage" aria-label="Lulu">
+  <div class="dcap" id="dcap" hidden aria-live="polite"><small id="dcapK"></small><span id="dcapT"></span><div class="dbar"><i id="dcapP"></i></div></div>
   <div class="robot" id="robot" title="Poke Lulu">
     <svg viewBox="0 0 400 400" aria-hidden="true">
       <defs>
@@ -663,6 +681,7 @@ main:not(.face) .side{width:432px;padding:20px;border-radius:28px;background:rad
   </div>
   <p class="hint" id="hint">Each turn: tap the mic (or press Space), speak, then pause. Lulu answers out loud.</p>
   <div class="chips" id="chips"></div>
+  <div class="demos" id="demos"><span>Demos</span><button data-demo="help">Asking for help</button><button data-demo="levels">Levels of help</button><button data-demo="family">Family messages</button><button data-demo="mood">Mood + pause</button></div>
 </section>
 
 <div class="side">
@@ -672,7 +691,7 @@ main:not(.face) .side{width:432px;padding:20px;border-radius:28px;background:rad
       <div class="ah" id="appHead"></div>
       <div class="ab" id="appBody"></div>
       <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
-      <div class="scrim2" id="scrim2"></div><div class="sheet2" id="sheet2"></div><div class="toast2" id="toast2"></div><div class="tour" id="tourEl"><div class="hole none"></div><div class="tc"></div><div class="tap2"></div></div>
+      <div class="scrim2" id="scrim2"></div><div class="sheet2" id="sheet2"></div><div class="toast2" id="toast2"></div><div class="dtap" id="dtap"></div><div class="tour" id="tourEl"><div class="hole none"></div><div class="tc"></div><div class="tap2"></div></div>
       <button class="nbanner" id="nBanner" data-a="nbopen" hidden><span class="nbi"><svg viewBox="0 0 30 18"><rect x="5" y="4" width="8" height="7" rx="2.2" fill="#c9f6ff"/><rect x="17" y="4" width="8" height="7" rx="2.2" fill="#c9f6ff"/></svg></span><span><b>Lulu Care <small>now</small></b><span class="nbt"></span></span></button>
       <div class="callov" id="callOv" hidden><img src="assets/avatars/mary.jpg" alt=""><b>Mary</b><span class="cst">Calling…</span><div class="cbtns"><button data-a="mute" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><small>Mute</small></button><button data-a="spk" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><small>Speaker</small></button><button class="end" data-a="endcall"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg><small>End</small></button></div></div>
     </div>
@@ -1077,7 +1096,7 @@ function vInsights(){
       <div data-t="week" style="display:grid;gap:8px"><div class="wkh">This week<small>Color shows the most help Lulu gave that day. Tap a day.</small></div>
       <div class="wk7">${days.map((d,i)=>{const dt=dayAgo(d.ago);return `<button data-a="wk" data-i="${i}" aria-pressed="${i===wkSel}" aria-label="${dayName(d.ago)}"><small>${dt.toLocaleDateString([],{weekday:'narrow'})}</small><b style="background:${d.lv<0?'#c7c7cc':LV[d.lv].c}">${dt.getDate()}</b><span>${d.done}/${d.tot}</span></button>`}).join('')}</div>
       <div class="hl"><div class="hlh">${d2(sd)}<span>${sd.done} of ${sd.tot}${sd.today?' so far':''}</span></div>${sd.hl.length?sd.hl.map(([k,w,f])=>`<div class="hlr"><i style="${HLC[k][1]?'background':'border-color'}:${HLC[k][0]}"></i><span>${esc(w)}</span><b>${esc(f)}</b></div>`).join(''):`<div class="hlr quiet"><i style="background:var(--l0)"></i><span>A normal day. Everything with a reminder or hint.</span></div>`}</div></div></div>
-    <div class="card">${chdr('chat',`In ${esc(P())}'s words`,'var(--l1)')}${store.settings.privacy?`<p>Privacy mode is on, so Lulu shares that ${esc(P())} talked, not what she said.</p>`:`<div class="lrs">${store.words.slice(0,4).map(([l,q,tm])=>`<div class="lr ln2"><span><b>${esc(l)}</b><small class="quote">"${esc(q)}"</small></span><span class="st2 mut">${esc(tm)}</span></div>`).join('')}</div>`}<p class="fine">Lulu shares what ${esc(P())} says, not a mood score.</p></div>
+    <div class="card" data-t="words">${chdr('chat',`In ${esc(P())}'s words`,'var(--l1)')}${store.settings.privacy?`<p>Privacy mode is on, so Lulu shares that ${esc(P())} talked, not what she said.</p>`:`<div class="lrs">${store.words.slice(0,4).map(([l,q,tm])=>`<div class="lr ln2"><span><b>${esc(l)}</b><small class="quote">"${esc(q)}"</small></span><span class="st2 mut">${esc(tm)}</span></div>`).join('')}</div>`}<p class="fine">Lulu shares what ${esc(P())} says, not a mood score.</p></div>
     <div class="card">${chdr('chat','Repeated questions','var(--l1)')}<h3>Questions Lulu answered for you</h3><p>"When is ${esc(CG())} visiting?" was asked ${store.repeatsWeek+store.repeats} times this week (${store.repeats} today). Lulu gave the same calm answer each time.</p></div>`;
   }
   if(insView==='connection'){
@@ -1619,6 +1638,85 @@ Reply with only JSON: {"reply": string, "mood": "default"|"happy"|"tired"|"angry
 const CHIPS=['Good morning','What should I do next?','When is Sarah visiting?','I want to talk to Sarah','Play some music','Show me a photo','Play a memory game','Tell me a joke'];
 $('#chips').innerHTML=CHIPS.map(c=>`<button>${esc(c)}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textContent)};
+
+/* ---------- demos: Mary talks to Lulu (left) while Sarah uses the app (right) ---------- */
+let demoRun=0,demoOn=null;
+const DEMOS={
+ help:{n:'Asking for help',steps:9,async run(d){
+   const r=store.routines.find(x=>x.id==='lunch');r.today=null;
+   await d.cap("It's lunchtime. Sarah taps Start, and Lulu gives Mary a reminder with a hint.");
+   await d.tab('today');await d.show('[data-a=run][data-id=lunch]');await d.tap('[data-a=run][data-id=lunch]');await d.talk();
+   await d.cap("Mary can't find it, so Lulu steps up to step-by-step.");await d.mary("I can't find it.");
+   await d.cap('Still stuck. Lulu gives one more hint, then offers to bring in Sarah.');await d.mary("I'm confused.");await d.mary("I still don't know where it is.");
+   await d.cap('Mary says yes. Sarah gets a notification right away.');await d.mary('Yes, please.');await d.wait(900);
+   await d.cap('Sarah calls her mom straight from the request.');await d.show('#appBody [data-a=call][data-id]',0);await d.tap('#appBody [data-a=call][data-id]');await d.talk();
+   await d.cap('Mary picks up on Lulu.');await d.mary('Yes.');await d.wait(2600);
+   await d.cap('When they hang up, the request is marked handled.');await d.tap('#callOv [data-a=endcall]');await d.wait(900);
+   await d.cap("Insights shows today's help: tap a day to see what happened.");await d.tab('insights');await d.tap('[data-a=iv][data-v=routines]');await d.show('[data-t=week]');await d.wait(2600)}},
+ levels:{n:'Levels of help',steps:8,async run(d){
+   const r=store.routines.find(x=>x.id==='meds-am'),orig=r.level;d.undo(()=>{r.level=orig});
+   await d.cap('Sarah opens Morning medication to choose how much help Lulu gives first.');
+   await d.tab('routines');await d.show('[data-a=edit][data-id="meds-am"]');await d.tap('[data-a=edit][data-id="meds-am"]');await d.wait(500);
+   const lines=[
+     ['Independent: just a reminder. Mary takes it from there.',[["Okay, I took them. Done."]]],
+     ['Supported: Lulu adds a hint about where things are.',[["Got it, all done."]]],
+     ['Guided: Lulu walks her through it, one step at a time.',[['Okay, next.'],['Next.'],['Next.'],['All done.']]],
+     ['Assisted: Lulu offers to bring Sarah in.',[['Yes, please.']]]];
+   for(let i=0;i<4;i++){await d.cap(lines[i][0]);await d.show('[data-t=level]');await d.tap(`[data-a=lv][data-i="${i}"]`);await d.wait(500);
+     await d.show('[data-a=try]');await d.tap('[data-a=try]');await d.talk();for(const [m] of lines[i][1])await d.mary(m)}
+   await d.wait(600);await d.cap('Insights shows how much help she needed in each routine this week.');await d.tab('insights');await d.show('.itab');await d.wait(2600)}},
+ family:{n:'Family messages',steps:6,async run(d){
+   await d.cap('Sarah sends her mom a quick message from the app.');await d.tab('today');await d.show('#msgForm');
+   await d.type('#msgIn','Running 10 min late, Mom. Love you!');await d.tap('#msgForm .pri',()=>$('#msgForm').requestSubmit());await d.talk();
+   await d.cap('Mary answers out loud, and Lulu sends it back.');await d.mary('Yes.');await d.mary('Okay honey, drive safe.');await d.mary('Yes, send it.');await d.wait(700);
+   await d.cap("Mary's reply shows up in Sarah's chat.");await d.show('#appBody [data-a=chat]');await d.tap('#appBody [data-a=chat]');await d.wait(2400);await d.tap('#appHead [data-a=unchat]');
+   await d.cap('Sarah shares a photo of Biscuit. Lulu tells Mary about it.');await d.tab('family');await d.tap('[data-a=addphoto]');await d.wait(600);
+   await d.tap($('#sheet2 [data-a=pickph][data-k=cat]'));await d.type($('#phAbout'),'Biscuit napping on the blue chair');await d.type($('#phMsg'),'He says hi, Grandma!');
+   await d.tap($('#sheet2 [data-a=sharelib]'));await d.talk();
+   await d.cap('Leo recorded a voice message. Sarah plays it on Lulu.');await d.show('[data-a=playvm][data-i="0"]');await d.tap('[data-a=playvm][data-i="0"]');await d.talk();
+   await d.cap("Everything Lulu shares shows up in Sarah's activity feed.");await d.tab('today');await d.show('.feed2');await d.wait(2600)}},
+ mood:{n:'Mood + pause',steps:7,async run(d){
+   await d.cap('Lulu checks in on how Mary is feeling.');await d.mary('Hi Lulu.');
+   await d.cap('Mary is lonely today. Lulu notices and offers to reach Sarah.');await d.mary("I'm feeling a bit lonely today.");
+   await d.cap('Mary says yes. Sarah gets a request to call her.');await d.mary('Yes, please.');await d.wait(900);await d.tab('today');await d.wait(1200);
+   await d.cap("Insights shows Mary's own words, not a mood score.");await d.tab('insights');await d.tap('[data-a=iv][data-v=routines]');await d.show('[data-t=words]');await d.wait(2600);
+   await d.cap('Later, Mary wants some quiet. She asks Lulu to take a break.');await d.mary('Lulu, take a break.');
+   await d.cap("Lulu pauses reminders, and Sarah can see it's paused. Mary can still ask for help.");await d.tab('today');await d.show('[data-t=lulu]',0);await d.wait(2600);
+   await d.cap('Sarah turns Lulu back on from the app.');await d.tab('profile');await d.show('[data-a=pick][data-k=pause]');await d.tap('[data-a=pick][data-k=pause]');await d.wait(700);
+   await d.tap($('#sheet2 [data-a=sopt][data-i="0"]'));await d.talk();await d.wait(800)}}
+};
+async function runDemo(key){
+  const my=++demoRun,D0=DEMOS[key],undo=[];let n=0;
+  const sc=$('#appBody'),scr=$('#phone .scr'),tp=$('#dtap'),K=()=>scr.getBoundingClientRect().width/scr.offsetWidth||1;
+  const live=()=>{if(my!==demoRun)throw 'stopped'};
+  const w=ms=>new Promise(r=>setTimeout(r,ms)),wait=async ms=>{const t=Date.now()+ms;while(Date.now()<t){live();await w(Math.min(120,t-Date.now()))}};
+  const el=t=>typeof t==='string'?(sc.querySelector(t)||document.querySelector(t)):t;
+  const talk=async()=>{await wait(150);const t0=Date.now();while((mode==='speaking'||mode==='thinking')&&Date.now()-t0<30000)await wait(120);await wait(450)};
+  const scrollTo=top=>new Promise(res=>{top=Math.max(0,Math.min(top,sc.scrollHeight-sc.clientHeight));const a=sc.scrollTop,dd=top-a;if(Math.abs(dd)<4)return res();
+    const dur=Math.min(1000,320+Math.abs(dd)*.6),t0=performance.now(),f=t=>{if(my!==demoRun)return res();const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;sc.scrollTop=a+dd*e;p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+  const d={
+    cap:async t=>{live();n++;$('#youB').hidden=true;$('#dcapK').textContent=`${D0.n} · ${n} of ${D0.steps}`;$('#dcapT').textContent=t;$('#dcapP').style.width=Math.min(100,n/D0.steps*100)+'%';await wait(900)},
+    mary:async t=>{live();lastRaw='';$('#youB small').textContent=P();await handle(t);live();await talk()},
+    talk,wait,undo:f=>undo.push(f),
+    show:async(t,off=90)=>{live();const e=el(t);if(!e||!sc.contains(e))return;await scrollTo(sc.scrollTop+(e.getBoundingClientRect().top-sc.getBoundingClientRect().top)/K()-off);live();await wait(250)},
+    tap:async(t,act)=>{live();const e=el(t);if(!e)return;const s=scr.getBoundingClientRect(),b=e.getBoundingClientRect(),k=K();
+      tp.style.left=(b.left+b.width/2-s.left)/k+'px';tp.style.top=(b.top+b.height/2-s.top)/k+'px';await wait(380);tp.classList.add('on');await wait(380);tp.classList.remove('on');live();act?act():e.click();await wait(350)},
+    tab:async k=>{if(appTab===k&&!sub&&!editId)return;await d.tap(`#tabbar [data-tab=${k}]`);sc.scrollTop=0;await wait(300)},
+    type:async(t,txt)=>{const e=el(t);if(!e)return;await d.tap(e,()=>{});for(const c of txt){live();e.value+=c;await w(40)}await wait(300)}
+  };
+  // a clean start: Lulu on, nothing open, Sarah on Today
+  stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');
+  Object.assign(store.settings,{pause:'Off',pauseUntil:0,notif:true,marypause:true,privacy:false});
+  editId=null;D=null;dDirty=false;isNew=false;sub=null;appTab='today';insView='independence';wkSel=6;renderApp();sc.scrollTop=0;
+  demoOn=key;$('#dcap').hidden=false;$('#youB').hidden=true;document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'});$('#demos').querySelectorAll('button').forEach(b=>{const me=b.dataset.demo===key;b.setAttribute('aria-pressed',me);b.textContent=me?'■ Stop demo':b.dataset.label;b.disabled=!me});
+  try{await D0.run(d);await wait(600);$('#dcapK').textContent=`${D0.n} · done`;$('#dcapT').textContent='Try it yourself: talk to Lulu, or tap around the app.';$('#dcapP').style.width='100%'}
+  catch(e){if(e!=='stopped')console.error(e)}
+  finally{undo.forEach(f=>f());if(my===demoRun){demoOn=null;$('#youB small').textContent='You';$('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false});tp.classList.remove('on');setTimeout(()=>{if(!demoOn&&my===demoRun)$('#dcap').hidden=true},5000)}}}
+function stopDemo(){demoRun++;demoOn=null;stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');$('#dcap').hidden=true;$('#youB small').textContent='You';$('#dtap').classList.remove('on');
+  $('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false})}
+$('#demos').querySelectorAll('button').forEach(b=>b.dataset.label=b.textContent);
+$('#demos').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(demoOn)return stopDemo();runDemo(b.dataset.demo)};
+
 setInterval(()=>{const hm=nowHM();if(isPaused()&&store.settings.pauseUntil&&Date.now()>store.settings.pauseUntil)setPause('Off','Lulu');const quiet=r=>r.qs>r.qe?(hm>=r.qs||hm<r.qe):(hm>=r.qs&&hm<r.qe);todayRoutines().forEach(r=>{if(r.time===hm&&!r.today&&mode==='idle'&&!ctx&&!isPaused()&&!quiet(r))runRoutine(r,'schedule')});if(view==='home'&&appTab==='today')renderApp()},30000);
 /* full-screen panel mirrors the conversation and status */
 const mirror=(from,to,wrap)=>new MutationObserver(()=>{$(to).textContent=$(from).textContent;if(wrap)$(wrap).hidden=!$(from).textContent}).observe($(from),{childList:true,characterData:true,subtree:true});
