@@ -602,11 +602,10 @@ main:not(.face) .side{width:432px;padding:20px;border-radius:28px;background:rad
 .scr .wash[data-t=profile]{background:radial-gradient(120% 90% at 0% 0%,#ddd0ff 0%,rgba(221,208,255,0) 60%),radial-gradient(110% 80% at 100% 0%,#ffd3bd 0%,rgba(255,211,189,0) 60%)}
 .scr .wash[data-t=edit]{opacity:0}
 .scr>.sbar,.scr>.ah,.scr>.ab{position:relative}
-.scr .ab{padding-bottom:92px}
-.scr .tabbar{position:absolute;left:12px;right:12px;bottom:16px;z-index:5;border:0;border-radius:999px;padding:5px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.14)}
-.scr .tabbar button{border-radius:999px;padding:6px 0 5px;font-size:10.5px;font-weight:600;color:#1c1c1e;gap:1px}
-.scr .tabbar svg{width:22px;height:22px}
-.scr .tabbar button[aria-current=true]{background:rgba(229,72,58,.12);color:var(--brand)}
+.scr .tabbar{position:relative;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);border-top:.5px solid #d1d1d6;padding:6px 4px 22px}
+.scr .tabbar button{padding:4px 0;font-size:10px;font-weight:600;color:#8e8e93;gap:2px}
+.scr .tabbar svg{width:24px;height:24px}
+.scr .tabbar button[aria-current=true]{color:var(--brand)}
 
 .scr .tour .hole{transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,outline-color .3s}
 .scr .tour.moving .hole{box-shadow:0 0 0 2000px rgba(12,10,24,0);outline-color:transparent}
@@ -1175,7 +1174,7 @@ function startTour(){const T=$('#tourEl'),hole=T.querySelector('.hole'),tc=T.que
       <div class="tb"><span class="dots">${steps.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span>${i<steps.length-1?'<button class="sk">Skip</button>':''}${i?'<button class="bk">Back</button>':''}<button class="nx">${i===0?'Start':i===steps.length-1?'Done':'Next'}</button></div>`};
   const place=tg=>{const W=scr.offsetWidth,H=scr.offsetHeight,ch=tc.offsetHeight;
     if(!tg){hole.classList.add('none');Object.assign(hole.style,{left:W/2+'px',top:H/2+'px',width:'0px',height:'0px'});tc.style.top=Math.round((H-ch)/2)+'px';return}
-    const s=scr.getBoundingClientRect(),k=K(),r=tg.getBoundingClientRect(),b=sc.getBoundingClientRect(),pad=5,minT=(b.top-s.top)/k,maxB=(b.bottom-s.top)/k-84;
+    const s=scr.getBoundingClientRect(),k=K(),r=tg.getBoundingClientRect(),b=sc.getBoundingClientRect(),pad=5,minT=(b.top-s.top)/k,maxB=(b.bottom-s.top)/k;
     let top=(r.top-s.top)/k-pad,h=r.height/k+pad*2;const left=(r.left-s.left)/k-pad,w=r.width/k+pad*2;
     if(top<minT){h-=minT-top;top=minT}if(top+h>maxB)h=maxB-top;h=Math.min(h,H*.5);
     hole.classList.remove('none');Object.assign(hole.style,{left:left+'px',top:top+'px',width:w+'px',height:Math.max(36,h)+'px'});
