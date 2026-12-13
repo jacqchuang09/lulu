@@ -1014,7 +1014,8 @@ function gauge(v,base){const cx=150,cy=150,r=110,a0=Math.PI*1.15,a1=-Math.PI*.15
   <path d="M${x0} ${y0}A${r} ${r} 0 1 1 ${x1} ${y1}" fill="none" stroke="#e8e8ed" stroke-width="26" stroke-linecap="round"/>
   <path d="M${x0} ${y0}A${r} ${r} 0 ${large} 1 ${xv} ${yv}" fill="none" stroke="url(#gg2)" stroke-width="26" stroke-linecap="round"/>
   <path d="M${tx} ${ty}L${lx} ${ly}L${rx} ${ry}z" fill="#3a3a3c" stroke="#3a3a3c" stroke-width="2" stroke-linejoin="round"/>
-  <text x="150" y="162" text-anchor="middle" font-size="72" font-weight="700" fill="#1c1c1e" letter-spacing="-3">${pct(v)}<tspan font-size="34" dx="2" fill="#8a8a8e">%</tspan></text></svg>`}
+  <text x="150" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#8a8a8e" letter-spacing=".5">INDEPENDENCE</text>
+  <text x="150" y="166" text-anchor="middle" font-size="72" font-weight="700" fill="#1c1c1e" letter-spacing="-3">${pct(v)}<tspan font-size="34" dx="2" fill="#8a8a8e">%</tspan></text></svg>`}
 function bars(vals,color){const W=320,H=64,bw=W/vals.length,m=Math.max(1,...vals),hi=vals.length-1;return `<svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto;display:block" aria-hidden="true">${vals.map((v,i)=>`<rect x="${i*bw+3}" y="${H-v/m*H}" width="${bw-6}" height="${Math.max(3,v/m*H)}" rx="3" fill="${color}" opacity="${i===hi?1:.45}"/>`).join('')}<line x1="0" x2="${W}" y1="${H+2}" y2="${H+2}" stroke="#d8d8dc"/><text x="0" y="${H+16}" font-size="11" fill="#8a8a8e">2 WEEKS AGO</text><text x="${W}" y="${H+16}" font-size="11" fill="#8a8a8e" text-anchor="end">TODAY</text></svg>`}
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.2 2.5 12.9 2.5 8.6 2.5 5.7 4.7 3.5 7.5 3.5c1.8 0 3.4.9 4.5 2.4 1.1-1.5 2.7-2.4 4.5-2.4 2.8 0 5 2.2 5 5.1 0 4.3-3.5 7.6-9.5 11.9z" fill="#e5483a"/></svg>';
 const HLC={skip:['#aeaeb2',0],guided:['var(--l2)',1],call:['#e5483a',1],help:['#d70015',1],up:['#0a72e0',0]};
