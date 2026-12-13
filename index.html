@@ -833,7 +833,7 @@ body.k3 .stage.three-on .mutefab[aria-pressed=true]{background:#1b1c1e;color:#ff
 /* Mary's face next to her bubble */
 .yav{display:none}
 body.k3 .stage.three-on .convo .you{overflow:visible}
-body.k3 .stage.three-on .convo .you .yav{display:block;position:absolute;left:-82px;bottom:-6px;width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+body.k3 .stage.three-on .convo .you .yav{display:block;position:absolute;left:-114px;bottom:-10px;width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
 
 /* no title bar: "Meet Lulu" floats over the kitchen */
 body.k3 .wrap{position:relative}
@@ -2398,7 +2398,7 @@ const K3=(()=>{
     if(narrow){pv.set(0,TOP+.95,0);lulu.localToWorld(pv);pv.project(cam);const cx=(pv.x+1)/2*w,ty=(1-pv.y)/2*h;sx=Math.max(12,Math.min(w-sw-12,cx-sw/2));sy=Math.max(64,ty-shh-12)}
     glide('s',sB,Math.max(rr,sx),sy+shh,0,-100);
     pv.set(-RAD*.9,FACEY+.7,0);lulu.localToWorld(pv);pv.project(cam);x=(pv.x+1)/2*w;y=(1-pv.y)/2*h;
-    const yw=yB.offsetWidth,yh=yB.offsetHeight;let yx=Math.max(rr+84,x-yw-10),yy=Math.max(narrow?70:14,y-yh-26);
+    const yw=yB.offsetWidth,yh=yB.offsetHeight;let yx=Math.max(rr+118,x-yw-10),yy=Math.max(narrow?70:14,y-yh-26);
     if(narrow){yx=Math.max(12,Math.min(w-yw-12,w-yw-16));yy=Math.max(56,sy-yh-10)}
     glide('y',yB,yx+yw,yy+yh,-100,-100)}
 
