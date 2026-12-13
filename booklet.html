@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lulu spec booklet</title>
+<meta name="description" content="Lulu, a tabletop companion for people living with early-to-moderate Alzheimer's: features and proposed specifications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17181b;--mut:#6b6e74;--soft:#8e9096;--tile:#f4f4f6;--line:#e6e6e9;--coral:#e5483a;--ice:#33b7cc;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,Inter,sans-serif;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+nav .back{color:var(--mut)}
+nav .print{border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;padding:24px 0 56px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+.hero h1{font-size:clamp(40px,6vw,64px);margin:10px 0 16px}
+.hero p{font-size:18px;color:var(--mut);margin:0 0 22px;max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--tile);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.hero img{width:100%;border-radius:28px;background:#fff}
+h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 26px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tile{position:relative;background:var(--tile);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.tile .txt{padding:28px 30px 0;max-width:420px}
+.tile .pic{flex:1;min-height:300px;position:relative}
+.tile .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.tile h3{font-size:21px;margin-bottom:6px}
+.tile p{margin:0;font-size:15px;color:#3c3e43}
+.tile.wide{grid-column:1/-1;flex-direction:row;min-height:420px}
+.tile.wide .txt{align-self:center;padding:40px;max-width:400px;flex:none}
+.tile.inside .pic img{object-fit:contain}
+.tile.app{background:linear-gradient(135deg,#f6a091,#c99bd6 55%,#8fb6ee)}
+.tile.app .pic{display:flex;justify-content:center;align-items:center;padding:24px 0}
+.tile.app .pic img{position:static;width:auto;height:390px;mix-blend-mode:normal;border-radius:46px;object-fit:cover;object-position:top}
+.tile.app .txt{color:#fff}
+.tile.app h3{font-size:30px}
+.tile.app p{color:rgba(255,255,255,.94);font-size:17px}
+.tile a.more{display:inline-block;margin-top:12px;font-weight:700;color:var(--coral);text-decoration:none}
+section{padding:40px 0}
+.specs{border-top:1px solid var(--line);margin-top:6px}
+.row{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:600}
+.row div{text-align:right;color:var(--mut)}
+.row div span{display:block}
+.note{font-size:13px;color:var(--soft);margin:18px 0 0}
+footer{padding:40px 0 60px;color:var(--soft);font-size:13px}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:8px}
+  .grid{grid-template-columns:1fr}
+  .tile.wide{flex-direction:column}
+  .tile.wide .txt{padding:28px 24px 0;align-self:flex-start}
+  .tile .pic{min-height:260px}
+  .tile.app .pic img{height:320px}
+  .row{grid-template-columns:1fr;gap:4px}.row div{text-align:left}
+}
+@media print{
+  nav .print,nav .back{display:none}
+  body{font-size:13px}
+  section,.tile{break-inside:avoid}
+  .tile .pic{min-height:240px}
+  .tile.wide{min-height:300px}
+  .tile.app .pic img{height:280px}
+  .hero{padding-bottom:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a class="back" href="index.html">‹ Meet Lulu</a><button class="print" onclick="print()">Print or save PDF</button></nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Lulu · Spec booklet</div>
+      <h1>A gentle companion for every day.</h1>
+      <p>Lulu sits on the kitchen counter and helps a person living with early-to-moderate Alzheimer's through their routines, one calm step at a time, while the Lulu Care app keeps family close.</p>
+      <div class="chips"><span>One-tap control</span><span>No camera</span><span>Physical mic switch</span><span>Washable sleeve</span></div>
+    </div>
+    <img src="assets/booklet/hero.jpg" alt="Lulu, a small coral robot with a dark face screen showing smiling eyes, a knit lower sleeve and a cream touch pad on the front.">
+  </header>
+
+  <section>
+    <h2>Designed to be easy</h2>
+    <p class="sub">Nothing to learn, nothing to remember. Every part has one simple job.</p>
+    <div class="grid">
+      <div class="tile"><div class="txt"><h3>One tap</h3><p>Tap Lulu to talk to her. Tap while she's talking and she goes quiet. No wake word, no menus.</p></div><div class="pic"><img src="assets/booklet/sleeve.jpg" alt="Close-up of Lulu's cream touch pad on the knit sleeve."></div></div>
+      <div class="tile"><div class="txt"><h3>Light ring</h3><p>A ring of light around the pad glows only while Lulu is listening, so you always know.</p></div><div class="pic"><img src="assets/booklet/pad.jpg" alt="The touch pad with a glowing cyan ring of light around it."></div></div>
+      <div class="tile"><div class="txt"><h3>A face, not a screen</h3><p>Big, simple eyes show when Lulu is listening, thinking or talking. Matte, so it's easy to read in daylight.</p></div><div class="pic"><img src="assets/booklet/face.jpg" alt="Lulu's face screen with two bright square eyes and a small smile."></div></div>
+      <div class="tile"><div class="txt"><h3>Privacy you can feel</h3><p>Slide the switch on the back to cut power to the microphones. There's no camera at all.</p></div><div class="pic"><img src="assets/booklet/back.jpg" alt="The back of Lulu with speaker holes and a slide switch labeled MIC ON."></div></div>
+      <div class="tile wide app"><div class="txt"><h3>Lulu Care</h3><p>Family sees how the day is going, shapes routines and medications, and gets a call request the moment help is wanted.</p></div><div class="pic"><img src="assets/booklet/app.png" alt="The Lulu Care app on a phone, showing Mary at home, today's routines and conversations."></div></div>
+      <div class="tile wide inside"><div class="pic"><img src="assets/booklet/exploded.jpg" alt="Lulu taken apart into her parts: shell, face display, speaker, boards, motor, sleeve, touch pad and weighted base."></div><div class="txt"><h3>Inside Lulu</h3><p>18 parts, from the weighted base that keeps her steady to the small motor that lets her nod.</p><a class="more" href="index.html">Take her apart in 3D ›</a></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Specifications</h2>
+    <p class="sub">Proposed for the prototype.</p>
+    <div class="specs">
+      <div class="row"><b>Size</b><div>7.0 inches tall x 5.2 inches wide x 4.1 inches deep</div></div>
+      <div class="row"><b>Weight</b><div>About 1.8 pounds, most of it in the weighted base</div></div>
+      <div class="row"><b>Audio</b><div><span>2-microphone array</span><span>3 W full-range speaker, tuned for clear speech</span></div></div>
+      <div class="row"><b>Display</b><div><span>4-inch matte face display</span><span>480 x 320</span></div></div>
+      <div class="row"><b>Controls</b><div><span>Capacitive touch pad: tap to talk, tap to quiet</span><span>Light ring around the pad while listening</span></div></div>
+      <div class="row"><b>Motion</b><div>Micro servo for a gentle nod, about 6 degrees</div></div>
+      <div class="row"><b>Sensors</b><div><span>Ambient light sensor</span><span>24 GHz mmWave presence sensor (camera-free)</span></div></div>
+      <div class="row"><b>Camera</b><div>None, by design</div></div>
+      <div class="row"><b>Privacy</b><div>Physical switch that disconnects the microphones</div></div>
+      <div class="row"><b>Connectivity</b><div><span>Wi-Fi 802.11 b/g/n (2.4 GHz)</span><span>Bluetooth LE 5 for setup</span></div></div>
+      <div class="row"><b>Power</b><div>USB-C, 5 V 3 A</div></div>
+      <div class="row"><b>Materials</b><div><span>Matte coral shell</span><span>Removable, washable knit sleeve</span><span>Non-slip silicone base pad</span></div></div>
+      <div class="row"><b>Caregiver app</b><div>Lulu Care for iOS and Android</div></div>
+      <div class="row"><b>In the box</b><div>Lulu, knit sleeve, USB-C cable and power adapter, quick-start card</div></div>
+    </div>
+    <p class="note">Design targets for the Lulu prototype. Final values depend on testing with older adults and caregivers.</p>
+  </section>
+
+</div>
+</body>
+</html>
