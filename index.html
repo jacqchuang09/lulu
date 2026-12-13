@@ -809,6 +809,21 @@ body.k3 .stage.three-on .talkpop .talk{box-shadow:none;background:#f4f1ec}
 body.k3 .stage.three-on .talkpop .hint{text-align:left;font-size:12px}
 body.k3 .stage.three-on .dcap{left:14px;right:170px;max-width:640px;margin:0}
 @media(max-width:900px){body.k3 .stage.three-on .k3top{top:12px;right:12px}body.k3 .stage.three-on .dcap{left:12px;right:12px;top:58px}body.k3 .stage.three-on .dwrap .demos{width:190px}}
+
+/* full view: the app folds into a tab on the right */
+.sidetab{display:none}
+@media(min-width:901px){
+  body.k3 .wrap{transition:grid-template-columns .45s cubic-bezier(.3,.7,.2,1)}
+  body.k3.wide .wrap{grid-template-columns:minmax(0,1fr) 48px}
+  body.k3.wide .side{padding:0;place-items:stretch;overflow:hidden}
+  body.k3.wide .side>.phone{display:none}
+  body.k3.wide .sidetab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;border:0;background:none;color:#fff;font:inherit;font-weight:700;font-size:14px;letter-spacing:.04em;cursor:pointer}
+  body.k3.wide .sidetab svg{width:18px;height:18px}
+  body.k3.wide .sidetab span{writing-mode:vertical-rl}
+  body.k3.wide .sidetab:hover{background:rgba(255,255,255,.12)}
+}
+body.k3 .stage.three-on.parts .dcap{top:auto;bottom:16px;left:50%;right:auto;transform:translateX(-50%);width:min(640px,calc(100% - 180px));max-width:none;margin:0}
+@media(max-width:900px){body.k3 .stage.three-on.parts .dcap{width:auto;left:84px;right:12px;transform:none}}
 </style>
 </head>
 <body>
@@ -868,6 +883,7 @@ body.k3 .stage.three-on .dcap{left:14px;right:170px;max-width:640px;margin:0}
 </section>
 
 <div class="side">
+  <button class="sidetab" id="sideTab" aria-label="Show the Lulu Care app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>Lulu Care</span></button>
   <div class="phone" id="phone" aria-label="Caregiver app mockup">
     <div class="scr"><div class="wash" id="wash" aria-hidden="true"></div><div class="island" aria-hidden="true"></div><div class="homebar" aria-hidden="true"></div>
       <div class="sbar"><span id="sbTime">9:41</span><svg viewBox="0 0 44 12" aria-hidden="true"><g fill="#1b1c1e"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="24" y="1" width="17" height="10" rx="3" fill="none" stroke="#1b1c1e" stroke-width="1.4"/><rect x="26" y="3" width="11" height="6" rx="1.5"/><rect x="42" y="4" width="2" height="4" rx="1"/></g></svg></div>
@@ -1929,6 +1945,8 @@ $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textCon
 
 /* ---------- demos: Mary talks to Lulu (left) while Sarah uses the app (right) ---------- */
 let demoRun=0,demoOn=null;
+function setWide(on){document.body.classList.toggle('wide',on)}
+$('#sideTab').onclick=()=>setWide(false);
 const CHEVD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 function syncDemoBtn(){const b=$('#demosBtn');if(!b)return;b.innerHTML=demoOn?'■ Stop demo':'Demos '+CHEVD;b.classList.toggle('stop',!!demoOn);b.setAttribute('aria-label',demoOn?'Stop demo':'Demos')}
 const PARTS_TOUR=()=>[
@@ -1975,7 +1993,7 @@ const DEMOS={
    await d.cap('Leo recorded a voice message. Sarah plays it on Lulu.');await d.show('[data-a=playvm][data-i="0"]');await d.tap('[data-a=playvm][data-i="0"]');await d.talk();
    await d.cap("Everything Lulu shares shows up in Sarah's activity feed.");await d.tab('today');await d.show('.feed2');await d.wait(2600)}},
  parts:{n:'Inside Lulu',steps:10,async run(d){
-   if(!K3)return;d.undo(()=>K3.apart(false));
+   if(!K3)return;const stg=document.querySelector('.stage');d.undo(()=>{K3.apart(false);stg.classList.remove('parts');setWide(false)});stg.classList.add('parts');setWide(true);await d.wait(500);
    await d.cap('Lulu comes apart so you can see how she works. Each part does one simple job.');K3.apart(true);await d.wait(2000);
    for(const [i,c,line] of PARTS_TOUR()){K3.card(i);await d.cap(c);await d.lulu(line);await d.wait(500)}
    await d.cap('That is Lulu. Tap her anytime to take her apart, or tap a part to read more.');K3.apart(false);await d.wait(2400)}},
@@ -2342,7 +2360,7 @@ const K3=(()=>{
 
   /* size */
   let W0=0,H0=0;
-  const fit=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;W0=w;H0=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const tall=cam.aspect<1,wv=tall?6.8:13.5;home.dist=rest.dist=V.dist=wv/(2*Math.tan(cam.fov*Math.PI/360)*cam.aspect);tgt.set(tall?-.5:-1.5,tall?1.5:1.7,tall?.3:-.4)};
+  const fit=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;W0=w;H0=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const tall=cam.aspect<1,wide=cam.aspect>1.45,wv=tall?6.8:13.5,tn=2*Math.tan(cam.fov*Math.PI/360);home.dist=rest.dist=V.dist=Math.max(wv/(tn*cam.aspect),tall?0:10.3/tn);tgt.set(tall?-.5:wide?-1:-1.5,tall?1.5:1.7,tall?.3:-.4)};
   new ResizeObserver(fit).observe(host);fit();
 
   /* animate with Lulu's mode */
@@ -2365,7 +2383,7 @@ const K3=(()=>{
     if(pz)tmp.copy(off);else if(li)tmp.copy(ice).multiplyScalar(.85+.15*Math.sin(t*6));else if(th)tmp.copy(amber).multiplyScalar(.6+.4*Math.sin(t*5));else if(sp)tmp.copy(ice).multiplyScalar(.75);else tmp.copy(ice).multiplyScalar(.28+.08*Math.sin(t*1.5));
     PB.led.material.color.copy(tmp);
     if(!drag){V.yaw+=((rest.yaw+px*.05)-V.yaw)*.03;V.pitch+=((rest.pitch-py*.025)-V.pitch)*.03}
-    const k=ease(ex),dd=V.dist*(1-.26*k),ty2=tgt.y+1*k,tx2=tgt.x-.5*k,cp=Math.cos(V.pitch);cam.position.set(tx2+dd*Math.sin(V.yaw)*cp,ty2+dd*Math.sin(V.pitch),tgt.z+dd*Math.cos(V.yaw)*cp);cam.lookAt(tx2,ty2,tgt.z);
+    const k=ease(ex),dd=V.dist*(1-.26*k),ty2=tgt.y+(cam.aspect>1.45?.65:1)*k,tx2=tgt.x-.5*k,cp=Math.cos(V.pitch);cam.position.set(tx2+dd*Math.sin(V.yaw)*cp,ty2+dd*Math.sin(V.pitch),tgt.z+dd*Math.cos(V.yaw)*cp);cam.lookAt(tx2,ty2,tgt.z);
     R.render(scene,cam);bubbles(W0,H0);sB.style.visibility=yB.style.visibility=ex>.05?'hidden':''}
   requestAnimationFrame(tick);
   return {fit,apart:setApart,card:showCard};
