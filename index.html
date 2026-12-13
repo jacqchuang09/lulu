@@ -665,7 +665,7 @@ body.k3 .stage.three-on .convo{position:absolute;inset:0;pointer-events:none;z-i
 body.k3 .stage.three-on .convo .bub{position:absolute;left:0;top:0;max-width:min(340px,40%);padding:11px 15px;border-radius:20px;font-size:17px;line-height:1.38;box-shadow:0 12px 30px -12px rgba(40,20,10,.35);will-change:transform}
 body.k3 .stage.three-on .convo .sam{background:#fff;color:#17181b;border-bottom-left-radius:6px}
 body.k3 .stage.three-on .convo .sam small{color:#c0392b}
-body.k3 .stage.three-on .convo .you{background:#1b1c1e;color:#fff;border-bottom-right-radius:6px}
+body.k3 .stage.three-on .convo .you{background:#1b1c1e;color:#fff;border-radius:20px 20px 20px 6px}
 body.k3 .stage.three-on .convo .you small{color:#8ff0ff}
 body.k3 .stage.three-on .convo .you.prov span{color:#c9cdd3}
 body.k3 .convo .bub.pop{animation:bpop .3s cubic-bezier(.2,1.3,.4,1)}
@@ -725,20 +725,144 @@ body.k3 .k3card small{font-size:11px;font-weight:700;letter-spacing:.05em;text-t
 body.k3 .k3card b{font-size:17px}
 body.k3 .k3card p{margin:0;font-size:14px;line-height:1.4;color:#4a4643}
 @media(max-width:900px){body.k3 .stage.three-on .k3x{top:12px;right:12px;font-size:13px;padding:8px 13px}body.k3 .stage.three-on .k3card:not([hidden]){top:56px;right:12px}}
+
+/* routines list v5 + medications */
+.scr .rrow5{display:grid;grid-template-columns:40px 38px minmax(0,1fr) 10px;gap:10px;align-items:center;width:100%;border:0;border-top:.5px solid var(--ln);background:none;padding:11px 12px 11px 8px;text-align:left;font:inherit;cursor:pointer;color:var(--ink2)}
+.scr .rrow5:first-child{border-top:0}
+.scr .rrow5 .rt{text-align:right;line-height:1.05}.scr .rrow5 .rt b{display:block;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.scr .rrow5 .rt small{font-size:10.5px;color:var(--mut);font-weight:600}
+.scr .rrow5 .ri,.scr .medcard .mi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c)}
+.scr .rrow5 .ri svg,.scr .medcard .mi svg{width:20px;height:20px}
+.scr .rrow5.off .ri{filter:grayscale(1);opacity:.55}
+.scr .rrow5 .rm b{display:block;font-size:14.5px;font-weight:600;line-height:1.2}
+.scr .rrow5 .rm>small{display:block;font-size:12px;color:var(--mut);margin-top:1px}
+.scr .rrow5 .rs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:5px}
+.scr .rrow5 .st{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut)}.scr .rrow5 .st i{width:7px;height:7px;border-radius:50%;flex:none}
+.scr .rchev{width:10px;height:14px;color:#c7c7cc}
+.scr .medcard{--c:#e5483a;display:grid;grid-template-columns:38px minmax(0,1fr) auto 10px;gap:10px;align-items:center;width:100%;border:0;border-radius:14px;background:#fff;padding:12px;text-align:left;font:inherit;cursor:pointer;color:var(--ink2)}
+.scr .medcard b{display:block;font-size:15px;font-weight:600}.scr .medcard small{display:block;font-size:12px;color:var(--mut);margin-top:1px}.scr .medcard em{font-style:normal;color:#d1242f;font-weight:600}
+.scr .mcaps{display:flex;gap:3px}.scr .mcaps svg{width:11px;height:18px}
+.scr .mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.scr .mstats div{background:#f6f6f3;border-radius:11px;padding:7px 4px}.scr .mstats b{display:block;font-size:20px;font-weight:700;line-height:1.1}.scr .mstats span{font-size:11px;color:var(--mut)}
+.scr .mstats .ok b{color:#248a3d}.scr .mstats .no b{color:#d1242f}
+.scr .mwk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.scr .mwk button{border:0;background:none;padding:5px 0 4px;border-radius:12px;cursor:pointer;font:inherit;color:inherit;display:grid;justify-items:center;gap:3px}
+.scr .mwk small{font-size:10.5px;color:var(--mut);font-weight:600}.scr .mwk span{font-size:11px;color:var(--mut)}
+.scr .mwk svg{width:18px;height:29px}
+.scr .mwk button[aria-pressed=true]{background:#f2f2f7}.scr .mwk button[aria-pressed=true] span{color:var(--ink2);font-weight:700}
+.scr .dose{gap:8px}
+.scr .dose .dh{display:flex;justify-content:space-between;align-items:baseline}.scr .dose .dh .lnk{font-size:13.5px;font-weight:600}.scr .dose .dh b{font-size:15px}.scr .dose .dh span{font-size:12.5px;color:var(--mut)}
+.scr .med{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:9px;align-items:center}
+.scr .med .pi{width:28px;height:28px;border-radius:8px;background:#f6f6f3;display:grid;place-items:center;color:#8e8e93}.scr .med .pi svg{width:16px;height:16px}
+.scr .med b{display:block;font-size:14px;font-weight:600}.scr .med small{display:block;font-size:12px;color:var(--mut)}
+.scr .crit{font-size:10.5px;font-weight:700;color:#b42318;background:#fde8e6;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.scr .dst{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;border-radius:10px;padding:7px 9px;background:#f6f6f3;color:#3a3a3c}
+.scr .dst svg{width:12px;height:19px;flex:none}
+.scr .dst.ok{background:#e9f7ee;color:#1d6b33}.scr .dst.no,.scr .dst.miss{background:#fdecea;color:#a3221a}.scr .dst.help{background:color-mix(in srgb,var(--l3) 12%,#fff);color:var(--l3)}
+.scr .dst time{margin-left:auto;font-weight:500;opacity:.8}
+.scr .dose blockquote{margin:0;font-size:13.5px;line-height:1.35;color:#3a3a3c;border-left:3px solid #f3b4ad;padding:2px 0 2px 9px}
+body.k3 .stage.three-on:has(.dcap:not([hidden])) .k3x,body.k3 .stage.three-on:has(.dcap:not([hidden])) .k3card{display:none!important}
+
+.scr .rcards{display:grid;gap:8px}
+.scr .rcard{display:grid;grid-template-columns:42px minmax(0,1fr) 26px;gap:11px;align-items:center;width:100%;border:0;border-radius:16px;background:#fff;padding:12px;text-align:left;font:inherit;cursor:pointer;color:var(--ink2)}
+.scr .rcard .ri{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c)}.scr .rcard .ri svg{width:21px;height:21px}
+.scr .rcard .rm b{display:block;font-size:15px;font-weight:600;line-height:1.2}.scr .rcard .rm>small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.scr .rcard .rs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px}.scr .rcard .nt{font-size:11.5px;font-weight:600;color:var(--mut)}
+.scr .rcard .ck{width:24px;height:24px;border-radius:50%;border:1.7px solid #d1d1d6;display:grid;place-items:center;box-sizing:border-box}.scr .rcard .ck svg{width:18px;height:18px}
+.scr .rcard.done .ck{background:#34c759;border-color:#34c759}.scr .rcard.no .ck{background:#ff3b30;border-color:#ff3b30}.scr .rcard.help .ck{background:var(--l3);border-color:var(--l3)}
+.scr .rcard.prog .ck{border-color:#56c3d6}.scr .rcard.up .ck{border-color:var(--brand);border-style:dashed}
+.scr .rcard.up .nt{color:var(--brand)}.scr .rcard.no .nt{color:#d1242f}.scr .rcard.help .nt{color:var(--l3)}
+.scr .rcard.off{opacity:.5}.scr .rcard.off .ri{filter:grayscale(1)}.scr .rcard.off .ck{border-color:transparent}
+.scr .medcard{background:linear-gradient(135deg,#fff 40%,#fff1ee);border-radius:16px;grid-template-columns:42px minmax(0,1fr) auto 10px}.scr .medcard .mi{width:42px;height:42px;border-radius:13px}
+.scr .medr{display:grid;grid-template-columns:minmax(0,1fr) 92px 30px;gap:6px;padding:8px 0;border-top:.5px solid var(--ln)}.scr .medr:first-child{border-top:0;padding-top:0}
+.scr .medr input{border:0;background:#f2f2f7;border-radius:8px;padding:7px 9px;font-size:14px;width:100%;font-family:inherit;min-width:0}
+.scr .medr .mw{grid-column:1}.scr .medr .x{border:0;background:none;font-size:20px;color:#8e8e93;cursor:pointer}
+.scr .medr .crt{grid-column:2/4;border:1.5px solid #d1d1d6;background:#fff;border-radius:8px;font-size:10px;font-weight:700;color:#8e8e93;cursor:pointer;padding:0}
+.scr .medr .crt[aria-pressed=true]{background:#fde8e6;border-color:#f3b4ad;color:#b42318}
+.scr .mnote{display:block;font-size:12px;color:var(--mut);margin-top:6px;line-height:1.35}
+
+/* 3D layout: demos menu top right, talk + ideas behind one round button */
+.k3top,.talkfab,.talkpop{display:none}
+body.k3 .stage.three-on .rail{display:none}
+body.k3 .stage.three-on .k3top{display:flex;gap:8px;align-items:flex-start;position:absolute;top:14px;right:14px;z-index:7}
+body.k3 .stage.three-on .k3top .k3x{position:static}
+.dwrap{position:relative}
+body.k3 .stage.three-on .dbtn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#f05a6a,#8f86d8);box-shadow:0 8px 24px -14px rgba(0,0,0,.35);cursor:pointer}
+body.k3 .stage.three-on .dbtn svg{width:12px;height:12px;transition:transform .2s}.dwrap.open .dbtn svg{transform:rotate(180deg)}
+body.k3 .stage.three-on .dbtn.stop{background:#1b1c1e}
+body.k3 .stage.three-on .dwrap .demos{display:none;position:absolute;right:0;top:calc(100% + 8px);width:210px;flex-direction:column;align-items:stretch;gap:6px;padding:10px;border:0;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;box-shadow:0 16px 36px -18px rgba(0,0,0,.4)}
+body.k3 .stage.three-on .dwrap.open .demos{display:flex}
+body.k3 .stage.three-on .dwrap .demos span{display:none}
+body.k3 .stage.three-on .dwrap .demos button{font-size:14px;padding:8px 12px;text-align:left;white-space:nowrap}
+body.k3 .stage.three-on .talkfab{display:grid;place-items:center;position:absolute;left:16px;bottom:16px;z-index:7;width:58px;height:58px;border-radius:50%;border:0;background:#e5483a;color:#fff;box-shadow:0 12px 28px -12px rgba(160,40,30,.6);cursor:pointer;transition:background .2s,transform .15s}
+body.k3 .stage.three-on .talkfab:hover{transform:scale(1.05)}
+body.k3 .stage.three-on .talkfab svg{width:26px;height:26px}
+body.k3 .stage.three-on.talk-open .talkfab{background:#1b1c1e;box-shadow:0 12px 28px -12px rgba(0,0,0,.5)}
+body.k3 .stage.three-on[data-m=listening] .talkfab{animation:fabpulse 1.3s ease-out infinite}
+@keyframes fabpulse{0%{box-shadow:0 0 0 0 rgba(229,72,58,.55)}100%{box-shadow:0 0 0 18px rgba(229,72,58,0)}}
+body.k3 .stage.three-on .talkpop{position:absolute;left:16px;bottom:86px;z-index:7;width:min(420px,calc(100% - 32px));max-height:calc(100% - 110px);overflow:auto;padding:14px;border-radius:22px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px -20px rgba(0,0,0,.45);flex-direction:column;gap:10px}
+body.k3 .stage.three-on.talk-open .talkpop{display:flex;animation:bpop .25s cubic-bezier(.2,1.3,.4,1);transform-origin:bottom left}
+body.k3 .stage.three-on .talkpop .rh{margin:0;color:#6b655e}
+body.k3 .stage.three-on .talkpop .chips{display:flex;flex-wrap:wrap;gap:6px}
+body.k3 .stage.three-on .talkpop .chips button{font-size:13px;padding:6px 11px;background:#fff;border-color:#e6e1da;color:#17181b}
+body.k3 .stage.three-on .talkpop .talkbar{position:static;transform:none;width:auto;left:auto;bottom:auto;padding-top:4px;border-top:1px dashed rgba(0,0,0,.12)}
+body.k3 .stage.three-on .talkpop .talk{box-shadow:none;background:#f4f1ec}
+body.k3 .stage.three-on .talkpop .hint{text-align:left;font-size:12px}
+body.k3 .stage.three-on .dcap{left:14px;right:170px;max-width:640px;margin:0}
+@media(max-width:900px){body.k3 .stage.three-on .k3top{top:12px;right:12px}body.k3 .stage.three-on .dcap{left:12px;right:12px;top:58px}body.k3 .stage.three-on .dwrap .demos{width:190px}}
+
+/* full view: the app folds into a tab on the right */
+.sidetab{display:none}
+@media(min-width:901px){
+  body.k3 .wrap{transition:grid-template-columns .45s cubic-bezier(.3,.7,.2,1)}
+  body.k3.wide .wrap{grid-template-columns:minmax(0,1fr) 48px}
+  body.k3.wide .side{padding:0;place-items:stretch;overflow:hidden}
+  body.k3.wide .side>.phone{display:none}
+  body.k3.wide .sidetab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;border:0;background:none;color:#fff;font:inherit;font-weight:700;font-size:14px;letter-spacing:.04em;cursor:pointer}
+  body.k3.wide .sidetab svg{width:18px;height:18px}
+  body.k3.wide .sidetab span{writing-mode:vertical-rl}
+  body.k3.wide .sidetab:hover{background:rgba(255,255,255,.12)}
+}
+body.k3 .stage.three-on.parts .dcap{top:auto;bottom:16px;left:50%;right:auto;transform:translateX(-50%);width:min(640px,calc(100% - 180px));max-width:none;margin:0}
+@media(max-width:900px){body.k3 .stage.three-on.parts .dcap{width:auto;left:84px;right:12px;transform:none}}
+
+.mutefab{display:none}
+body.k3 .stage.three-on .mutefab{display:grid;place-items:center;position:absolute;left:84px;bottom:22px;z-index:7;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#17181b;box-shadow:0 10px 24px -14px rgba(0,0,0,.45);cursor:pointer;transition:transform .15s,background .2s}
+body.k3 .stage.three-on .mutefab:hover{transform:scale(1.06)}
+body.k3 .stage.three-on .mutefab svg{width:22px;height:22px}
+body.k3 .stage.three-on .mutefab[aria-pressed=true]{background:#1b1c1e;color:#fff}
+/* Mary's face next to her bubble */
+.yav{display:none}
+body.k3 .stage.three-on .convo .you{overflow:visible}
+body.k3 .stage.three-on .convo .you .yav{display:block;position:absolute;left:-114px;bottom:-10px;width:100px;height:100px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+
+/* no title bar: "Meet Lulu" floats over the kitchen */
+body.k3 .wrap{position:relative}
+body.k3 .wrap>header{position:absolute;top:0;left:0;z-index:8;padding:14px 20px;background:none;pointer-events:none}
+body.k3 .wrap>header h1{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+body.k3 .stage.three-on .dcap{top:90px}
+@media(max-width:900px){body.k3 .wrap>header{padding:12px 16px}body.k3 .stage.three-on .dcap{top:84px}}
+.k3tip{display:none}
+body.k3 .stage.three-on .k3tip:not([hidden]){display:block;position:absolute;z-index:8;pointer-events:none;background:#1b1c1e;color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.booklink{display:inline-block;margin-top:4px;font-size:14px;font-weight:700;color:#c8392b;text-decoration:none;pointer-events:auto}
+.booklink:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 
 <div class="wrap">
 <header>
-  <div><h1>Meet Lulu</h1></div>
+  <div><h1>Meet Lulu</h1><a class="booklink" href="booklet.html">Spec booklet ›</a></div>
   <nav class="nav" aria-label="Views"><a href="#home" data-v="home"><span class="lg">Companion + caregiver app</span><span class="sm">Home</span></a><a href="#clinician" data-v="clinician"><span class="lg">Clinician portal</span><span class="sm">Clinician</span></a><a href="#face" data-v="face"><span class="lg">Face studio</span><span class="sm">Face</span></a><a href="#display" data-v="display"><span class="lg">Full screen</span><span class="sm">Screen</span></a><a href="app.html"><span class="lg">App designs ↗</span><span class="sm">App ↗</span></a></nav>
   <div class="status" id="status" data-m="idle" role="status"><i></i><span id="statusText">Tap the mic or press Space</span></div>
 </header>
 
 <main id="mainView">
 <section class="stage" aria-label="Lulu">
-  <button class="k3x" id="k3x" aria-pressed="false">See inside Lulu</button><div class="k3card" id="k3card" hidden aria-live="polite"></div>
+  <div class="k3top"><div class="dwrap" id="dwrap"><button class="dbtn" id="demosBtn" aria-haspopup="true" aria-expanded="false">Demos</button></div></div>
+  <button class="talkfab" id="talkFab" aria-label="Talk to Lulu: ideas, microphone and typing" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg></button>
+  <div class="talkpop" id="talkPop" role="dialog" aria-label="Talk to Lulu"></div>
+  <button class="mutefab" id="muteBtn" aria-pressed="false" aria-label="Mute Lulu's voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
+  <button class="k3x" id="k3x" aria-pressed="false">See inside Lulu</button><div class="k3card" id="k3card" hidden aria-live="polite"></div><div class="k3tip" id="k3tip" hidden></div>
   <div class="scene3d" id="scene3d" aria-label="Lulu on a kitchen counter. Drag to look around, tap Lulu to say hi."></div>
   <div class="dcap" id="dcap" hidden aria-live="polite"><small id="dcapK"></small><span id="dcapT"></span><div class="dbar"><i id="dcapP"></i></div></div>
   <div class="robot" id="robot" title="Poke Lulu">
@@ -767,7 +891,7 @@ body.k3 .k3card p{margin:0;font-size:14px;line-height:1.4;color:#4a4643}
   </div>
 
   <div class="convo" aria-live="polite">
-    <div class="bub you" id="youB" hidden><small>Mary</small><span id="youT"></span></div>
+    <div class="bub you" id="youB" hidden><img class="yav" src="assets/avatars/mary.jpg" alt=""><small>Mary</small><span id="youT"></span></div>
     <div class="bub sam" id="samB"><small>Lulu</small><span id="samT">Hi, I'm Lulu. Tap the red button and say good morning, or try one of the ideas. The phone shows what Sarah sees.</span></div>
   </div>
 
@@ -777,10 +901,11 @@ body.k3 .k3card p{margin:0;font-size:14px;line-height:1.4;color:#4a4643}
   </div>
   <p class="hint" id="hint">Tap the mic (or press Space), speak, then pause. Drag the kitchen to look around.</p></div>
   <div class="rail" id="rail"><p class="rh">Try saying</p><div class="chips" id="chips"></div>
-  <div class="demos" id="demos"><span>Demos</span><button data-demo="help">Asking for help</button><button data-demo="levels">Levels of help</button><button data-demo="family">Family messages</button><button data-demo="mood">Mood + pause</button></div></div>
+  <div class="demos" id="demos"><span>Demos</span><button data-demo="help">Asking for help</button><button data-demo="levels">Levels of help</button><button data-demo="family">Family messages</button><button data-demo="mood">Mood + pause</button><button data-demo="parts">Inside Lulu</button></div></div>
 </section>
 
 <div class="side">
+  <button class="sidetab" id="sideTab" aria-label="Show the Lulu Care app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>Lulu Care</span></button>
   <div class="phone" id="phone" aria-label="Caregiver app mockup">
     <div class="scr"><div class="wash" id="wash" aria-hidden="true"></div><div class="island" aria-hidden="true"></div><div class="homebar" aria-hidden="true"></div>
       <div class="sbar"><span id="sbTime">9:41</span><svg viewBox="0 0 44 12" aria-hidden="true"><g fill="#1b1c1e"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="24" y="1" width="17" height="10" rx="3" fill="none" stroke="#1b1c1e" stroke-width="1.4"/><rect x="26" y="3" width="11" height="6" rx="1.5"/><rect x="42" y="4" width="2" height="4" rx="1"/></g></svg></div>
@@ -823,7 +948,6 @@ body.k3 .k3card p{margin:0;font-size:14px;line-height:1.4;color:#4a4643}
     <p class="dnote">Press Space to talk. Expressions and colors come from Face studio.</p>
   </aside>
 </section>
-<p class="foot">Prototype. Mary, Sarah, the care team and all data are fictional samples; calls, messages and alerts are simulated.</p>
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -1057,18 +1181,18 @@ let appTab='today',editId=null,appDirty=false,sub=null;
 const ICON={family:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.8 1.2 5.5 4.4"/>',today:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',routines:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',insights:'<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
 const TABS=[['today','Today'],['routines','Routines'],['family','Family'],['insights','Insights'],['profile','Profile']];
 const miniFace=()=>`<svg viewBox="0 0 42 24"><rect width="42" height="24" rx="5" fill="#0a0b0e"/><rect x="9" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><rect x="24" y="6" width="9" height="8" rx="2.5" fill="${esc(cfg.eye)}"/><path d="M17 17q4 3 8 0" stroke="${esc(cfg.eye)}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
-function statusOf(r){const T=r.today;if(T){if(T.done)return {txt:T.said?`Done · ${P()} said so`:`Done · ${LV[T.max].n}`,c:LV[T.max].c};if(T.help)return {txt:'Asked for help',c:'var(--l3)'};if(T.postponed)return {txt:'Postponed',c:'#a5a8ae'};return {txt:'In progress',c:'#56c3d6'}}return r.time<=nowHM()?{txt:'Not done yet',c:'#a5a8ae'}:{txt:'Up next',c:'#d6d5cf'}}
+function statusOf(r){const T=r.today;if(T){if(T.refused&&!T.done)return {txt:'Not taken',c:'#d1242f'};if(T.done)return {txt:T.said?`Done · ${P()} said so`:`Done · ${LV[T.max].n}`,c:LV[T.max].c};if(T.help)return {txt:'Asked for help',c:'var(--l3)'};if(T.postponed)return {txt:'Postponed',c:'#a5a8ae'};return {txt:'In progress',c:'#56c3d6'}}return r.time<=nowHM()?{txt:'Not done yet',c:'#a5a8ae'}:{txt:'Up next',c:'#d6d5cf'}}
 function previewText(r){const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$/.test(s)?s:s+'.'};
   if(r.level===0)return ok(r.reminder);
   if(r.level===1)return `${ok(r.reminder)} ${ok(r.hint)}`;
   if(r.level===2)return r.steps.length?`${ok(r.reminder)} Let's do it together, one step at a time. First: ${ok(r.steps[0])}`:ok(r.reminder);
   return `${ok(r.reminder)} Would you like me to ask ${CG()} to help?`}
-const IC={cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.8 1.2 5.5 4.4"/>',robot:'<rect x="3" y="7" width="18" height="13" rx="4"/><path d="M8.5 13h.01M15.5 13h.01M12 7V4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',heart:'<path d="M12 20s-7-4.4-9.2-8.9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5.1C19 15.6 12 20 12 20z"/>',steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/>'};
+const IC={pill:'<path d="M10.6 3.6a4.9 4.9 0 0 1 6.9 6.9l-7 7a4.9 4.9 0 0 1-6.9-6.9z"/><path d="M7.1 7.1l6.9 6.9"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c2.6-.3 4.8 1.2 5.5 4.4"/>',robot:'<rect x="3" y="7" width="18" height="13" rx="4"/><path d="M8.5 13h.01M15.5 13h.01M12 7V4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',heart:'<path d="M12 20s-7-4.4-9.2-8.9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5.1C19 15.6 12 20 12 20z"/>',steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/>'};
 const chdr=(ic,label,color,right)=>`<div class="chdr" style="color:${color}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[ic]}</svg>${label}${right!=null?`<time>${right}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></time>`:''}</div>`;
-const REQ={call:['bell','Call request','var(--brand)'],help:['bell','Help request','var(--l3)'],message:['chat','Reply from '+'Mary','var(--l1)'],alert:['bell','Help alert','#d1242f']};
+const REQ={call:['bell','Call request','var(--brand)'],help:['bell','Help request','var(--l3)'],message:['chat','Reply from '+'Mary','var(--l1)'],alert:['bell','Help alert','#d1242f'],meds:['pill','Medication','#d1242f']};
 const WIN=`<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#f3e3cf"/><rect x="18" y="10" width="84" height="70" rx="3" fill="#fff"/><rect x="23" y="15" width="35" height="60" fill="#b9e1fb"/><rect x="62" y="15" width="35" height="60" fill="#b9e1fb"/><circle cx="84" cy="30" r="7" fill="#fff4b8"/><path d="M23 62q12-8 24-2t26 0t24-4v19H23z" fill="#a8d88c" opacity=".8"/><rect x="10" y="80" width="100" height="8" rx="2" fill="#c99a6b"/><rect x="10" y="88" width="100" height="32" fill="#e8d3bb"/><path d="M28 80l3-14h12l3 14z" fill="#d9734e"/><path d="M37 66c-8-6-9-15-3-20 1 8 4 11 3 20zm0 0c6-7 14-8 18-4-7 1-11 2-18 4z" fill="#3f9e6b"/><rect x="62" y="62" width="24" height="18" rx="4" fill="#2f9e6b"/><path d="M86 66l14-9" stroke="#2f9e6b" stroke-width="4" stroke-linecap="round"/><path d="M66 62q8-14 16 0" fill="none" stroke="#257d55" stroke-width="3.5"/><path d="M99 55l4-3" stroke="#257d55" stroke-width="4" stroke-linecap="round"/></svg>`;
 const SI={check:'<circle cx="12" cy="12" r="10" fill="#34c759"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',ack:'<circle cx="12" cy="12" r="9" fill="none" stroke="#aeaeb2" stroke-width="2"/>',later:'<circle cx="12" cy="12" r="10" fill="#ff9f0a"/><path d="M12 7v5.2l3.2 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',run:'<circle cx="12" cy="12" r="10" fill="#8a5cc4"/><path d="M9.5 8.5v7l6-3.5z" fill="#fff"/>',up:'<circle cx="12" cy="12" r="9" fill="none" stroke="#0a84ff" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#0a84ff"/>',hand:'<circle cx="12" cy="12" r="10" fill="#e5483a"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'};
-const stIcon=r=>{const T=r.today;const k=T?(T.done?'check':T.help?'hand':T.postponed?'later':'run'):(r.time<=nowHM()?'ack':'up');return `<svg class="sti" viewBox="0 0 24 24" aria-hidden="true">${SI[k]}</svg>`};
+const stIcon=r=>{const T=r.today;const k=T?(T.done?'check':T.refused?'ack':T.help?'hand':T.postponed?'later':'run'):(r.time<=nowHM()?'ack':'up');return `<svg class="sti" viewBox="0 0 24 24" aria-hidden="true">${SI[k]}</svg>`};
 function vToday(){
   const rs=todayRoutines(),done=rs.filter(r=>r.today&&r.today.done).length,open=store.requests.filter(q=>!q.done),notes=store.notes.filter(n=>!n.done);
   const talks=store.feed.filter(f=>f.k==='voice').length;
@@ -1135,9 +1259,68 @@ let toastT=null;function ptoast(m){const t=$('#toast2');t.textContent=m;t.classL
 
 /* ---------- Routines tab ---------- */
 let D=null,dDirty=false,isNew=false;
+/* routines list: grouped by part of the day */
+const RIC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',drop:'<path d="M12 3c3.6 4.2 6 7.3 6 10.2a6 6 0 0 1-12 0C6 10.3 8.4 7.2 12 3z"/>',meal:'<path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 1.6-3 4.5-3 8h3"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
+const rIcon=r=>{const n=(r.id+' '+r.name).toLowerCase();return /med|pill/.test(n)?IC.pill:/water|plant/.test(n)?RIC.drop:/lunch|breakfast|dinner|meal|eat/.test(n)?RIC.meal:/appt|doctor|dr\.|appointment/.test(n)?IC.cal:/evening|night|bed|wind/.test(n)?RIC.moon:/morning|wake/.test(n)?RIC.sun:IC.bell};
+const svgI=(x,c='')=>`<svg ${c?`class="${c}" `:''}viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x}</svg>`;
+const CHEV=svgI('<path d="M9 6l6 6-6 6"/>','rchev');
+const CK={done:'<path d="M7 12.5l3.2 3.2L17 8.8" stroke="#fff" stroke-width="2.6"/>',no:'<path d="M8 12h8" stroke="#fff" stroke-width="2.6"/>',help:'<path d="M12 7.5v5.5M12 16.5h.01" stroke="#fff" stroke-width="2.6"/>',prog:'<circle cx="12" cy="12" r="3.2" fill="#56c3d6" stroke="none"/>'};
+function rState(r,on){const T=r.today;if(!on)return ['off','Not today'];
+  if(T){if(T.refused&&!T.done)return ['no','Not taken'];if(T.done)return ['done',T.said?`${P()} said so`:T.max>r.level?'Needed more help':''];if(T.help)return ['help','Asked for help'];return ['prog',T.postponed?'Postponed':'In progress']}
+  return r.time<=nowHM()?['open','']:['up',todayRoutines().find(x=>!x.today&&x.time>nowHM())===r?'Up next':'']}
 function vRoutines(){
-  return `<div class="grp2">${store.routines.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(r=>`<button class="rrow4" data-a="edit" data-id="${r.id}"><i style="background:${LV[r.level].c}"></i><span><b>${esc(r.name)}</b><small>${esc(t12(r.time))} · ${esc(rep7(r.dw))} · ${r.steps.length} steps</small><small class="pv">${esc(previewText(r))}</small></span><span class="lp" style="--c:${LV[r.level].c}">${LV[r.level].n}</span></button>`).join('')}</div>
-  <p class="disc">The color shows how much help Lulu gives first. Tap a routine to change it.</p>`}
+  const rs=store.routines.slice().sort((a,b)=>a.time.localeCompare(b.time)),tdy=todayRoutines();
+  const row=r=>{const [k,note]=rState(r,tdy.includes(r)),n=(r.meds||[]).filter(m=>m.n.trim()).length;
+    return `<button class="rcard ${k}" data-a="edit" data-id="${r.id}" style="--c:${LV[r.level].c}"><span class="ri">${svgI(rIcon(r))}</span><span class="rm"><b>${esc(r.name)}</b><small>${esc(t12(r.time))} · ${esc(rep7(r.dw))}${n?` · ${n} med${n>1?'s':''}`:''}</small><span class="rs"><span class="lp">${LV[r.level].n}</span>${note?`<span class="nt">${esc(note)}</span>`:''}</span></span><span class="ck" aria-label="${esc(statusOf(r).txt)}"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${CK[k]||''}</svg></span></button>`};
+  return medCard()+[['Morning',r=>r.time<'12:00'],['Afternoon',r=>r.time>='12:00'&&r.time<'17:00'],['Evening',r=>r.time>='17:00']].map(([l,f])=>{const g=rs.filter(f);return g.length?`<div class="glabel">${l}</div><div class="rcards">${g.map(row).join('')}</div>`:''}).join('')+
+  `<p class="disc">The color shows how much help Lulu gives first. Tap a routine to change it.</p>`}
+
+/* medications: Lulu records what Mary tells her about each dose. Self-report, not a pill sensor. */
+;[['meds-am',[['Donepezil','10 mg','Memory',1],['Lisinopril','10 mg','Blood pressure',0]]],['meds-pm',[['Vitamin D3','1,000 IU','Bones',0]]],['evening',[['Memantine','10 mg','Memory',1]]]]
+  .forEach(([id,m])=>{const r=store.routines.find(x=>x.id===id);if(r)r.meds=m.map(([n,dz,w,c])=>({n,dz,w,c:!!c}))});
+const partOf=hm=>hm<'12:00'?'Morning':hm<'17:00'?'Afternoon':'Evening';
+/* each routine with medications is one dose time; the meds report builds itself from these */
+const medSlots=()=>store.routines.filter(r=>r.meds&&r.meds.some(m=>m.n.trim())).sort((a,b)=>a.time.localeCompare(b.time))
+  .map(r=>({slot:r.id,r,l:partOf(r.time),meds:r.meds.filter(m=>m.n.trim()).map(m=>[m.n,m.dz,m.w,m.c?1:0])}));
+const MEDNOTE={0:{evening:"I'm too tired tonight. I'll take them tomorrow."}};
+let medSel=6;
+const medR=s=>s.r;
+const isMedR=r=>!!r&&!!r.meds&&r.meds.some(m=>m.n.trim());
+function doseState(s,ago){const r=medR(s);if(!r)return null;const tm=r.time;
+  if(ago>0){const i=6-ago,v=(DLOG[i]||{})[s.slot],q=(MEDNOTE[i]||{})[s.slot];if(v==null)return null;
+    if(v>=0){const [h,m]=tm.split(':').map(Number);return {k:'ok',txt:`${P()} said taken`,t:clock(new Date(2000,0,1,h,m+(ago*7+h)%13+1))}}
+    return q?{k:'no',txt:`${P()} said not taken`,q}:{k:'miss',txt:`No answer from ${P()}`}}
+  if(!todayRoutines().includes(r))return null;
+  const T=r.today;
+  if(T){if(T.refused&&!T.done)return {k:'no',txt:`${P()} said not taken`,t:T.t,q:T.why};
+    if(T.done)return {k:'ok',txt:`${P()} said taken`,t:T.t};
+    if(T.help)return {k:'help',txt:`${P()} asked for help`,t:T.t};
+    return {k:'open',txt:T.postponed?'Postponed':'In progress'}}
+  return tm<=nowHM()?{k:'open',txt:'Not reported yet'}:{k:'due',txt:'Due '+t12(tm)}}
+const CAPS={ok:'<rect x="1" y="1" width="18" height="30" rx="9" fill="#34c759"/><path d="M5.6 16.4l3 3 5.8-6.8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  no:'<rect x="1" y="1" width="18" height="30" rx="9" fill="#ff3b30"/><path d="M6 16h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+  open:'<rect x="1.5" y="1.5" width="17" height="29" rx="8.5" fill="#fff" stroke="#c7c7cc" stroke-width="1.4"/><path d="M1.5 16h17v6a8.5 8.5 0 0 1-17 0z" fill="#c7c7cc"/>',
+  due:'<rect x="1.5" y="1.5" width="17" height="29" rx="8.5" fill="#fff" stroke="#c7c7cc" stroke-width="1.4"/>'};
+const capK=k=>k==='miss'?'no':k==='help'?'open':k;
+const capSvg=k=>`<svg viewBox="0 0 20 32" aria-hidden="true">${CAPS[capK(k)]}</svg>`;
+const daySum=ds=>ds.some(d=>d.k==='no'||d.k==='miss')?'no':ds.length&&ds.every(d=>d.k==='ok')?'ok':ds.some(d=>d.k!=='due')?'open':'due';
+function medCard(){const st=medSlots().map(s=>({s,d:doseState(s,0)})).filter(x=>x.d),ok=st.filter(x=>x.d.k==='ok').length,no=st.filter(x=>x.d.k==='no').length,nx=st.find(x=>x.d.k==='due');
+  if(!st.length)return '';return `<button class="medcard" data-a="meds"><span class="mi">${svgI(IC.pill)}</span><span><b>Medications</b><small>${ok} of ${st.length} doses today${no?` · <em>${no} not taken</em>`:nx?` · next ${esc(t12(medR(nx.s).time))}`:''}</small></span><span class="mcaps">${st.map(x=>capSvg(x.d.k)).join('')}</span>${CHEV}</button>`}
+function vMeds(){
+  if(!medSlots().length)return `<div class="card"><h3>No medications yet</h3><p>Open a routine and add its pills under Medications. Each routine with pills becomes a dose time here.</p></div>`;
+  const days=[0,1,2,3,4,5,6].map(i=>{const a=6-i;return {a,ds:medSlots().map(s=>({s,d:doseState(s,a)})).filter(x=>x.d)}});
+  const all=days.flatMap(x=>x.ds.map(y=>y.d)),cnt=k=>all.filter(d=>d.k===k).length,sel=days[medSel];
+  const kn=sel.ds.filter(x=>x.d.k==='ok').length;
+  let h=`<div class="card">${chdr('pill','This week','#e5483a')}<div class="mstats"><div class="ok"><b>${cnt('ok')}</b><span>Taken</span></div><div class="no"><b>${cnt('no')}</b><span>Not taken</span></div><div><b>${cnt('miss')}</b><span>No answer</span></div></div>
+    <div class="mwk">${days.map((x,i)=>{const dt=dayAgo(x.a);return `<button data-a="medday" data-i="${i}" aria-pressed="${i===medSel}" aria-label="${esc(dayName(x.a))}"><small>${dt.toLocaleDateString([],{weekday:'narrow'})}</small>${capSvg(daySum(x.ds.map(y=>y.d)))}<span>${dt.getDate()}</span></button>`}).join('')}</div></div>
+  <div class="sech"><h3>${esc(dayName(sel.a))}</h3><span>${kn} of ${sel.ds.length} taken</span></div>`;
+  sel.ds.forEach(({s,d})=>{const r=medR(s),ask=sel.a===0&&['no','open'].includes(d.k)&&!(r.today&&r.today.help);
+    h+=`<div class="card dose" data-t="dose-${s.slot}"><div class="dh"><b>${s.l} · ${esc(t12(r.time))}</b><button class="lnk" data-a="edit" data-id="${r.id}">Edit</button></div>
+      ${s.meds.map(([n,dz,w,c])=>`<div class="med"><span class="pi">${svgI(IC.pill)}</span><span><b>${esc(n)} ${esc(dz)}</b><small>${esc(w)}</small></span>${c?'<span class="crit">Critical</span>':''}</div>`).join('')}
+      <div class="dst ${d.k}">${capSvg(d.k)}<span>${esc(d.txt)}</span>${d.t?`<time>${esc(d.t)}</time>`:''}</div>
+      ${d.q&&!store.settings.privacy?`<blockquote>“${esc(d.q)}”</blockquote>`:''}
+      ${ask?`<div class="btnrow">${d.k==='no'?`<button class="pri" data-a="call">Call ${esc(P())}</button>`:''}<button class="${d.k==='no'?'sec':'pri'}" data-a="checkin" data-id="${s.slot}">Ask ${esc(P())}</button></div>`:''}</div>`});
+  return h+`<p class="disc">Lulu records what ${esc(P())} tells her. It can't see the pills, so treat this as her report. Check with ${esc(store.profile.doctor)} before changing anything.</p>`}
 function vEdit(){const r=D;
   return `<input class="tname" data-d="name" value="${esc(r.name)}" placeholder="Name this routine" aria-label="Routine name">
   <div class="glabel">Schedule</div>
@@ -1152,6 +1335,8 @@ function vEdit(){const r=D;
   <div class="grp2" data-t="where"><button class="row btnrow" data-a="pick" data-k="where"><span>Where ${esc(r.thing)} ${/s$|and/.test(r.thing)?'are':'is'} kept<small>Lulu says it when ${esc(P())} asks "where is it?"</small></span><span class="v">${esc(r.where)}<i class="chev2"></i></span></button></div>
   <div class="glabel">Steps, one instruction each</div>
   <div class="grp2 gpad"><ol class="steps">${r.steps.map((s,i)=>`<li><input data-step="${i}" value="${esc(s)}" aria-label="Step ${i+1}"><button data-a="delstep" data-i="${i}" aria-label="Remove step ${i+1}">×</button></li>`).join('')}</ol><button class="link" data-a="addstep">+ Add a step</button></div>
+  <div class="glabel">Medications</div>
+  <div class="grp2 gpad" data-t="meds">${(r.meds||[]).map((m,i)=>`<div class="medr"><input data-med="${i}" data-k="n" value="${esc(m.n)}" placeholder="Medication" aria-label="Medication ${i+1} name"><input data-med="${i}" data-k="dz" value="${esc(m.dz)}" placeholder="Dose" aria-label="Medication ${i+1} dose"><button class="x" data-a="delmed" data-i="${i}" aria-label="Remove medication ${i+1}">×</button><input class="mw" data-med="${i}" data-k="w" value="${esc(m.w)}" placeholder="What it's for (optional)" aria-label="What medication ${i+1} is for"><button class="crt" data-a="medcrit" data-i="${i}" aria-pressed="${!!m.c}" title="Critical: tell ${esc(CG())} if it's missed">Critical</button></div>`).join('')}<button class="link" data-a="addmed">+ Add a medication</button><small class="mnote">${(r.meds||[]).length?`At this time, Lulu asks ${esc(P())} about these and logs what she says in the meds report.`:`Add pills here and this routine shows up in the meds report.`}</small></div>
   <div class="glabel">Personal touches</div>
   <div class="grp2">${['voice','after','speed','lang'].map(k=>`<button class="row btnrow" data-a="pick" data-k="${k}">${OPTT[k]}<span class="v">${esc(r.o[k])}<i class="chev2"></i></span></button>`).join('')}</div>
   <div class="glabel">If something changes</div>
@@ -1244,11 +1429,11 @@ function renderApp(){
   appDirty=false;
   const T={today:'Summary',routines:'Routines',family:'Family',insights:'Insights',profile:'Care profile'};
   const live=dDirty||isNew;
-  $('#appHead').innerHTML=sub==='chat'?`<div><button class="back" data-a="unchat">‹ Today</button><h2>${esc(P())}</h2></div><button class="callb" data-a="call" aria-label="Call ${esc(P())}"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg></button>`
+  $('#appHead').innerHTML=sub==='meds'?`<div><button class="back" data-a="unmeds">‹ Routines</button><h2>Medications</h2></div>`:sub==='chat'?`<div><button class="back" data-a="unchat">‹ Today</button><h2>${esc(P())}</h2></div><button class="callb" data-a="call" aria-label="Call ${esc(P())}"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg></button>`
     :appTab==='routines'&&editId?`<div class="navrow"><button class="back" data-a="back">${isNew?'Cancel':'‹ Routines'}</button><button class="savebtn" data-a="save" ${live?'':'disabled'}>${live?'Save':'Saved'}</button></div>`
     :`<div><small>${new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}</small><h2>${esc(T[appTab])}</h2></div>${appTab==='routines'?'<button class="addr" data-a="newr" aria-label="New routine">+</button>':`<span class="me" aria-label="Signed in as ${esc(CG())}"><img src="assets/avatars/sarah.jpg" alt=""></span>`}`;
-  scr.innerHTML=sub==='chat'?vChat():appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='family'?vFamily():appTab==='insights'?vInsights():vProfile();
-  $('#wash').dataset.t=sub==='chat'?'today':appTab==='routines'&&editId?'edit':appTab;
+  scr.innerHTML=sub==='meds'?vMeds():sub==='chat'?vChat():appTab==='today'?vToday():appTab==='routines'?(editId?vEdit():vRoutines()):appTab==='family'?vFamily():appTab==='insights'?vInsights():vProfile();
+  $('#wash').dataset.t=sub==='meds'?'routines':sub==='chat'?'today':appTab==='routines'&&editId?'edit':appTab;
   $('#tabbar').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" aria-current="${appTab===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('');
   $('#sbTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
 }
@@ -1313,7 +1498,7 @@ function startTour(){const T=$('#tourEl'),hole=T.querySelector('.hole'),tc=T.que
 function guard(fn){if(editId&&dDirty)openSheet(isNew?'Discard this new routine?':'Discard changes?',['Discard','Keep editing'],null,v=>{closeSheet();if(v==='Discard'){dDirty=false;isNew=false;D=null;editId=null;fn()}});else{D=null;editId=null;isNew=false;dDirty=false;fn()}}
 const mark=()=>{dDirty=true;const b=$('#appHead .savebtn');if(b){b.disabled=false;b.textContent='Save'}};
 function saveDraft(){if(!D.name.trim()){ptoast('Give the routine a name');const t=$('#appBody .tname');if(t)t.focus();return false}
-  D.name=D.name.trim();D.steps=D.steps.filter(s=>String(s).trim());D.hint=hintOf(D);
+  D.name=D.name.trim();D.steps=D.steps.filter(s=>String(s).trim());D.meds=(D.meds||[]).filter(m=>m.n.trim()).map(m=>({...m,n:m.n.trim(),dz:m.dz.trim(),w:m.w.trim()}));D.hint=hintOf(D);
   let r=store.routines.find(x=>x.id===D.id);if(!r){r={...D,today:null};store.routines.push(r)}else{const t=r.today;Object.assign(r,JSON.parse(JSON.stringify(D)));r.today=t}
   log('setup',`${CG()} ${isNew?'added':'updated'} "${r.name}"`);dDirty=false;isNew=false;ptoast("Saved · sent to Mary's Lulu");return r}
 phone.addEventListener('click',e=>{
@@ -1333,6 +1518,9 @@ phone.addEventListener('click',e=>{
   if(a==='day'&&D){D.dw[+b.dataset.i]^=1;mark();renderApp();return}
   if(a==='lv'&&D){D.level=+b.dataset.i;mark();renderApp();return}
   if(a==='addstep'&&D){D.steps.push('');mark();renderApp();const ins=$('#appBody').querySelectorAll('.steps input');if(ins.length)ins[ins.length-1].focus();return}
+  if(a==='addmed'&&D){(D.meds=D.meds||[]).push({n:'',dz:'',w:'',c:false});mark();renderApp();const ins=$('#appBody').querySelectorAll('.medr input[data-k=n]');if(ins.length)ins[ins.length-1].focus();return}
+  if(a==='delmed'&&D){D.meds.splice(+b.dataset.i,1);mark();renderApp();return}
+  if(a==='medcrit'&&D){const m=D.meds[+b.dataset.i];m.c=!m.c;mark();renderApp();return}
   if(a==='delstep'&&D){D.steps.splice(+b.dataset.i,1);mark();renderApp();return}
   if(a==='pick'){const k=b.dataset.k;
     if(k==='pause'){openSheet(OPTT.pause,OPTS.pause,store.settings.pause,v=>{closeSheet();setPause(v,CG());say(v==='Off'?"I'm back on. Just talk to me whenever you like.":`${CG()} asked me to rest for a while. I'll be quiet, but you can still ask me for help.`,v==='Off'?'happy':'tired');renderApp()});return}
@@ -1341,6 +1529,9 @@ phone.addEventListener('click',e=>{
   if(a==='delroutine'&&r){store.routines=store.routines.filter(x=>x!==r);editId=null;D=null;dDirty=false}
   if(a==='chat'){const q=store.requests.find(x=>String(x.id)===b.dataset.id);if(q&&q.kind==='message')q.done=true;sub='chat';renderApp();$('#appBody').scrollTop=1e6;return}
   if(a==='unchat'){sub=null}
+  if(a==='meds'){appTab='routines';editId=null;sub='meds';medSel=6;renderApp();$('#appBody').scrollTop=0;return}
+  if(a==='unmeds'){sub=null}
+  if(a==='medday'){medSel=+b.dataset.i}
   if(a==='qr'){chatSend(b.dataset.t);return}
   if(a==='sugp-x'){store.sugPlants=true}
   if(a==='gotoset'){appTab='profile';sub=null;renderApp();$('#appBody').scrollTop=0;return}
@@ -1382,6 +1573,7 @@ phone.addEventListener('input',e=>{
   if(!D)return;
   if(el.dataset.d){D[el.dataset.d]=el.value;if(el.dataset.d==='name'&&D.custom)D.reminder=el.value.trim()?`It's time to ${el.value.trim()[0].toLowerCase()+el.value.trim().slice(1)}.`:'';mark()}
   if(el.dataset.step!=null){D.steps[+el.dataset.step]=el.value;mark()}
+  if(el.dataset.med!=null){D.meds[+el.dataset.med][el.dataset.k]=el.value;mark()}
   const pv=$('#pv');if(pv)pv.textContent=previewText({...D,hint:hintOf(D)});
 });
 phone.addEventListener('change',e=>{if(e.target.dataset.set==='rate'){renderApp();say("This is how fast I'll talk.",null)}if(D&&/^(time|qs|qe)$/.test(e.target.dataset.d||''))renderApp()});
@@ -1450,7 +1642,7 @@ addEventListener('hashchange',()=>setView(location.hash.slice(1)));
 const statusEl=$('#status'),statusText=$('#statusText'),mic=$('#mic');
 const STAT={idle:'Tap the mic or press Space',listening:'Listening…',thinking:'Thinking…',speaking:'Speaking'};
 let mode='idle';
-function setMode(m){mode=m;statusEl.dataset.m=m;statusText.textContent=STAT[m];
+function setMode(m){mode=m;statusEl.dataset.m=m;const sg=document.querySelector('.stage');if(sg)sg.dataset.m=m;statusText.textContent=STAT[m];
   S.boost=m==='listening'?4:0;S.hold=m!=='idle';
   if(m==='listening'){S.fx=.5;S.fy=.5;robot.classList.remove('listen');void robot.offsetWidth;robot.classList.add('listen')}
   if(m==='thinking'){S.fx=.9;S.fy=0}
@@ -1460,7 +1652,7 @@ let tts=null,dict=null,sample=null,ttsOff=false,dictState='loading';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* Outside Claude: the browser's own speech recognition (Chrome, Edge, Safari over https) and speech synthesis */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const HINT_OK='Tap the mic (or press Space), speak, then pause. Tap Lulu to see inside her.';
+const HINT_OK='Tap the mic (or press Space), speak, then pause. Tap the pad on her front to talk or quiet her. Tap her body to see inside.';
 const cl=window.claude;
 if(cl&&cl.use){
   cl.use('tts').then(t=>{tts=t;if(t){t.onState(({state})=>{if(mode==='speaking')S.speaking=state==='speaking'||state==='starting'})}}).catch(()=>{});
@@ -1516,13 +1708,13 @@ async function cloudSpeak(text,id){
 }
 function stopSpeech(){sayId++;S.speaking=false;try{audioEl.pause()}catch(e){}try{if(tts)tts.stop().catch(()=>{});else speechSynthesis.cancel()}catch(e){}if(mode==='speaking')setMode('idle')}
 let rec=null;
-function browserListen(){
+function browserListen(auto){
   if(rec){try{rec.stop()}catch(e){}return}
   stopSpeech();
   let fin='',part='';
   rec=new SR();
   rec.lang=navigator.language||'en-US';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
-  rec.onstart=()=>{setMode('listening');$('#hint').textContent=HINT_OK;clearTimeout(silT);silT=setTimeout(()=>{try{rec&&rec.stop()}catch(e){}},9000)};
+  rec.onstart=()=>{setMode('listening');$('#hint').textContent=HINT_OK;clearTimeout(silT);silT=setTimeout(()=>{try{rec&&rec.stop()}catch(e){}},auto?6000:9000)};
   rec.onresult=e=>{part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}showYou((fin+part).trim(),true);clearTimeout(silT);silT=setTimeout(()=>{try{rec&&rec.stop()}catch(e){}},store.settings.wait)};
   rec.onerror=e=>{
     const M={'not-allowed':'Microphone access is blocked. Allow it from the lock icon in the address bar, or type below.','service-not-allowed':'Microphone access is blocked. Allow it from the lock icon in the address bar, or type below.','no-speech':"I didn't hear anything. Tap the mic and try again.",'audio-capture':'No microphone was found.','network':'Speech recognition needs an internet connection.'};
@@ -1532,13 +1724,15 @@ function browserListen(){
   try{rec.start()}catch(e){rec=null;setMode('idle');$('#hint').textContent='Could not start the microphone. Try again, or type below.'}
 }
 let sayId=0;
+let voiceOff=false;try{voiceOff=localStorage.getItem('hl-voice')==='off'}catch(e){}
 async function say(text,mood,anim){
   const id=++sayId;
   $('#samT').textContent=text;turns.push({role:'assistant',content:text});
   if(mood)setMood(mood,true);if(anim==='laugh')laugh();if(anim==='confused')confused();
   setMode('speaking');S.speaking=true;
   try{
-    if(tts&&!ttsOff)await tts.speak(text,{voice:'rounded',rate:store.settings.rate});
+    if(voiceOff)await wait(Math.min(6000,900+text.length*45));
+    else if(tts&&!ttsOff)await tts.speak(text,{voice:'rounded',rate:store.settings.rate});
     else if(!tts&&!cloudVoiceOff){try{await cloudSpeak(text,id)}catch(e){if(id===sayId&&'speechSynthesis' in window){S.speaking=true;await synth(text)}}}
     else if(!tts&&'speechSynthesis' in window)await synth(text);
     else await wait(Math.min(6000,900+text.length*45));
@@ -1547,7 +1741,16 @@ async function say(text,mood,anim){
     if(e&&e.code!=='stopped'&&id===sayId)await wait(Math.min(5000,800+text.length*40));
   }
   if(id===sayId&&mode==='speaking'){S.speaking=false;setMode('idle')}
+  if(id===sayId&&/\?["”']?\s*$/.test(text))autoListen();
 }
+/* after a question, Lulu keeps listening for a few seconds so Mary can just answer */
+let micUsed=false,autoT=0;
+function autoListen(){if(demoOn||isPaused()||mode!=='idle')return;clearTimeout(autoT);
+  const real=micUsed&&(dict?!dict.active():SR&&dictState==='none'&&!rec);
+  if(real&&dict){heard='';partial='';dict.start().catch(()=>{if(mode==='idle')setMode('listening')})}
+  else if(real)browserListen(true);
+  else setMode('listening'); // no live mic yet: the light still shows Lulu is waiting, and typing or tapping answers
+  autoT=setTimeout(()=>{if(mode!=='listening')return;if(dict&&dict.active()){if(!(heard+partial).trim())dict.stop().catch(()=>{})}else if(!rec)setMode('idle')},6000)}
 
 let heard='',partial='',silT;
 function wireDict(d){
@@ -1564,6 +1767,7 @@ function wireDict(d){
 }
 function arm(){clearTimeout(silT);silT=setTimeout(()=>{if((heard+partial).trim()&&dict)dict.stop().catch(()=>{})},store.settings.wait)}
 function micToggle(){
+  micUsed=true;clearTimeout(autoT);
   if(!dict){
     if(SR&&dictState==='none')return browserListen();
     $('#typeIn').focus();if(dictState==='none')noVoice();else $('#hint').textContent='Voice is still starting. You can type in the meantime.';return}
@@ -1596,6 +1800,26 @@ const libLine=i=>{const it=store.lib[i%store.lib.length];return `the picture ${i
 const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
 const ok=s=>{s=String(s||'').trim();return !s?'':/[.!?]$/.test(s)?s:s+'.'};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+const REFUSE=/\b(i don'?t (want|wanna)( to)?( take)?|do not want|won'?t take|not (going to|gonna) take|i'?m not taking|refuse|no more pills|(gives?|giving) me (a )?(headache|stomach ?ache|upset stomach)|makes? me (feel )?(sick|dizzy|nauseous|woozy|funny)|(they|it|those|these) (make|makes|give|gives) me)\b/;
+const PILLS=/\b(pill|pills|medicine|medicines|medication|medications|meds|tablet|tablets)\b/;
+function refuseMed(r,raw){const s=medSlots().find(x=>x.slot===r.id);if(!r.today)r.today={max:r.level,done:false,t:clock(),at:Date.now()};
+  const T=r.today;T.refused=true;T.why=raw.trim();T.done=false;T.postponed=false;T.t=clock();ctx=null;
+  const lbl=s?`${s.l.toLowerCase()} medication`:r.name.toLowerCase(),side=/headache|stomach|sick|dizzy|nause|woozy|funny/.test(raw.toLowerCase());
+  log('routine',`${s?s.l+' medication':r.name}: ${P()} said not taken`);
+  askCaregiver(`${P()} didn't take her ${lbl}`+(store.settings.privacy?'':`: "${T.why}"`),'meds');
+  return say(`That's okay, ${P()}. I won't push. `+(side?`I'll tell ${CG()}, so she can ask ${store.profile.doctor} about how it makes you feel.`:`I'll let ${CG()} know.`),'tired')}
+function medNow(){const tr=todayRoutines(),hm=nowHM(),open=medSlots().map(medR).filter(r=>r&&tr.includes(r)&&!(r.today&&(r.today.done||r.today.refused)));
+  return open.filter(r=>r.time<=hm).pop()||open[0]||null}
+/* touch pad, one tap: while Lulu talks it quiets her (she asks again later if it mattered); while she's quiet it starts listening */
+let redo=null,padFlash=0;
+const IMPORTANT=['routine','checkin','checkin-now','start-offer','msg-hear','msg-ask','call-offer'];
+function touchPad(){padFlash=Date.now()+900;
+  if(mode==='speaking'||mode==='thinking'){const c=ctx,line=$('#samT').textContent;stopSpeech();setMode('idle');ctx=null;
+    if(c&&c.type==='call'){callUI('declined');log('call',`${P()} tapped Lulu to skip the call from ${c.who}`);return}
+    if(c&&IMPORTANT.includes(c.type)){redo={ctx:c,line,at:Date.now()+5*60e3};if(c.r&&c.r.today&&!c.r.today.done)c.r.today.postponed=true;log('voice',`${P()} tapped Lulu to quiet her · Lulu will ask again in 5 min`)}
+    else log('voice',`${P()} tapped Lulu to quiet her`);
+    return}
+  micToggle()}
 function askCaregiver(text,kind){store.requests.unshift({id:String(Date.now()+Math.random()),t:clock(),text,kind,done:false});notify(text);log(kind==='alert'?'alert':'request',text)}
 function upcoming(n){const hm=nowHM();return todayRoutines().filter(r=>!(r.today&&r.today.done)&&r.time>=hm).slice(0,n)}
 let planAt=0;
@@ -1624,6 +1848,7 @@ function checkIn(r,src){r.checked=true;ctx={type:'checkin',r};log('routine',`${r
 function routineCtx(t){
   const c=ctx,r=c.r,T=r.today;
   if(/\b(later|not now|stop|skip|another time|cancel)\b/.test(t)){ctx=null;T.postponed=true;log('routine',`${r.name}: postponed by ${P()}`);const pm=r.o&&(r.o.post.match(/(\d+) min/)||(/1 hour/.test(r.o.post)?[0,60]:null));if(pm)setTimeout(()=>{if(r.today&&!r.today.done&&!isPaused()&&mode==='idle'&&!ctx){r.today=null;runRoutine(r,'schedule')}},pm[1]*60000);return say(pm?`That's okay. I'll ask again in ${pm[1]==60?'an hour':pm[1]+' minutes'}.`:"That's okay. We can do it a little later.")}
+  if(REFUSE.test(t)&&(isMedR(r)&&/med|pill/i.test(r.name)||PILLS.test(t)||/pill/i.test(r.steps[c.step]||'')))return refuseMed(r,c.raw||t);
   if(ALLDONE.test(t))return finishRoutine(c,c.level>=2&&c.step<r.steps.length-1);
   const helpRe=/\b(help|hint|how|where|don'?t know|can'?t|cannot|not sure|confused|lost|forgot)\b/;
   const doneRe=/\b(done|finished|complete|completed|did it|all set|next|got it|ok|okay|yes|ready)\b/;
@@ -1652,11 +1877,13 @@ function moodReply(t){
   if(/\b(pain|hurt|hurts|ache|dizzy|sick|unwell)\b/.test(t)){heardWords('Mood check-in');store.mood='unwell';log('mood','Mood check-in: unwell');askCaregiver(`${P()} said she isn't feeling well`,'call');return say(`I'm sorry you're not feeling well. I've let ${CG()} know so she can check on you. If it gets worse, tell me right away.`,'tired')}
   if(/\b(not (good|great|well|fine|so good)|sad|lonely|down|miss|bored|upset|blue|worried|scared)\b/.test(t)){heardWords('Mood check-in');store.mood='low';log('mood','Mood check-in: low');ctx={type:'call-offer',who:CG()};return say(`I'm sorry you're feeling that way. I'm right here with you. Would you like me to ask ${CG()} to call you?`,'tired')}
   if(/\b(tired|sleepy|exhausted|didn'?t sleep)\b/.test(t)){heardWords('Mood check-in');store.mood='tired';log('mood','Mood check-in: tired');return say('A short rest in the blue chair might help. I can play some soft music if you like.','tired')}
-  if(/\b(good|great|wonderful|happy|fine|well|lovely|excited|alright|okay)\b/.test(t)){heardWords('Mood check-in');store.mood='cheerful';log('mood','Mood check-in: cheerful');return say(`That's lovely to hear. ${planOnce()}`,'happy')}
+  if(/\b(good|great|wonderful|happy|fine|well|lovely|excited|alright|okay)\b/.test(t)){heardWords('Mood check-in');store.mood='cheerful';log('mood','Mood check-in: cheerful');const nx=upcoming(1)[0],mins=nx?(()=>{const [h,m]=nx.time.split(':').map(Number),d=new Date();return h*60+m-(d.getHours()*60+d.getMinutes())})():999;
+    if(nx&&mins<=60){ctx={type:'start-offer',r:nx};return say(`That's lovely to hear, ${P()}. It's almost time for ${nx.name.toLowerCase()}. Would you like to start it now?`,'happy')}
+    ctx={type:'music-offer'};return say(`That's lovely to hear, ${P()}. Would you like some ${store.profile.music} to go with your good mood?`,'happy')}
   return null}
 function onCtx(t,raw){
   const c=ctx;
-  if(c.type==='routine')return routineCtx(t);
+  if(c.type==='routine'){c.raw=raw;return routineCtx(t)}
   if(c.type==='msg-hear'){if(NO.test(t)){ctx=null;return say("Okay, I'll keep it for later.")}if(YES.test(t)){ctx={type:'msg-ask',to:c.m.from};return say(`${c.m.from} says: ${ok(c.m.text)} Would you like to reply?`,'happy')}}
   if(c.type==='msg-ask'){if(NO.test(t)){ctx=null;return say('Okay. Just ask me if you change your mind.')}if(YES.test(t)){ctx={type:'msg-reply',to:c.to};return say("Say your reply, and I'll send it.")}}
   if(c.type==='msg-reply'){ctx={type:'msg-confirm',to:c.to,text:raw};return say(`You said: ${ok(raw)} Should I send it?`)}
@@ -1670,7 +1897,9 @@ function onCtx(t,raw){
     if(got===2)return say(`Two out of three, very good. The words were ${c.words.join(', ')}.`,'happy');
     return say(`That's alright. The words were ${c.words.join(', ')}. We'll play again another time.`)}
   if(c.type==='mood'){ctx=null;return moodReply(t)}
+  if(c.type==='music-offer'){ctx=null;if(YES.test(t)){store.music++;log('engage',`Listened to ${store.profile.music}`);return say(`Here's some ${store.profile.music} for you. Enjoy, ${P()}.`,'happy')}if(NO.test(t))return say("Okay. I'm right here if you need me.")}
   if(c.type==='checkin'){const r=c.r;
+    if(isMedR(r)&&REFUSE.test(t))return refuseMed(r,raw);
     if(YES.test(t)||ALLDONE.test(t)||/\b(did|finished|done|took|watered|ate)\b/.test(t)){ctx=null;markSaid(r);return say(pick([`Wonderful. I'll mark ${r.name.toLowerCase()} as done.`,`Thank you, ${P()}. I'll mark it done.`]),'happy')}
     if(NO.test(t)||/\b(not yet|forgot|haven'?t|didn'?t)\b/.test(t)){ctx={type:'checkin-now',r};return say("That's okay. Would you like to do it now?")}
     return say(`Did you finish ${r.name.toLowerCase()}? You can say yes or no.`)}
@@ -1679,6 +1908,7 @@ function onCtx(t,raw){
     if(!r.today)r.today={max:r.level,done:false,t:clock()};r.today.postponed=true;log('routine',`${r.name}: ${P()} will do it later`);return say("Okay. I'll remind you a little later.")}
   return null}
 const INTENTS=[
+  [/./,(t)=>{if(!PILLS.test(t)||!REFUSE.test(t))return null;const r=medNow();return r?refuseMed(r,heardRaw||t):null}],
   [/\b(take a break|be quiet|quiet for a while|pause|leave me alone|stop reminding|no more reminders)\b/,()=>{if(isPaused())return say("I'm resting already. Just say \"Lulu, I'm back\" when you want me.",'tired');if(!store.settings.marypause)return say(`${CG()} asked me to keep helping today, so I'll stay on. I'll keep my reminders gentle.`);ctx=null;setPause('For 1 hour',P());return say(`Of course. I'll be quiet for an hour. Just say "Lulu, I'm back" when you want me.`,'tired')}],
   [/\b(i'?m back|wake up|you can talk( now)?|come back|resume|unpause)\b/,()=>{if(!isPaused())return null;setPause('Off',P());return say(`I'm back. It's nice to hear from you, ${P()}.`,'happy')}],
   [/\bwhere('?s| is| are| did i (put|leave))\b/,t=>{const r=store.routines.find(r=>(KW[r.id]||[]).some(k=>t.includes(k)));if(!r)return null;store.whereAsks[r.id]=(store.whereAsks[r.id]||0)+1;log('voice',`Asked where ${r.thing.replace(/^your /,'her ')} ${/s$|and/.test(r.thing)?'are':'is'}`);
@@ -1734,6 +1964,7 @@ You only speak aloud, so reply in one or two short, warm, plain sentences (under
 Reply with only JSON: {"reply": string, "mood": "default"|"happy"|"tired"|"angry", "anim": "none"|"laugh"|"confused"}. "mood" is the face Lulu makes; use "tired" for sad, sympathetic or sleepy. Use "laugh" only for jokes.`;
   try{
     const r=sample?await sample.json([{role:'user',content:RULES},...turns.slice(-8)],{modelTier:'quick',cache:false}):await cloudChat(CONTEXT);
+    const raw=String(r&&r.reply||''),js=/^\s*\{/.test(raw)?(raw.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)/)||[])[1]:null;if(js!=null&&r){r.reply=js.replace(/\\"/g,'"').replace(/\\n/g,' ');const mo=raw.match(/"mood"\s*:\s*"(\w+)/),an=raw.match(/"anim"\s*:\s*"(\w+)/);if(mo)r.mood=mo[1];if(an)r.anim=an[1]}
     const reply=String(r&&r.reply||'').slice(0,500).trim()||"Sorry, I lost my train of thought. Could you say that again?";
     const mood=['default','happy','tired','angry'].includes(r&&r.mood)?r.mood:'default';
     return say(reply,mood,r&&r.anim);
@@ -1751,6 +1982,19 @@ $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textCon
 
 /* ---------- demos: Mary talks to Lulu (left) while Sarah uses the app (right) ---------- */
 let demoRun=0,demoOn=null;
+function setWide(on){document.body.classList.toggle('wide',on)}
+$('#sideTab').onclick=()=>setWide(false);
+const CHEVD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function syncDemoBtn(){const b=$('#demosBtn');if(!b)return;b.innerHTML=demoOn?'■ Stop demo':'Demos '+CHEVD;b.classList.toggle('stop',!!demoOn);b.setAttribute('aria-label',demoOn?'Stop demo':'Demos')}
+const PARTS_TOUR=()=>[
+ [1,'Face display: big, simple eyes show when Lulu is listening, thinking or talking. No screens or menus to learn.',"This is my face. My eyes show you when I'm listening."],
+ [2,`Light ring: glows around the touch pad only while the microphone is on, so ${P()} always knows when Lulu can hear her.`,"This ring lights up when I'm listening, and only then."],
+ [3,'Speaker: slow, clear speech for hints, plus music and voice messages from family.','My speaker plays hints, music, and messages from your family.'],
+ [4,'Mic switch: a physical privacy switch. Slide it and the microphones turn off, but the touch pad still works.','Slide this switch and I stop listening. You can still tap me.'],
+ [12,'Tilt motor: a small servo lets Lulu nod, a gentle sign that she heard.','This little motor lets me nod when I hear you.'],
+ [7,`Touch pad: one tap does it all. Tap while Lulu talks and she goes quiet (she'll ask again later if it mattered). Tap while she's quiet and she listens. No wake word to remember.`,"Tap me here when you want to talk, or tap me to quiet me."],
+ [6,'Knit sleeve: a soft, washable cover, so Lulu feels like part of the home, not a gadget.','My sleeve is soft, and it comes off for washing.'],
+ [8,`Weighted base: low and heavy, so Lulu stays put when ${P()} presses Help or bumps the counter.`,'My heavy base keeps me steady on the counter.']];
 const DEMOS={
  help:{n:'Asking for help',steps:9,async run(d){
    const r=store.routines.find(x=>x.id==='lunch');r.today=null;
@@ -1785,6 +2029,11 @@ const DEMOS={
    await d.tap($('#sheet2 [data-a=sharelib]'));await d.talk();
    await d.cap('Leo recorded a voice message. Sarah plays it on Lulu.');await d.show('[data-a=playvm][data-i="0"]');await d.tap('[data-a=playvm][data-i="0"]');await d.talk();
    await d.cap("Everything Lulu shares shows up in Sarah's activity feed.");await d.tab('today');await d.show('.feed2');await d.wait(2600)}},
+ parts:{n:'Inside Lulu',steps:10,async run(d){
+   if(!K3)return;const stg=document.querySelector('.stage');d.undo(()=>{K3.apart(false);stg.classList.remove('parts');setWide(false)});stg.classList.add('parts');setWide(true);await d.wait(500);
+   await d.cap('Lulu comes apart so you can see how she works. Each part does one simple job.');K3.apart(true);await d.wait(2000);
+   for(const [i,c,line] of PARTS_TOUR()){K3.card(i);await d.cap(c);await d.lulu(line);await d.wait(500)}
+   await d.cap('That is Lulu. Tap her anytime to take her apart, or tap a part to read more.');K3.apart(false);await d.wait(2400)}},
  mood:{n:'Mood + pause',steps:7,async run(d){
    await d.cap('Lulu checks in on how Mary is feeling.');await d.mary('Hi Lulu.');
    await d.cap('Mary is lonely today. Lulu notices and offers to reach Sarah.');await d.mary("I'm feeling a bit lonely today.");
@@ -1806,6 +2055,7 @@ async function runDemo(key){
     const dur=Math.min(1000,320+Math.abs(dd)*.6),t0=performance.now(),f=t=>{if(my!==demoRun)return res();const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;sc.scrollTop=a+dd*e;p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
   const d={
     cap:async t=>{live();n++;$('#youB').hidden=true;$('#dcapK').textContent=`${D0.n} · ${n} of ${D0.steps}`;$('#dcapT').textContent=t;$('#dcapP').style.width=Math.min(100,n/D0.steps*100)+'%';await wait(900)},
+    lulu:async t=>{live();say(t);await talk()},
     mary:async t=>{live();lastRaw='';$('#youB small').textContent=P();await handle(t);live();await talk()},
     talk,wait,undo:f=>undo.push(f),
     show:async(t,off=90)=>{live();const e=el(t);if(!e||!sc.contains(e))return;await scrollTo(sc.scrollTop+(e.getBoundingClientRect().top-sc.getBoundingClientRect().top)/K()-off);live();await wait(250)},
@@ -1818,17 +2068,18 @@ async function runDemo(key){
   stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');
   Object.assign(store.settings,{pause:'Off',pauseUntil:0,notif:true,marypause:true,privacy:false});
   editId=null;D=null;dDirty=false;isNew=false;sub=null;appTab='today';insView='independence';wkSel=6;renderApp();sc.scrollTop=0;
-  demoOn=key;$('#dcap').hidden=false;$('#youB').hidden=true;document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'});$('#demos').querySelectorAll('button').forEach(b=>{const me=b.dataset.demo===key;b.setAttribute('aria-pressed',me);b.textContent=me?'■ Stop demo':b.dataset.label;b.disabled=!me});
+  demoOn=key;syncDemoBtn();$('#dcap').hidden=false;$('#youB').hidden=true;document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'});$('#demos').querySelectorAll('button').forEach(b=>{const me=b.dataset.demo===key;b.setAttribute('aria-pressed',me);b.textContent=me?'■ Stop demo':b.dataset.label;b.disabled=!me});
   try{await D0.run(d);await wait(600);$('#dcapK').textContent=`${D0.n} · done`;$('#dcapT').textContent='Try it yourself: talk to Lulu, or tap around the app.';$('#dcapP').style.width='100%'}
   catch(e){if(e!=='stopped')console.error(e)}
-  finally{undo.forEach(f=>f());if(my===demoRun){demoOn=null;$('#youB small').textContent=P();$('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false});tp.classList.remove('on');setTimeout(()=>{if(!demoOn&&my===demoRun)$('#dcap').hidden=true},5000)}}}
-function stopDemo(){demoRun++;demoOn=null;stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');$('#dcap').hidden=true;$('#youB small').textContent=P();$('#dtap').classList.remove('on');
+  finally{undo.forEach(f=>f());if(my===demoRun){demoOn=null;syncDemoBtn();$('#youB small').textContent=P();$('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false});tp.classList.remove('on');setTimeout(()=>{if(!demoOn&&my===demoRun)$('#dcap').hidden=true},5000)}}}
+function stopDemo(){demoRun++;demoOn=null;syncDemoBtn();stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');$('#dcap').hidden=true;$('#youB small').textContent=P();$('#dtap').classList.remove('on');
   $('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false})}
 $('#demos').querySelectorAll('button').forEach(b=>b.dataset.label=b.textContent);
 $('#demos').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(demoOn)return stopDemo();runDemo(b.dataset.demo)};
 
 const SESSION_HM=nowHM();
 setInterval(()=>{const hm=nowHM();if(isPaused()&&store.settings.pauseUntil&&Date.now()>store.settings.pauseUntil)setPause('Off','Lulu');const quiet=r=>r.qs>r.qe?(hm>=r.qs||hm<r.qe):(hm>=r.qs&&hm<r.qe);todayRoutines().forEach(r=>{if(r.time===hm&&!r.today&&mode==='idle'&&!ctx&&!isPaused()&&!quiet(r))runRoutine(r,'schedule')});
+  if(redo&&Date.now()>=redo.at&&mode==='idle'&&!ctx&&!isPaused()&&!demoOn){const q=redo;redo=null;const r=q.ctx.r;if(!(r&&r.today&&r.today.done)){if(r&&r.today)r.today.postponed=false;ctx=q.ctx;say(`${P()}, sorry to bother you again. ${q.line}`)}}
   if(mode==='idle'&&!ctx&&!isPaused()&&!demoOn){const now=Date.now(),mins=t=>{const [a,b]=t.split(':').map(Number);return a*60+b},cur=mins(hm);const due=todayRoutines().find(r=>!quiet(r)&&!r.checked&&(r.today?(!r.today.done&&!r.today.help&&r.today.at&&now-r.today.at>30*60000):(r.time>=SESSION_HM&&cur-mins(r.time)>=30)));if(due)checkIn(due,'auto')}if(view==='home'&&appTab==='today')renderApp()},30000);
 /* full-screen panel mirrors the conversation and status */
 const mirror=(from,to,wrap)=>new MutationObserver(()=>{$(to).textContent=$(from).textContent;if(wrap)$(wrap).hidden=!$(from).textContent}).observe($(from),{childList:true,characterData:true,subtree:true});
@@ -1849,25 +2100,30 @@ function tex(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;le
 const [kc,kt]=tex(512,256);kc.fillStyle='#d94030';kc.fillRect(0,0,512,256);
 for(let y=-8;y<268;y+=12)for(let x=0;x<512;x+=8){for(let i of [-1,1]){kc.beginPath();kc.moveTo(x+4,y+10);kc.quadraticCurveTo(x+4+i*4,y+5,x+4+i*2,y);kc.lineWidth=3.5;kc.strokeStyle=i==1?'#f97155':'#af3323';kc.stroke()}}
 kt.wrapS=kt.wrapT=T.RepeatWrapping;kt.repeat.set(3,1.32);let knit=std(0xffffff,.96);knit.map=kt;knit.bumpMap=kt;knit.bumpScale=.004;
-const red=std(0xef5139),lip=std(0x8b2c21),dk=std(0x231e21),smooth=std(0xe24830),PI=Math.PI;
+const red=std(0xef5139),lip=std(0x8b2c21),dk=std(0x231e21),smooth=std(0xe24830),PI=Math.PI;const lipBand=lip.clone();lipBand.userData.band=1;
 function power(a,b){return Math.sign(a)*Math.pow(Math.abs(a),b)}
 function width(y){return y>.57?1.15*Math.pow(Math.max(.000001,1-((y-.57)/.90)**2.18),1/2.18):y<-.96?.725+.425*Math.sqrt(Math.max(0,1-((y+.96)/.46)**2)):1.15}
 function depth(x,y){let w=width(y);return .79*w*Math.pow(Math.max(0,1-Math.pow(Math.abs(x)/w,2.65)),1/2.65)}
 function grid(n,m,fn){let g=new T.BufferGeometry(),pts=[],uv=[],idx=[];for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){let u=i/n,v=j/m;pts.push(...fn(u,v));uv.push(u,v);let k=j*(n+1)+i;if(i<n&&j<m)idx.push(k,k+1,k+n+1,k+1,k+n+2,k+n+1)}
 g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}
 function shell(a,b,par,mat,extra=0){return obj(par,grid(128,64,(u,v)=>{let y=a+(b-a)*v,w=width(y)+extra,t=(u-.5)*PI*2;return [w*power(Math.sin(t),.755),y-(par===head?-.53:0),w*.79*power(Math.cos(t),.755)]}),mat)}
-shell(-.53,1.47,head,red);shell(-.69,-.425,root,lip,-.036);let sleeve=shell(-1.42,-.64,root,knit,.004);
+shell(-.53,1.47,head,red);shell(-.69,-.425,root,lipBand,-.036);let sleeve=shell(-1.42,-.64,root,knit,.004);
 function disc(p,y,r,h,m){let d=obj(p,new T.CylinderGeometry(r,r,h,100),m,0,y,0);d.scale.z=.79;return d}
-disc(root,-1.426,.753,.062,dk);disc(root,-1.407,.773,.028,lip);disc(head,2,.036,.002,red);disc(root,-.627,1.09,.027,lip);
+disc(root,-1.426,.753,.062,dk);disc(root,-1.407,.773,.028,lip);disc(head,2,.036,.002,red);disc(root,-.627,1.09,.027,lipBand);
 let [fc,ft]=tex(1024,680),[bc,bt]=tex(512,256);
 function rr(c,x,y,w,h,r,col){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
 function label(c,txt,x,y,font,col){c.font='bold '+font+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(txt,x,y)}
 function panel(p,w,h,y,off,t,rear=false){let g=grid(48,32,(u,v)=>{let x=(u-.5)*w,Y=y+(v-.5)*h;return [rear?-x:x,Y+(p===head?.53:0),(rear?-1:1)*(depth(x,Y)+off)]});return obj(p,g,new T.MeshBasicMaterial({map:t,alphaTest:.5}))}
 const face=panel(head,1.74,1.155,.338,.016,ft);
-rr(bc,0,0,512,256,128,'#fff8ed');label(bc,'Help',256,136,112,'#a72e21');
-const help=panel(root,.715,.357,-1.003,.045,bt);let [ec,et]=tex(512,256);rr(ec,0,0,512,256,128,'#9f2d20');panel(root,.765,.4,-1.014,.024,et);
-let led=obj(head,new T.TorusGeometry(.080,.016,16,60),flat(0x8ff0ff),0,.143,.925);
-obj(head,new T.TorusGeometry(.114,.006,12,48),flat(0xffb29c),0,.143,.916);
+function padPaint(on){bc.clearRect(0,0,512,256);if(on){const g=bc.createRadialGradient(256,128,10,256,128,250);g.addColorStop(0,'#fffdf6');g.addColorStop(1,'#ffe2b8');rr(bc,0,0,512,256,128,g)}else rr(bc,0,0,512,256,128,'#f6efe6');
+  rr(bc,10,10,492,236,118,on?'rgba(255,255,255,.35)':'rgba(255,255,255,.22)');bc.lineWidth=14;bc.strokeStyle=on?'#e08a2e':'#ddd0c1';bc.beginPath();bc.arc(256,128,46,0,Math.PI*2);bc.stroke();bc.fillStyle=bc.strokeStyle;bc.beginPath();bc.arc(256,128,14,0,Math.PI*2);bc.fill();bt.needsUpdate=true}
+padPaint(false);
+const help=panel(root,.715,.357,-1.003,.03,bt);let [ec,et]=tex(512,256);rr(ec,0,0,512,256,128,'#e6d9ca');panel(root,.745,.385,-1.009,.022,et);
+let [gc,gt]=tex(512,256),ringV=-1;
+function ringPaint(v){if(Math.abs(v-ringV)<.03&&!(v===0&&ringV!==0))return;ringV=v;gc.clearRect(0,0,512,256);gc.save();const on=v>.02;gc.lineWidth=on?20:10;gc.strokeStyle=on?`rgba(143,240,255,${.5+.5*Math.min(1,v)})`:'#efe4d6';if(on){gc.shadowColor='#8ff0ff';gc.shadowBlur=26*Math.min(1,v)}gc.beginPath();gc.roundRect(16,16,480,224,112);gc.stroke();if(on)gc.stroke();gc.restore();gt.needsUpdate=true}
+ringPaint(0);
+const lring=panel(root,.82,.44,-1.012,.026,gt);lring.material.alphaTest=.02;lring.material.transparent=true;lring.material.toneMapped=false;
+let led=new T.Mesh(new T.TorusGeometry(.08,.016,8,24),flat(0x8ff0ff)); // the light now lives around the touch pad
 let [rc,rt]=tex(512,384);let sw=panel(head,.72,.54,.24,.014,rt,true);
 function rear(){rc.clearRect(0,0,512,384);label(rc,'Lulu',256,62,100,'#fff1e1');rr(rc,95,155,322,125,65,'#752821');rr(rc,muted?110:281,166,120,102,55,'#fff3e7');label(rc,muted?'MIC OFF':'MIC ON',256,338,47,'#fff9ee');rt.needsUpdate=true}
 for(let i=-5;i<=5;i++)for(let j=-2;j<=2;j++){if(i*i+j*j*4>27)continue;let x=.069*i;let hole=obj(head,new T.SphereGeometry(.016,10,8),lip,x,1.41+j*.065,-depth(x,.88+j*.065));hole.scale.z=.62}
@@ -1878,9 +2134,9 @@ const groups=[],guide=new T.Group();
 function part(name,x,y,z){let g=new T.Group();root.add(g);g.name=name;g.userData.offset=[x,y,z];groups.push(g);return g}
 const rc0=[...root.children],hc=[...head.children];root.updateMatrixWorld(true);
 let shadows=[];
-let housing=part('01  Coral enclosure',0,1.34,0),screen=part('02  Face display',-.8,1.34,2.35),ring=part('03  Listening ring',-.8,.98,2.35),audio=part('04  Speaker',.95,1.52,-1.85),mic=part('05  Mic switch',.95,.56,-1.85),pcb=part('06  Control board',0,-.09,0),band=part('07  Knit sleeve',0,-1.12,0),key=part('08  Help button',-.85,-.95,2.1),sole=part('09  Weighted base',0,-1.85,0);
+let housing=part('01  Coral enclosure',0,1.34,0),screen=part('02  Face display',-.8,1.34,2.35),ring=part('03  Light ring',-.85,-.7,2.5),audio=part('04  Speaker',.95,1.52,-1.85),mic=part('05  Mic switch',.95,.56,-1.85),pcb=part('06  Control board',0,-.09,0),band=part('07  Knit sleeve',0,-1.12,0),key=part('08  Touch pad',-.85,-.95,2.1),sole=part('09  Weighted base',0,-1.85,0);
 hc.forEach(o=>(o===face?screen:o===sw?mic:o.geometry.type==='TorusGeometry'?ring:housing).attach(o));
-for(let o of rc0){if(o===head||shadows.includes(o))continue;let p=o===sleeve?band:o===help||o.material.map===et?key:o.material.map===pt?band:o.position.y< -1.3?sole:band;p.attach(o)}
+for(let o of rc0){if(o===head||shadows.includes(o))continue;let p=o===sleeve?band:o.material.map===gt?ring:o===help||o.material.map===et?key:o.material.map===pt?band:o.position.y< -1.3?sole:band;p.attach(o)}
 root.remove(head);root.name='Lulu_Soft_Pebble';
 function box(p,x,y,z,w,h,d,m){return obj(p,new T.BoxGeometry(w,h,d),m,x,y,z)}
 let metal=std(0xbdbab2,.31),black=std(0x24272d),gold=std(0xe9b465),green=std(0x166959),rubber=std(0x49474b);
@@ -1904,7 +2160,7 @@ function speaker(r,z,d,m){let o=obj(audio,new T.CylinderGeometry(r,r,d,72),m,0,.
 speaker(.445,-.47,.16,black);speaker(.414,-.374,.035,metal);speaker(.385,-.35,.025,rubber);speaker(.31,-.33,.024,black);
 obj(audio,new T.TorusGeometry(.348,.038,14,72),rubber,0,.54,-.32);
 obj(audio,new T.SphereGeometry(.151,40,24),rubber,0,.54,-.32).scale.z=.51;
-let holder=obj(ring,new T.CylinderGeometry(.117,.117,.052,48),lip,0,-.387,.886);holder.rotation.x=PI/2;
+// (old LED holder removed: the listening light is the ring around the touch pad)
 const bezel=part('10  Display frame',0,0,0),array=part('11  Microphone array',0,0,0),wifi=part('12  Wi-Fi + Bluetooth',0,0,0),servo=part('13  Tilt servo',0,0,0),shaft=part('14  Pivot and yoke',0,0,0),chassis=part('15  Internal chassis',0,0,0),regulator=part('16  Power regulator',0,0,0),port=part('17  USB-C input',0,0,0),pad=part('18  Anti-slip pad',0,0,0);
 const steel=std(0x99a0a7,.34),teal=std(0x13464a),brass=std(0xdf9634),graphite=std(0x3d4049),ivory=std(0xffeccc);
 for(let o of [...band.children])if(o.material.map===pt)port.attach(o);
@@ -1950,9 +2206,9 @@ box(port,0,-1.092,-.748,.28,.088,.154,steel);
 box(port,0,-1.092,-.826,.214,.055,.012,black);
 box(port,0,-1.092,-.836,.171,.016,.01,gold);
 disc(pad,-1.462,.722,.025,black);
-const descriptions=['Rounded shell','Matte face screen','Listening indicator','Voice and music','Audio privacy control','Runs the routine logic','Removable outer cover','Request assistance','Low center of gravity','Supports the face screen','Captures speech','Wireless connection','Drives the nod','Rotates the upper body','Supports the pivot','Distributes regulator','External regulator','Grip on the tabletop'];
-const targets=[[0,2.45,0],[-4.35,2.48,2.6],[-4.26,1.28,2.65],[2.45,2.64,-1.6],[4.34,1.32,-2.6],[0,-.26,0],[0,-1.98,0],[-3.75,-1.96,2.5],[0,-3.09,0],[-2.29,2.48,1.4],[4.38,2.58,-2.55],[2.78,-.26,-1.5],[-2.8,.92,1.8],[0,1.05,0],[2.73,.98,-1.8],[2.7,-1.45,-1.5],[4.28,-1.5,-2.65],[0,-3.94,0]];
-let moving=[0,1,2,3,4,9,10,13],pivot=-.485;
+const descriptions=['Rounded shell','Matte face screen','Glows while Lulu listens','Voice and music','Audio privacy control','Runs the routine logic','Removable outer cover','Tap to talk or to quiet Lulu','Low center of gravity','Supports the face screen','Captures speech','Wireless connection','Drives the nod','Rotates the upper body','Supports the pivot','Distributes regulator','External regulator','Grip on the tabletop'];
+const targets=[[0,2.45,0],[-4.35,2.48,2.6],[-3.9,-1.05,2.7],[2.45,2.64,-1.6],[4.34,1.32,-2.6],[0,-.26,0],[0,-1.98,0],[-3.75,-1.96,2.5],[0,-3.09,0],[-2.29,2.48,1.4],[4.38,2.58,-2.55],[2.78,-.26,-1.5],[-2.8,.92,1.8],[0,1.05,0],[2.73,.98,-1.8],[2.7,-1.45,-1.5],[4.28,-1.5,-2.65],[0,-3.94,0]];
+let moving=[0,1,3,4,9,10,13],pivot=-.485;
 root.updateMatrixWorld(true);
 groups.forEach((g,i)=>{
 let center=new T.Box3().setFromObject(g).getCenter(new T.Vector3()),[x,y,z]=targets[i],c=Math.cos(.71),s=Math.sin(.71),u=y*Math.cos(.33)+z*Math.sin(.33),v=z*Math.cos(.33)-y*Math.sin(.33);
@@ -1964,12 +2220,12 @@ for(let g of groups){g.updateMatrixWorld(true);g.userData.bounds=[];g.traverse(o
 const info=[
 ['Enclosure','The rounded upper shell protects the face and audio components. It moves as one piece when Lulu nods.','The display frame sits behind the front opening. The pivot carries the shell above the fixed base.','Check the seam for pinch points and rubbing through a full nod.'],
 ['Interaction','The eyes and smile give Mary a visual cue when Lulu is listening or speaking.','A small screen would receive expressions from the control board. Its cable needs slack at the pivot.','Can Mary distinguish listening from resting across the room, even in daylight?'],
-['Interaction','The ring signals when Lulu is listening. A second cue on the display would make the state clear without relying on color.','The microphone controller should drive the light from the actual capture state.','Verify that the light goes out immediately when the microphone is muted.'],
+['Interaction','A ring of light around the touch pad glows while Lulu listens, right where Mary taps to talk. It is the only listening light, so there is one thing to look for.','A thin light guide around the pad, lit by LEDs on the control board. The microphone controller drives it from the actual capture state.','Check it is visible from across the room in daylight, and that it goes out the moment the microphone stops or is muted.'],
 ['Audio','Plays spoken hints, music and family recordings. A short familiar phrase can guide Mary through one step.','An amplifier would drive the speaker behind the rear grille. A gasket could limit shell vibration.','Check speech clarity with a TV playing and listen for rattles during movement.'],
-['Privacy','A physical switch would let Mary disable audio capture while keeping the Help button available.','The rear slider would disconnect the microphones electrically and signal the muted state to the display.','Verify no audio is captured after a restart with mute on. Can Mary reach the switch?'],
+['Privacy','A physical switch would let Mary disable audio capture while the touch pad keeps working.','The rear slider would disconnect the microphones electrically and signal the muted state to the display.','Verify no audio is captured after a restart with mute on. Can Mary reach the switch?'],
 ['Computing','Tracks the current routine and selects an approved cue when Mary asks for help.','Connects to the display, audio system and controls. A local copy of the routine could keep saved prompts available offline.','Disconnect Wi-Fi mid-routine. Check that pause still works and failed requests are clearly reported.'],
 ['Enclosure','The textured lower sleeve gives the base a soft finish and could be removed for washing.','It wraps around the fixed chassis with openings for Help and power. The top edge sits below the moving seam.','After washing, check for shrinkage, loose fabric and interference with the button.'],
-['Interaction','Mary can request a call without speaking. Lulu should distinguish a request from a confirmed response.','A tactile switch would signal the control board. The proposed long press pauses reminders.','Compare tap versus hold with a separate Pause button. Count unintended requests and missed pauses.'],
+['Interaction','One gentle tap does the obvious thing. If Lulu is talking, she goes quiet, and if it mattered she asks again a few minutes later. If she is quiet, she starts listening, so Mary never needs a wake word.','A capacitive sensor such as a TTP223 reads a copper electrode behind the thin front shell and signals the control board. The pad lights up to confirm the tap and stays lit while Lulu listens.','Test sensitivity through the shell, accidental touches when Lulu is moved, and whether older adults find and use it without instructions.'],
 ['Stability','Low ballast helps Lulu stay upright when Mary presses Help or the upper shell nods.','A dense plate would fasten below the chassis, above the rubber pad.','Check tipping and sliding with an off-center button press or a tug on the power cable.'],
 ['Enclosure','Holds the display in place so the visible eyes stay centered as Lulu moves.','A rigid frame behind the curved front window supports the display and attaches it to the upper shell.','Check screen alignment and clearance after repeated nods. Inspect for pressure marks and glare.'],
 ['Audio','Multiple microphones would capture Mary’s voice from different positions around a table.','The small board beneath the top shell would need clear acoustic openings and a connection to the mute circuit.','Try soft speech at several distances with background noise and the servo running.'],
@@ -1982,7 +2238,7 @@ const info=[
 ['Stability','A compliant pad under the weight helps Lulu grip the tabletop and damp vibration.','The pad follows the underside of the base. Its contact area and material determine grip.','Try glass, wood and laminate after cleaning. Check sliding and surface marks.']
 ];
 
-let guides=[[0,9],[9,1],[0,3],[3,10],[10,4],[1,2],[13,12],[13,14],[0,13],[13,5],[5,11],[5,6],[6,7],[6,15],[15,16],[6,8],[8,17]].map(([a,b])=>{
+let guides=[[0,9],[9,1],[0,3],[3,10],[10,4],[7,2],[13,12],[13,14],[0,13],[13,5],[5,11],[5,6],[6,7],[6,15],[15,16],[6,8],[8,17]].map(([a,b])=>{
   let line=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineDashedMaterial({color:0x927465,dashSize:.065,gapSize:.055,transparent:true,opacity:.54}));line.frustumCulled=false;guide.add(line);return {line,a,b}});
 root.add(guide);
 function layout(e){groups.forEach((g,i)=>{g.position.fromArray(g.userData.offset).multiplyScalar(e);if(moving.includes(i))g.position.y+=pivot});guide.visible=e>.04;
@@ -1990,11 +2246,17 @@ function layout(e){groups.forEach((g,i)=>{g.position.fromArray(g.userData.offset
 layout(0);
 root.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material&&o.material.isMeshBasicMaterial);o.receiveShadow=true}});
 face.material.toneMapped=false;
-function paintFace(src){fc.clearRect(0,0,1024,680);rr(fc,0,0,1024,680,248,'#262226');rr(fc,15,16,994,648,235,'#393638');let bg=fc.createLinearGradient(0,0,280,650);bg.addColorStop(0,'#2c2c31');bg.addColorStop(.56,'#121419');bg.addColorStop(1,'#0b0c10');rr(fc,24,25,976,630,225,bg);
-  fc.save();fc.beginPath();fc.roundRect(24,25,976,630,225);fc.clip();fc.imageSmoothingEnabled=false;fc.globalCompositeOperation='screen';fc.drawImage(src,96,130,832,416);fc.restore();ft.needsUpdate=true}
-function focusPart(i){groups.forEach((g,j)=>g.traverse(o=>{if(!o.material)return;const low=i>=0&&i!==j;o.material.transparent=low||!!o.material.userData.wasT;o.material.opacity=low?.12:1;o.material.depthWrite=!low;o.material.needsUpdate=true}))}
+const LS={on:0,t:0,st:'a'},ICE=lin('#8ff0ff');
+let bandMats=null;
+function setListen(v,t,st){LS.on=v;LS.t=t;LS.st=st;if(!bandMats){bandMats=[];root.traverse(o=>{if(o.material&&o.material.userData.band)bandMats.push(o.material)})}ringPaint(st==='f'?v:0);bandMats.forEach(m=>{if(/[de]/.test(st))m.emissive.copy(ICE).multiplyScalar(v*1.3);else m.emissive.setRGB(0,0,0)})}
+function paintFace(src,pz){fc.clearRect(0,0,1024,680);rr(fc,0,0,1024,680,248,'#262226');rr(fc,15,16,994,648,235,'#393638');let bg=fc.createLinearGradient(0,0,280,650);bg.addColorStop(0,'#2c2c31');bg.addColorStop(.56,'#121419');bg.addColorStop(1,'#0b0c10');rr(fc,24,25,976,630,225,bg);
+  fc.save();fc.beginPath();fc.roundRect(24,25,976,630,225);fc.clip();fc.imageSmoothingEnabled=false;fc.globalCompositeOperation='screen';if(pz)fc.globalAlpha=.12;fc.drawImage(src,96,130,832,416);fc.restore();if(pz){fc.globalAlpha=1;rr(fc,466,268,30,144,15,'#8ff0ff');rr(fc,528,268,30,144,15,'#8ff0ff')}
+  if(LS.on>.02&&/[be]/.test(LS.st)){fc.save();fc.globalAlpha=Math.min(1,LS.on);fc.lineWidth=26;fc.strokeStyle='#8ff0ff';fc.shadowColor='#8ff0ff';fc.shadowBlur=40;fc.beginPath();fc.roundRect(13,14,998,652,238);fc.stroke();fc.stroke();fc.restore()}
+  if(LS.on>.02&&LS.st==='c'){fc.save();fc.globalAlpha=Math.min(1,LS.on);fc.fillStyle='#8ff0ff';fc.shadowColor='#8ff0ff';fc.shadowBlur=18;for(let i=0;i<5;i++){const h=34+60*Math.abs(Math.sin(LS.t*5+i*.9));rr(fc,397+i*50,592-h/2,28,h,14,'#8ff0ff')}fc.lineWidth=6;fc.strokeStyle='rgba(143,240,255,.55)';fc.beginPath();fc.roundRect(30,31,964,618,220);fc.stroke();fc.restore()}
+  ft.needsUpdate=true}
+function focusPart(i){groups.forEach((g,j)=>g.traverse(o=>{if(!o.material)return;const low=i>=0&&i!==j;o.material.transparent=low||!!o.material.userData.wasT;o.material.opacity=low?.2:1;o.material.depthWrite=!low;o.material.needsUpdate=true}))}
 const helpMeshes=[help];root.traverse(o=>{if(o.material&&o.material.map===et)helpMeshes.push(o)});
-return {root,groups,moving,pivot,layout,nod,led,paintFace,focusPart,helpMeshes,info,descriptions}}
+return {root,groups,moving,pivot,layout,nod,led,paintFace,focusPart,helpMeshes,info,descriptions,padPaint,setListen}}
 /* ---------- 3D kitchen: Lulu as a soft pebble on the counter ---------- */
 const K3=(()=>{
   const host=$('#scene3d');if(!window.THREE||!host||/no3d/.test(location.search))return null;
@@ -2004,6 +2266,20 @@ const K3=(()=>{
   R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
   R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.98;
   host.appendChild(R.domElement);document.querySelector('.stage').classList.add('three-on');
+  (()=>{const stg=document.querySelector('.stage'),dw=$('#dwrap'),dB=$('#demosBtn'),tf=$('#talkFab'),tp=$('#talkPop');
+    $('.k3top').appendChild($('#k3x'));dw.appendChild($('#demos'));tp.append($('#rail .rh'),$('#chips'),stg.querySelector('.talkbar'));syncDemoBtn();
+    $('#samT').textContent="Hi, I'm Lulu. Tap the pad on my front and say good morning. The phone shows what Sarah sees.";
+    const setTalk=on=>{stg.classList.toggle('talk-open',on);tf.setAttribute('aria-expanded',on)};
+    const setMenu=on=>{dw.classList.toggle('open',on);dB.setAttribute('aria-expanded',on)};
+    tf.onclick=()=>setTalk(!stg.classList.contains('talk-open'));
+    const mb=$('#muteBtn'),syncMute=()=>{mb.setAttribute('aria-pressed',voiceOff);mb.setAttribute('aria-label',voiceOff?"Unmute Lulu's voice":"Mute Lulu's voice");mb.title=voiceOff?'Unmute Lulu':'Mute Lulu';mb.querySelector('svg').innerHTML=voiceOff?'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>':'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18.2 6.5a7.5 7.5 0 0 1 0 11"/>'};
+    syncMute();mb.onclick=()=>{voiceOff=!voiceOff;try{localStorage.setItem('hl-voice',voiceOff?'off':'on')}catch(e){}if(voiceOff&&mode==='speaking'){const t=$('#samT').textContent;stopSpeech();$('#samT').textContent=t}syncMute()};
+    $('#chips').addEventListener('click',e=>{if(e.target.closest('button'))setTalk(false)});
+    $('#typeForm').addEventListener('submit',()=>setTalk(false));
+    dB.onclick=()=>{if(demoOn)return stopDemo();setMenu(!dw.classList.contains('open'))};
+    $('#demos').addEventListener('click',()=>setMenu(false));
+    document.addEventListener('pointerdown',e=>{if(!dw.contains(e.target))setMenu(false);if(!tp.contains(e.target)&&!tf.contains(e.target))setTalk(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){setTalk(false);setMenu(false)}})})();
   const scene=new T.Scene();scene.background=new T.Color('#e9e2d8').convertSRGBToLinear();
   const cam=new T.PerspectiveCamera(33,1,.1,300);
   let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -2094,7 +2370,8 @@ const K3=(()=>{
   const xb=$('#k3x'),card=$('#k3card');
   function showCard(i){sel=i;PB.focusPart(i);if(i<0){card.hidden=true;return}const [kind,role]=PB.info[i];
     card.innerHTML=`<small>${String(i+1).padStart(2,'0')} / 18 · ${esc(kind)}</small><b>${esc(PB.groups[i].name.slice(4).trim())}</b><p>${esc(PB.descriptions[i])}. ${esc(role)}</p>`;card.hidden=false}
-  function setApart(on){exT=on?1:0;if(!on)showCard(-1);xb.textContent=on?'Put Lulu back together':'See inside Lulu';xb.setAttribute('aria-pressed',on)}
+  let pinned=-1,hovI=-1;const tip=$('#k3tip');
+  function setApart(on){exT=on?1:0;if(!on){pinned=-1;hovI=-1;tip.hidden=true;showCard(-1)}xb.textContent=on?'Put Lulu back together':'See inside Lulu';xb.setAttribute('aria-pressed',on)}
   xb.onclick=()=>setApart(exT<.5);
 
   /* camera: drag to look around, scroll to zoom, double-click to reset */
@@ -2103,10 +2380,14 @@ const K3=(()=>{
   el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:V.yaw,pitch:V.pitch};moved=0;try{el.setPointerCapture(e.pointerId)}catch(_){}});
   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();px=(e.clientX-r.left)/r.width*2-1;py=(e.clientY-r.top)/r.height*2-1;
     if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));V.yaw=Math.max(-.75,Math.min(.75,drag.yaw-dx*.005));V.pitch=Math.max(.06,Math.min(.62,drag.pitch+dy*.004))}
-    else{const hit=pick(e);el.style.cursor=hit?'pointer':'grab'}});
+    else{const hit=pick(e);el.style.cursor=hit?'pointer':'grab';
+      if(exT>.5&&!demoOn){const i=hit?hit.part:-1,sr=el.getBoundingClientRect();
+        if(i!==hovI){hovI=i;showCard(i>=0?i:pinned);if(i>=0)tip.textContent=PB.groups[i].name.slice(4).trim()}
+        tip.hidden=i<0;if(i>=0){tip.style.left=(e.clientX-sr.left+16)+'px';tip.style.top=(e.clientY-sr.top+14)+'px'}}}});
+  el.addEventListener('pointerleave',()=>{tip.hidden=true;if(hovI>=0&&exT>.5&&!demoOn){hovI=-1;showCard(pinned)}});
   el.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was){rest.yaw=V.yaw;rest.pitch=V.pitch}if(was&&moved<6){const hit=pick(e);
-    if(exT>.5){if(hit&&hit.part>=0)showCard(hit.part===sel?-1:hit.part);else setApart(false)}
-    else if(hit&&hit.help)handle('Can you help me?');else if(hit)setApart(true)}});
+    if(exT>.5){if(hit&&hit.part>=0){pinned=hit.part===pinned?-1:hit.part;showCard(pinned>=0?pinned:hit.part)}else setApart(false)}
+    else if(hit&&hit.help)touchPad();else if(hit)setApart(true)}});
   el.addEventListener('pointercancel',()=>{drag=null});
   el.addEventListener('wheel',e=>{e.preventDefault();V.dist=Math.max(9,Math.min(22,V.dist+e.deltaY*.01))},{passive:false});
   el.addEventListener('dblclick',()=>{Object.assign(V,home);Object.assign(rest,home)});
@@ -2126,24 +2407,24 @@ const K3=(()=>{
     if(narrow){pv.set(0,TOP+.95,0);lulu.localToWorld(pv);pv.project(cam);const cx=(pv.x+1)/2*w,ty=(1-pv.y)/2*h;sx=Math.max(12,Math.min(w-sw-12,cx-sw/2));sy=Math.max(64,ty-shh-12)}
     glide('s',sB,Math.max(rr,sx),sy+shh,0,-100);
     pv.set(-RAD*.9,FACEY+.7,0);lulu.localToWorld(pv);pv.project(cam);x=(pv.x+1)/2*w;y=(1-pv.y)/2*h;
-    const yw=yB.offsetWidth,yh=yB.offsetHeight;let yx=Math.max(rr,x-yw-10),yy=Math.max(narrow?70:14,y-yh-26);
+    const yw=yB.offsetWidth,yh=yB.offsetHeight;let yx=Math.max(rr+118,x-yw-10),yy=Math.max(narrow?70:14,y-yh-26);
     if(narrow){yx=Math.max(12,Math.min(w-yw-12,w-yw-16));yy=Math.max(56,sy-yh-10)}
     glide('y',yB,yx+yw,yy+yh,-100,-100)}
 
   /* size */
   let W0=0,H0=0;
-  const fit=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;W0=w;H0=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const tall=cam.aspect<1,wv=tall?6.8:13.5;home.dist=rest.dist=V.dist=wv/(2*Math.tan(cam.fov*Math.PI/360)*cam.aspect);tgt.set(tall?-.5:-1.5,tall?1.5:1.7,tall?.3:-.4)};
+  const fit=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;W0=w;H0=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const tall=cam.aspect<1,wide=cam.aspect>1.45,wv=tall?6.8:13.5,tn=2*Math.tan(cam.fov*Math.PI/360);home.dist=rest.dist=V.dist=Math.max(wv/(tn*cam.aspect),tall?0:10.3/tn);tgt.set(tall?-.5:wide?-1:-1.5,tall?1.5:1.7,tall?.3:-.4)};
   new ResizeObserver(fit).observe(host);fit();
 
   /* animate with Lulu's mode */
   const ice=new T.Color('#8ff0ff'),amber=new T.Color('#f0a500'),off=new T.Color('#3a3d42'),tmp=new T.Color();
-  let ry=0,rx=0,rz=0,lastBody='';
+  let ry=0,rx=0,rz=0,lastBody='',padOn=false,lvl=0;const LSTYLE=(location.search.match(/listen=([a-f])/)||[])[1]||'f',LFORCE=/forcelisten/.test(location.search);
   let lastR=0;
   function tick(now){requestAnimationFrame(tick);
     if(!(view==='home'||view==='face')||document.hidden||now-lastR<28)return;lastR=now;
-    const t=now/1000,dt=Math.min(.1,(now-(tick.p||now))/1000);tick.p=now;PB.paintFace(cv);
+    const t=now/1000,dt=Math.min(.1,(now-(tick.p||now))/1000);tick.p=now;lvl+=((mode==='listening'||LFORCE?1:0)-lvl)*.18;PB.setListen(lvl*(.82+.18*Math.sin(t*5)),t,LSTYLE);PB.paintFace(cv);const pOn=Date.now()<padFlash;if(padOn!==pOn){padOn=pOn;PB.padPaint(pOn)}
     if(ex!==exT){ex+=Math.sign(exT-ex)*Math.min(Math.abs(exT-ex),dt*1.1);PB.layout(ex);const k=ease(ex);lulu.rotation.y=YAW0+(YAWX-YAW0)*k;mdl.position.y=(1.476+LIFT*k)*SC;props.forEach(o=>o.visible=ex<.15)}
-    const sp=mode==='speaking',li=mode==='listening',th=mode==='thinking',pz=typeof isPaused==='function'&&isPaused();
+    const sp=mode==='speaking',li=mode==='listening'||LFORCE,th=mode==='thinking',pz=typeof isPaused==='function'&&isPaused();
     let tx=0,tz=0,ty=0;
     if(sp)tx=.035+.045*Math.sin(t*5.4);
     if(li)tx=-.07;
@@ -2152,14 +2433,15 @@ const K3=(()=>{
     if(now<S.laugh)ty=.09*Math.sin(t*38);
     if(now<S.conf)tz=.09*Math.sin(t*22);
     rx+=(tx-rx)*.12;rz+=(tz-rz)*.12;ry+=(ty-ry)*.3;PB.nod(rx*1.4,ry,rz);
-    if(pz)tmp.copy(off);else if(li)tmp.copy(ice).multiplyScalar(.85+.15*Math.sin(t*6));else if(th)tmp.copy(amber).multiplyScalar(.6+.4*Math.sin(t*5));else if(sp)tmp.copy(ice).multiplyScalar(.75);else tmp.copy(ice).multiplyScalar(.28+.08*Math.sin(t*1.5));
-    PB.led.material.color.copy(tmp);
+    if(pz)tmp.copy(off);else if(li)tmp.copy(ice).multiplyScalar(1.15+.15*Math.sin(t*6));else if(th)tmp.copy(amber).multiplyScalar(.6+.4*Math.sin(t*5));else if(sp)tmp.copy(ice).multiplyScalar(.75);else tmp.copy(ice).multiplyScalar(.28+.08*Math.sin(t*1.5));
+    PB.led.material.color.copy(tmp);{const ls=li&&LSTYLE==='a'?1.5+.1*Math.sin(t*6):1,sc=PB.led.scale.x+(ls-PB.led.scale.x)*.2;PB.led.scale.set(sc,sc,1)}
     if(!drag){V.yaw+=((rest.yaw+px*.05)-V.yaw)*.03;V.pitch+=((rest.pitch-py*.025)-V.pitch)*.03}
-    const k=ease(ex),dd=V.dist*(1-.02*k),ty2=tgt.y+.9*k,tx2=tgt.x-1.25*k,cp=Math.cos(V.pitch);cam.position.set(tx2+dd*Math.sin(V.yaw)*cp,ty2+dd*Math.sin(V.pitch),tgt.z+dd*Math.cos(V.yaw)*cp);cam.lookAt(tx2,ty2,tgt.z);
+    const k=ease(ex),dd=V.dist*(1-.26*k),ty2=tgt.y+(cam.aspect>1.45?.65:1)*k,tx2=tgt.x-.5*k,cp=Math.cos(V.pitch);cam.position.set(tx2+dd*Math.sin(V.yaw)*cp,ty2+dd*Math.sin(V.pitch),tgt.z+dd*Math.cos(V.yaw)*cp);cam.lookAt(tx2,ty2,tgt.z);
     R.render(scene,cam);bubbles(W0,H0);sB.style.visibility=yB.style.visibility=ex>.05?'hidden':''}
   requestAnimationFrame(tick);
-  return {fit};
+  return {fit,apart:setApart,card:showCard};
 })();
+if(!K3){const b=$('#demos [data-demo=parts]');if(b)b.remove()}
 
 setView(location.hash.slice(1)||'home');
 (()=>{let seen=false;try{seen=!!localStorage.getItem('hl-tour')}catch(e){}if(!seen&&!/notour/.test(location.search+location.hash)&&view==='home')setTimeout(startTour,900)})();
