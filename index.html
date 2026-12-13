@@ -1984,7 +1984,7 @@ const CHEVD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 function syncDemoBtn(){const b=$('#demosBtn');if(!b)return;b.innerHTML=demoOn?'■ Stop demo':'Demos '+CHEVD;b.classList.toggle('stop',!!demoOn);b.setAttribute('aria-label',demoOn?'Stop demo':'Demos')}
 const PARTS_TOUR=()=>[
  [1,'Face display: big, simple eyes show when Lulu is listening, thinking or talking. No screens or menus to learn.',"This is my face. My eyes show you when I'm listening."],
- [2,`Listening ring: lights up only while the microphone is on, so ${P()} always knows when Lulu can hear her.`,"This ring lights up when I'm listening, and only then."],
+ [2,`Light ring: glows around the touch pad only while the microphone is on, so ${P()} always knows when Lulu can hear her.`,"This ring lights up when I'm listening, and only then."],
  [3,'Speaker: slow, clear speech for hints, plus music and voice messages from family.','My speaker plays hints, music, and messages from your family.'],
  [4,'Mic switch: a physical privacy switch. Slide it and the microphones turn off, but the touch pad still works.','Slide this switch and I stop listening. You can still tap me.'],
  [12,'Tilt motor: a small servo lets Lulu nod, a gentle sign that she heard.','This little motor lets me nod when I hear you.'],
@@ -2115,8 +2115,11 @@ function padPaint(on){bc.clearRect(0,0,512,256);if(on){const g=bc.createRadialGr
   rr(bc,10,10,492,236,118,on?'rgba(255,255,255,.35)':'rgba(255,255,255,.22)');bc.lineWidth=14;bc.strokeStyle=on?'#e08a2e':'#ddd0c1';bc.beginPath();bc.arc(256,128,46,0,Math.PI*2);bc.stroke();bc.fillStyle=bc.strokeStyle;bc.beginPath();bc.arc(256,128,14,0,Math.PI*2);bc.fill();bt.needsUpdate=true}
 padPaint(false);
 const help=panel(root,.715,.357,-1.003,.03,bt);let [ec,et]=tex(512,256);rr(ec,0,0,512,256,128,'#e6d9ca');panel(root,.745,.385,-1.009,.022,et);
-let led=obj(head,new T.TorusGeometry(.080,.016,16,60),flat(0x8ff0ff),0,.143,.925);
-obj(head,new T.TorusGeometry(.114,.006,12,48),flat(0xffb29c),0,.143,.916);
+let [gc,gt]=tex(512,256),ringV=-1;
+function ringPaint(v){if(Math.abs(v-ringV)<.03&&!(v===0&&ringV!==0))return;ringV=v;gc.clearRect(0,0,512,256);gc.save();const on=v>.02;gc.lineWidth=on?20:10;gc.strokeStyle=on?`rgba(143,240,255,${.5+.5*Math.min(1,v)})`:'#efe4d6';if(on){gc.shadowColor='#8ff0ff';gc.shadowBlur=26*Math.min(1,v)}gc.beginPath();gc.roundRect(16,16,480,224,112);gc.stroke();if(on)gc.stroke();gc.restore();gt.needsUpdate=true}
+ringPaint(0);
+const lring=panel(root,.82,.44,-1.012,.026,gt);lring.material.alphaTest=.02;lring.material.transparent=true;lring.material.toneMapped=false;
+let led=new T.Mesh(new T.TorusGeometry(.08,.016,8,24),flat(0x8ff0ff)); // the light now lives around the touch pad
 let [rc,rt]=tex(512,384);let sw=panel(head,.72,.54,.24,.014,rt,true);
 function rear(){rc.clearRect(0,0,512,384);label(rc,'Lulu',256,62,100,'#fff1e1');rr(rc,95,155,322,125,65,'#752821');rr(rc,muted?110:281,166,120,102,55,'#fff3e7');label(rc,muted?'MIC OFF':'MIC ON',256,338,47,'#fff9ee');rt.needsUpdate=true}
 for(let i=-5;i<=5;i++)for(let j=-2;j<=2;j++){if(i*i+j*j*4>27)continue;let x=.069*i;let hole=obj(head,new T.SphereGeometry(.016,10,8),lip,x,1.41+j*.065,-depth(x,.88+j*.065));hole.scale.z=.62}
@@ -2127,9 +2130,9 @@ const groups=[],guide=new T.Group();
 function part(name,x,y,z){let g=new T.Group();root.add(g);g.name=name;g.userData.offset=[x,y,z];groups.push(g);return g}
 const rc0=[...root.children],hc=[...head.children];root.updateMatrixWorld(true);
 let shadows=[];
-let housing=part('01  Coral enclosure',0,1.34,0),screen=part('02  Face display',-.8,1.34,2.35),ring=part('03  Listening ring',-.8,.98,2.35),audio=part('04  Speaker',.95,1.52,-1.85),mic=part('05  Mic switch',.95,.56,-1.85),pcb=part('06  Control board',0,-.09,0),band=part('07  Knit sleeve',0,-1.12,0),key=part('08  Touch pad',-.85,-.95,2.1),sole=part('09  Weighted base',0,-1.85,0);
+let housing=part('01  Coral enclosure',0,1.34,0),screen=part('02  Face display',-.8,1.34,2.35),ring=part('03  Light ring',-.85,-.7,2.5),audio=part('04  Speaker',.95,1.52,-1.85),mic=part('05  Mic switch',.95,.56,-1.85),pcb=part('06  Control board',0,-.09,0),band=part('07  Knit sleeve',0,-1.12,0),key=part('08  Touch pad',-.85,-.95,2.1),sole=part('09  Weighted base',0,-1.85,0);
 hc.forEach(o=>(o===face?screen:o===sw?mic:o.geometry.type==='TorusGeometry'?ring:housing).attach(o));
-for(let o of rc0){if(o===head||shadows.includes(o))continue;let p=o===sleeve?band:o===help||o.material.map===et?key:o.material.map===pt?band:o.position.y< -1.3?sole:band;p.attach(o)}
+for(let o of rc0){if(o===head||shadows.includes(o))continue;let p=o===sleeve?band:o.material.map===gt?ring:o===help||o.material.map===et?key:o.material.map===pt?band:o.position.y< -1.3?sole:band;p.attach(o)}
 root.remove(head);root.name='Lulu_Soft_Pebble';
 function box(p,x,y,z,w,h,d,m){return obj(p,new T.BoxGeometry(w,h,d),m,x,y,z)}
 let metal=std(0xbdbab2,.31),black=std(0x24272d),gold=std(0xe9b465),green=std(0x166959),rubber=std(0x49474b);
@@ -2153,7 +2156,7 @@ function speaker(r,z,d,m){let o=obj(audio,new T.CylinderGeometry(r,r,d,72),m,0,.
 speaker(.445,-.47,.16,black);speaker(.414,-.374,.035,metal);speaker(.385,-.35,.025,rubber);speaker(.31,-.33,.024,black);
 obj(audio,new T.TorusGeometry(.348,.038,14,72),rubber,0,.54,-.32);
 obj(audio,new T.SphereGeometry(.151,40,24),rubber,0,.54,-.32).scale.z=.51;
-let holder=obj(ring,new T.CylinderGeometry(.117,.117,.052,48),lip,0,-.387,.886);holder.rotation.x=PI/2;
+// (old LED holder removed: the listening light is the ring around the touch pad)
 const bezel=part('10  Display frame',0,0,0),array=part('11  Microphone array',0,0,0),wifi=part('12  Wi-Fi + Bluetooth',0,0,0),servo=part('13  Tilt servo',0,0,0),shaft=part('14  Pivot and yoke',0,0,0),chassis=part('15  Internal chassis',0,0,0),regulator=part('16  Power regulator',0,0,0),port=part('17  USB-C input',0,0,0),pad=part('18  Anti-slip pad',0,0,0);
 const steel=std(0x99a0a7,.34),teal=std(0x13464a),brass=std(0xdf9634),graphite=std(0x3d4049),ivory=std(0xffeccc);
 for(let o of [...band.children])if(o.material.map===pt)port.attach(o);
@@ -2199,9 +2202,9 @@ box(port,0,-1.092,-.748,.28,.088,.154,steel);
 box(port,0,-1.092,-.826,.214,.055,.012,black);
 box(port,0,-1.092,-.836,.171,.016,.01,gold);
 disc(pad,-1.462,.722,.025,black);
-const descriptions=['Rounded shell','Matte face screen','Listening indicator','Voice and music','Audio privacy control','Runs the routine logic','Removable outer cover','Tap to talk or to quiet Lulu','Low center of gravity','Supports the face screen','Captures speech','Wireless connection','Drives the nod','Rotates the upper body','Supports the pivot','Distributes regulator','External regulator','Grip on the tabletop'];
-const targets=[[0,2.45,0],[-4.35,2.48,2.6],[-4.26,1.28,2.65],[2.45,2.64,-1.6],[4.34,1.32,-2.6],[0,-.26,0],[0,-1.98,0],[-3.75,-1.96,2.5],[0,-3.09,0],[-2.29,2.48,1.4],[4.38,2.58,-2.55],[2.78,-.26,-1.5],[-2.8,.92,1.8],[0,1.05,0],[2.73,.98,-1.8],[2.7,-1.45,-1.5],[4.28,-1.5,-2.65],[0,-3.94,0]];
-let moving=[0,1,2,3,4,9,10,13],pivot=-.485;
+const descriptions=['Rounded shell','Matte face screen','Glows while Lulu listens','Voice and music','Audio privacy control','Runs the routine logic','Removable outer cover','Tap to talk or to quiet Lulu','Low center of gravity','Supports the face screen','Captures speech','Wireless connection','Drives the nod','Rotates the upper body','Supports the pivot','Distributes regulator','External regulator','Grip on the tabletop'];
+const targets=[[0,2.45,0],[-4.35,2.48,2.6],[-3.9,-1.05,2.7],[2.45,2.64,-1.6],[4.34,1.32,-2.6],[0,-.26,0],[0,-1.98,0],[-3.75,-1.96,2.5],[0,-3.09,0],[-2.29,2.48,1.4],[4.38,2.58,-2.55],[2.78,-.26,-1.5],[-2.8,.92,1.8],[0,1.05,0],[2.73,.98,-1.8],[2.7,-1.45,-1.5],[4.28,-1.5,-2.65],[0,-3.94,0]];
+let moving=[0,1,3,4,9,10,13],pivot=-.485;
 root.updateMatrixWorld(true);
 groups.forEach((g,i)=>{
 let center=new T.Box3().setFromObject(g).getCenter(new T.Vector3()),[x,y,z]=targets[i],c=Math.cos(.71),s=Math.sin(.71),u=y*Math.cos(.33)+z*Math.sin(.33),v=z*Math.cos(.33)-y*Math.sin(.33);
@@ -2213,7 +2216,7 @@ for(let g of groups){g.updateMatrixWorld(true);g.userData.bounds=[];g.traverse(o
 const info=[
 ['Enclosure','The rounded upper shell protects the face and audio components. It moves as one piece when Lulu nods.','The display frame sits behind the front opening. The pivot carries the shell above the fixed base.','Check the seam for pinch points and rubbing through a full nod.'],
 ['Interaction','The eyes and smile give Mary a visual cue when Lulu is listening or speaking.','A small screen would receive expressions from the control board. Its cable needs slack at the pivot.','Can Mary distinguish listening from resting across the room, even in daylight?'],
-['Interaction','The ring signals when Lulu is listening. A second cue on the display would make the state clear without relying on color.','The microphone controller should drive the light from the actual capture state.','Verify that the light goes out immediately when the microphone is muted.'],
+['Interaction','A ring of light around the touch pad glows while Lulu listens, right where Mary taps to talk. It is the only listening light, so there is one thing to look for.','A thin light guide around the pad, lit by LEDs on the control board. The microphone controller drives it from the actual capture state.','Check it is visible from across the room in daylight, and that it goes out the moment the microphone stops or is muted.'],
 ['Audio','Plays spoken hints, music and family recordings. A short familiar phrase can guide Mary through one step.','An amplifier would drive the speaker behind the rear grille. A gasket could limit shell vibration.','Check speech clarity with a TV playing and listen for rattles during movement.'],
 ['Privacy','A physical switch would let Mary disable audio capture while the touch pad keeps working.','The rear slider would disconnect the microphones electrically and signal the muted state to the display.','Verify no audio is captured after a restart with mute on. Can Mary reach the switch?'],
 ['Computing','Tracks the current routine and selects an approved cue when Mary asks for help.','Connects to the display, audio system and controls. A local copy of the routine could keep saved prompts available offline.','Disconnect Wi-Fi mid-routine. Check that pause still works and failed requests are clearly reported.'],
@@ -2231,7 +2234,7 @@ const info=[
 ['Stability','A compliant pad under the weight helps Lulu grip the tabletop and damp vibration.','The pad follows the underside of the base. Its contact area and material determine grip.','Try glass, wood and laminate after cleaning. Check sliding and surface marks.']
 ];
 
-let guides=[[0,9],[9,1],[0,3],[3,10],[10,4],[1,2],[13,12],[13,14],[0,13],[13,5],[5,11],[5,6],[6,7],[6,15],[15,16],[6,8],[8,17]].map(([a,b])=>{
+let guides=[[0,9],[9,1],[0,3],[3,10],[10,4],[7,2],[13,12],[13,14],[0,13],[13,5],[5,11],[5,6],[6,7],[6,15],[15,16],[6,8],[8,17]].map(([a,b])=>{
   let line=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineDashedMaterial({color:0x927465,dashSize:.065,gapSize:.055,transparent:true,opacity:.54}));line.frustumCulled=false;guide.add(line);return {line,a,b}});
 root.add(guide);
 function layout(e){groups.forEach((g,i)=>{g.position.fromArray(g.userData.offset).multiplyScalar(e);if(moving.includes(i))g.position.y+=pivot});guide.visible=e>.04;
@@ -2241,7 +2244,7 @@ root.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material&&o.material.isMeshBasic
 face.material.toneMapped=false;
 const LS={on:0,t:0,st:'a'},ICE=lin('#8ff0ff');
 let bandMats=null;
-function setListen(v,t,st){LS.on=v;LS.t=t;LS.st=st;if(!bandMats){bandMats=[];root.traverse(o=>{if(o.material&&o.material.userData.band)bandMats.push(o.material)})}bandMats.forEach(m=>{if(/[de]/.test(st))m.emissive.copy(ICE).multiplyScalar(v*1.3);else m.emissive.setRGB(0,0,0)})}
+function setListen(v,t,st){LS.on=v;LS.t=t;LS.st=st;if(!bandMats){bandMats=[];root.traverse(o=>{if(o.material&&o.material.userData.band)bandMats.push(o.material)})}ringPaint(st==='f'?v:0);bandMats.forEach(m=>{if(/[de]/.test(st))m.emissive.copy(ICE).multiplyScalar(v*1.3);else m.emissive.setRGB(0,0,0)})}
 function paintFace(src,pz){fc.clearRect(0,0,1024,680);rr(fc,0,0,1024,680,248,'#262226');rr(fc,15,16,994,648,235,'#393638');let bg=fc.createLinearGradient(0,0,280,650);bg.addColorStop(0,'#2c2c31');bg.addColorStop(.56,'#121419');bg.addColorStop(1,'#0b0c10');rr(fc,24,25,976,630,225,bg);
   fc.save();fc.beginPath();fc.roundRect(24,25,976,630,225);fc.clip();fc.imageSmoothingEnabled=false;fc.globalCompositeOperation='screen';if(pz)fc.globalAlpha=.12;fc.drawImage(src,96,130,832,416);fc.restore();if(pz){fc.globalAlpha=1;rr(fc,466,268,30,144,15,'#8ff0ff');rr(fc,528,268,30,144,15,'#8ff0ff')}
   if(LS.on>.02&&/[be]/.test(LS.st)){fc.save();fc.globalAlpha=Math.min(1,LS.on);fc.lineWidth=26;fc.strokeStyle='#8ff0ff';fc.shadowColor='#8ff0ff';fc.shadowBlur=40;fc.beginPath();fc.roundRect(13,14,998,652,238);fc.stroke();fc.stroke();fc.restore()}
@@ -2406,11 +2409,11 @@ const K3=(()=>{
 
   /* animate with Lulu's mode */
   const ice=new T.Color('#8ff0ff'),amber=new T.Color('#f0a500'),off=new T.Color('#3a3d42'),tmp=new T.Color();
-  let ry=0,rx=0,rz=0,lastBody='',padOn=false,lvl=0;const LSTYLE=(location.search.match(/listen=([a-e])/)||[])[1]||'e',LFORCE=/forcelisten/.test(location.search);
+  let ry=0,rx=0,rz=0,lastBody='',padOn=false,lvl=0;const LSTYLE=(location.search.match(/listen=([a-f])/)||[])[1]||'f',LFORCE=/forcelisten/.test(location.search);
   let lastR=0;
   function tick(now){requestAnimationFrame(tick);
     if(!(view==='home'||view==='face')||document.hidden||now-lastR<28)return;lastR=now;
-    const t=now/1000,dt=Math.min(.1,(now-(tick.p||now))/1000);tick.p=now;lvl+=((mode==='listening'||LFORCE?1:0)-lvl)*.18;PB.setListen(lvl*(.82+.18*Math.sin(t*5)),t,LSTYLE);PB.paintFace(cv);const pOn=Date.now()<padFlash||mode==='listening';if(padOn!==pOn){padOn=pOn;PB.padPaint(pOn)}
+    const t=now/1000,dt=Math.min(.1,(now-(tick.p||now))/1000);tick.p=now;lvl+=((mode==='listening'||LFORCE?1:0)-lvl)*.18;PB.setListen(lvl*(.82+.18*Math.sin(t*5)),t,LSTYLE);PB.paintFace(cv);const pOn=Date.now()<padFlash;if(padOn!==pOn){padOn=pOn;PB.padPaint(pOn)}
     if(ex!==exT){ex+=Math.sign(exT-ex)*Math.min(Math.abs(exT-ex),dt*1.1);PB.layout(ex);const k=ease(ex);lulu.rotation.y=YAW0+(YAWX-YAW0)*k;mdl.position.y=(1.476+LIFT*k)*SC;props.forEach(o=>o.visible=ex<.15)}
     const sp=mode==='speaking',li=mode==='listening'||LFORCE,th=mode==='thinking',pz=typeof isPaused==='function'&&isPaused();
     let tx=0,tz=0,ty=0;
