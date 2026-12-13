@@ -833,7 +833,7 @@ body.k3 .stage.three-on .mutefab[aria-pressed=true]{background:#1b1c1e;color:#ff
 /* Mary's face next to her bubble */
 .yav{display:none}
 body.k3 .stage.three-on .convo .you{overflow:visible}
-body.k3 .stage.three-on .convo .you .yav{display:block;position:absolute;left:-48px;bottom:-4px;width:40px;height:40px;border-radius:50%;object-fit:cover;border:2.5px solid #fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
+body.k3 .stage.three-on .convo .you .yav{display:block;position:absolute;left:-82px;bottom:-6px;width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.45)}
 
 /* no title bar: "Meet Lulu" floats over the kitchen */
 body.k3 .wrap{position:relative}
@@ -1873,7 +1873,9 @@ function moodReply(t){
   if(/\b(pain|hurt|hurts|ache|dizzy|sick|unwell)\b/.test(t)){heardWords('Mood check-in');store.mood='unwell';log('mood','Mood check-in: unwell');askCaregiver(`${P()} said she isn't feeling well`,'call');return say(`I'm sorry you're not feeling well. I've let ${CG()} know so she can check on you. If it gets worse, tell me right away.`,'tired')}
   if(/\b(not (good|great|well|fine|so good)|sad|lonely|down|miss|bored|upset|blue|worried|scared)\b/.test(t)){heardWords('Mood check-in');store.mood='low';log('mood','Mood check-in: low');ctx={type:'call-offer',who:CG()};return say(`I'm sorry you're feeling that way. I'm right here with you. Would you like me to ask ${CG()} to call you?`,'tired')}
   if(/\b(tired|sleepy|exhausted|didn'?t sleep)\b/.test(t)){heardWords('Mood check-in');store.mood='tired';log('mood','Mood check-in: tired');return say('A short rest in the blue chair might help. I can play some soft music if you like.','tired')}
-  if(/\b(good|great|wonderful|happy|fine|well|lovely|excited|alright|okay)\b/.test(t)){heardWords('Mood check-in');store.mood='cheerful';log('mood','Mood check-in: cheerful');return say(`That's lovely to hear. ${planOnce()}`,'happy')}
+  if(/\b(good|great|wonderful|happy|fine|well|lovely|excited|alright|okay)\b/.test(t)){heardWords('Mood check-in');store.mood='cheerful';log('mood','Mood check-in: cheerful');const nx=upcoming(1)[0],mins=nx?(()=>{const [h,m]=nx.time.split(':').map(Number),d=new Date();return h*60+m-(d.getHours()*60+d.getMinutes())})():999;
+    if(nx&&mins<=60){ctx={type:'start-offer',r:nx};return say(`That's lovely to hear, ${P()}. It's almost time for ${nx.name.toLowerCase()}. Would you like to start it now?`,'happy')}
+    ctx={type:'music-offer'};return say(`That's lovely to hear, ${P()}. Would you like some ${store.profile.music} to go with your good mood?`,'happy')}
   return null}
 function onCtx(t,raw){
   const c=ctx;
@@ -1891,6 +1893,7 @@ function onCtx(t,raw){
     if(got===2)return say(`Two out of three, very good. The words were ${c.words.join(', ')}.`,'happy');
     return say(`That's alright. The words were ${c.words.join(', ')}. We'll play again another time.`)}
   if(c.type==='mood'){ctx=null;return moodReply(t)}
+  if(c.type==='music-offer'){ctx=null;if(YES.test(t)){store.music++;log('engage',`Listened to ${store.profile.music}`);return say(`Here's some ${store.profile.music} for you. Enjoy, ${P()}.`,'happy')}if(NO.test(t))return say("Okay. I'm right here if you need me.")}
   if(c.type==='checkin'){const r=c.r;
     if(isMedR(r)&&REFUSE.test(t))return refuseMed(r,raw);
     if(YES.test(t)||ALLDONE.test(t)||/\b(did|finished|done|took|watered|ate)\b/.test(t)){ctx=null;markSaid(r);return say(pick([`Wonderful. I'll mark ${r.name.toLowerCase()} as done.`,`Thank you, ${P()}. I'll mark it done.`]),'happy')}
@@ -2093,16 +2096,16 @@ function tex(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;le
 const [kc,kt]=tex(512,256);kc.fillStyle='#d94030';kc.fillRect(0,0,512,256);
 for(let y=-8;y<268;y+=12)for(let x=0;x<512;x+=8){for(let i of [-1,1]){kc.beginPath();kc.moveTo(x+4,y+10);kc.quadraticCurveTo(x+4+i*4,y+5,x+4+i*2,y);kc.lineWidth=3.5;kc.strokeStyle=i==1?'#f97155':'#af3323';kc.stroke()}}
 kt.wrapS=kt.wrapT=T.RepeatWrapping;kt.repeat.set(3,1.32);let knit=std(0xffffff,.96);knit.map=kt;knit.bumpMap=kt;knit.bumpScale=.004;
-const red=std(0xef5139),lip=std(0x8b2c21),dk=std(0x231e21),smooth=std(0xe24830),PI=Math.PI;
+const red=std(0xef5139),lip=std(0x8b2c21),dk=std(0x231e21),smooth=std(0xe24830),PI=Math.PI;const lipBand=lip.clone();lipBand.userData.band=1;
 function power(a,b){return Math.sign(a)*Math.pow(Math.abs(a),b)}
 function width(y){return y>.57?1.15*Math.pow(Math.max(.000001,1-((y-.57)/.90)**2.18),1/2.18):y<-.96?.725+.425*Math.sqrt(Math.max(0,1-((y+.96)/.46)**2)):1.15}
 function depth(x,y){let w=width(y);return .79*w*Math.pow(Math.max(0,1-Math.pow(Math.abs(x)/w,2.65)),1/2.65)}
 function grid(n,m,fn){let g=new T.BufferGeometry(),pts=[],uv=[],idx=[];for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){let u=i/n,v=j/m;pts.push(...fn(u,v));uv.push(u,v);let k=j*(n+1)+i;if(i<n&&j<m)idx.push(k,k+1,k+n+1,k+1,k+n+2,k+n+1)}
 g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}
 function shell(a,b,par,mat,extra=0){return obj(par,grid(128,64,(u,v)=>{let y=a+(b-a)*v,w=width(y)+extra,t=(u-.5)*PI*2;return [w*power(Math.sin(t),.755),y-(par===head?-.53:0),w*.79*power(Math.cos(t),.755)]}),mat)}
-shell(-.53,1.47,head,red);shell(-.69,-.425,root,lip,-.036);let sleeve=shell(-1.42,-.64,root,knit,.004);
+shell(-.53,1.47,head,red);shell(-.69,-.425,root,lipBand,-.036);let sleeve=shell(-1.42,-.64,root,knit,.004);
 function disc(p,y,r,h,m){let d=obj(p,new T.CylinderGeometry(r,r,h,100),m,0,y,0);d.scale.z=.79;return d}
-disc(root,-1.426,.753,.062,dk);disc(root,-1.407,.773,.028,lip);disc(head,2,.036,.002,red);disc(root,-.627,1.09,.027,lip);
+disc(root,-1.426,.753,.062,dk);disc(root,-1.407,.773,.028,lip);disc(head,2,.036,.002,red);disc(root,-.627,1.09,.027,lipBand);
 let [fc,ft]=tex(1024,680),[bc,bt]=tex(512,256);
 function rr(c,x,y,w,h,r,col){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
 function label(c,txt,x,y,font,col){c.font='bold '+font+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(txt,x,y)}
@@ -2236,11 +2239,17 @@ function layout(e){groups.forEach((g,i)=>{g.position.fromArray(g.userData.offset
 layout(0);
 root.traverse(o=>{if(o.isMesh){o.castShadow=!(o.material&&o.material.isMeshBasicMaterial);o.receiveShadow=true}});
 face.material.toneMapped=false;
+const LS={on:0,t:0,st:'a'},ICE=lin('#8ff0ff');
+let bandMats=null;
+function setListen(v,t,st){LS.on=v;LS.t=t;LS.st=st;if(!bandMats){bandMats=[];root.traverse(o=>{if(o.material&&o.material.userData.band)bandMats.push(o.material)})}bandMats.forEach(m=>{if(/[de]/.test(st))m.emissive.copy(ICE).multiplyScalar(v*1.3);else m.emissive.setRGB(0,0,0)})}
 function paintFace(src,pz){fc.clearRect(0,0,1024,680);rr(fc,0,0,1024,680,248,'#262226');rr(fc,15,16,994,648,235,'#393638');let bg=fc.createLinearGradient(0,0,280,650);bg.addColorStop(0,'#2c2c31');bg.addColorStop(.56,'#121419');bg.addColorStop(1,'#0b0c10');rr(fc,24,25,976,630,225,bg);
-  fc.save();fc.beginPath();fc.roundRect(24,25,976,630,225);fc.clip();fc.imageSmoothingEnabled=false;fc.globalCompositeOperation='screen';if(pz)fc.globalAlpha=.12;fc.drawImage(src,96,130,832,416);fc.restore();if(pz){fc.globalAlpha=1;rr(fc,466,268,30,144,15,'#8ff0ff');rr(fc,528,268,30,144,15,'#8ff0ff')}ft.needsUpdate=true}
+  fc.save();fc.beginPath();fc.roundRect(24,25,976,630,225);fc.clip();fc.imageSmoothingEnabled=false;fc.globalCompositeOperation='screen';if(pz)fc.globalAlpha=.12;fc.drawImage(src,96,130,832,416);fc.restore();if(pz){fc.globalAlpha=1;rr(fc,466,268,30,144,15,'#8ff0ff');rr(fc,528,268,30,144,15,'#8ff0ff')}
+  if(LS.on>.02&&/[be]/.test(LS.st)){fc.save();fc.globalAlpha=Math.min(1,LS.on);fc.lineWidth=26;fc.strokeStyle='#8ff0ff';fc.shadowColor='#8ff0ff';fc.shadowBlur=40;fc.beginPath();fc.roundRect(13,14,998,652,238);fc.stroke();fc.stroke();fc.restore()}
+  if(LS.on>.02&&LS.st==='c'){fc.save();fc.globalAlpha=Math.min(1,LS.on);fc.fillStyle='#8ff0ff';fc.shadowColor='#8ff0ff';fc.shadowBlur=18;for(let i=0;i<5;i++){const h=34+60*Math.abs(Math.sin(LS.t*5+i*.9));rr(fc,397+i*50,592-h/2,28,h,14,'#8ff0ff')}fc.lineWidth=6;fc.strokeStyle='rgba(143,240,255,.55)';fc.beginPath();fc.roundRect(30,31,964,618,220);fc.stroke();fc.restore()}
+  ft.needsUpdate=true}
 function focusPart(i){groups.forEach((g,j)=>g.traverse(o=>{if(!o.material)return;const low=i>=0&&i!==j;o.material.transparent=low||!!o.material.userData.wasT;o.material.opacity=low?.2:1;o.material.depthWrite=!low;o.material.needsUpdate=true}))}
 const helpMeshes=[help];root.traverse(o=>{if(o.material&&o.material.map===et)helpMeshes.push(o)});
-return {root,groups,moving,pivot,layout,nod,led,paintFace,focusPart,helpMeshes,info,descriptions,padPaint}}
+return {root,groups,moving,pivot,layout,nod,led,paintFace,focusPart,helpMeshes,info,descriptions,padPaint,setListen}}
 /* ---------- 3D kitchen: Lulu as a soft pebble on the counter ---------- */
 const K3=(()=>{
   const host=$('#scene3d');if(!window.THREE||!host||/no3d/.test(location.search))return null;
@@ -2386,7 +2395,7 @@ const K3=(()=>{
     if(narrow){pv.set(0,TOP+.95,0);lulu.localToWorld(pv);pv.project(cam);const cx=(pv.x+1)/2*w,ty=(1-pv.y)/2*h;sx=Math.max(12,Math.min(w-sw-12,cx-sw/2));sy=Math.max(64,ty-shh-12)}
     glide('s',sB,Math.max(rr,sx),sy+shh,0,-100);
     pv.set(-RAD*.9,FACEY+.7,0);lulu.localToWorld(pv);pv.project(cam);x=(pv.x+1)/2*w;y=(1-pv.y)/2*h;
-    const yw=yB.offsetWidth,yh=yB.offsetHeight;let yx=Math.max(rr+48,x-yw-10),yy=Math.max(narrow?70:14,y-yh-26);
+    const yw=yB.offsetWidth,yh=yB.offsetHeight;let yx=Math.max(rr+84,x-yw-10),yy=Math.max(narrow?70:14,y-yh-26);
     if(narrow){yx=Math.max(12,Math.min(w-yw-12,w-yw-16));yy=Math.max(56,sy-yh-10)}
     glide('y',yB,yx+yw,yy+yh,-100,-100)}
 
@@ -2397,13 +2406,13 @@ const K3=(()=>{
 
   /* animate with Lulu's mode */
   const ice=new T.Color('#8ff0ff'),amber=new T.Color('#f0a500'),off=new T.Color('#3a3d42'),tmp=new T.Color();
-  let ry=0,rx=0,rz=0,lastBody='',padOn=false;
+  let ry=0,rx=0,rz=0,lastBody='',padOn=false,lvl=0;const LSTYLE=(location.search.match(/listen=([a-e])/)||[])[1]||'e',LFORCE=/forcelisten/.test(location.search);
   let lastR=0;
   function tick(now){requestAnimationFrame(tick);
     if(!(view==='home'||view==='face')||document.hidden||now-lastR<28)return;lastR=now;
-    const t=now/1000,dt=Math.min(.1,(now-(tick.p||now))/1000);tick.p=now;PB.paintFace(cv);const pOn=Date.now()<padFlash||mode==='listening';if(padOn!==pOn){padOn=pOn;PB.padPaint(pOn)}
+    const t=now/1000,dt=Math.min(.1,(now-(tick.p||now))/1000);tick.p=now;lvl+=((mode==='listening'||LFORCE?1:0)-lvl)*.18;PB.setListen(lvl*(.82+.18*Math.sin(t*5)),t,LSTYLE);PB.paintFace(cv);const pOn=Date.now()<padFlash||mode==='listening';if(padOn!==pOn){padOn=pOn;PB.padPaint(pOn)}
     if(ex!==exT){ex+=Math.sign(exT-ex)*Math.min(Math.abs(exT-ex),dt*1.1);PB.layout(ex);const k=ease(ex);lulu.rotation.y=YAW0+(YAWX-YAW0)*k;mdl.position.y=(1.476+LIFT*k)*SC;props.forEach(o=>o.visible=ex<.15)}
-    const sp=mode==='speaking',li=mode==='listening',th=mode==='thinking',pz=typeof isPaused==='function'&&isPaused();
+    const sp=mode==='speaking',li=mode==='listening'||LFORCE,th=mode==='thinking',pz=typeof isPaused==='function'&&isPaused();
     let tx=0,tz=0,ty=0;
     if(sp)tx=.035+.045*Math.sin(t*5.4);
     if(li)tx=-.07;
@@ -2413,7 +2422,7 @@ const K3=(()=>{
     if(now<S.conf)tz=.09*Math.sin(t*22);
     rx+=(tx-rx)*.12;rz+=(tz-rz)*.12;ry+=(ty-ry)*.3;PB.nod(rx*1.4,ry,rz);
     if(pz)tmp.copy(off);else if(li)tmp.copy(ice).multiplyScalar(1.15+.15*Math.sin(t*6));else if(th)tmp.copy(amber).multiplyScalar(.6+.4*Math.sin(t*5));else if(sp)tmp.copy(ice).multiplyScalar(.75);else tmp.copy(ice).multiplyScalar(.28+.08*Math.sin(t*1.5));
-    PB.led.material.color.copy(tmp);{const ls=li?1.5+.1*Math.sin(t*6):1,sc=PB.led.scale.x+(ls-PB.led.scale.x)*.2;PB.led.scale.set(sc,sc,1)}
+    PB.led.material.color.copy(tmp);{const ls=li&&LSTYLE==='a'?1.5+.1*Math.sin(t*6):1,sc=PB.led.scale.x+(ls-PB.led.scale.x)*.2;PB.led.scale.set(sc,sc,1)}
     if(!drag){V.yaw+=((rest.yaw+px*.05)-V.yaw)*.03;V.pitch+=((rest.pitch-py*.025)-V.pitch)*.03}
     const k=ease(ex),dd=V.dist*(1-.26*k),ty2=tgt.y+(cam.aspect>1.45?.65:1)*k,tx2=tgt.x-.5*k,cp=Math.cos(V.pitch);cam.position.set(tx2+dd*Math.sin(V.yaw)*cp,ty2+dd*Math.sin(V.pitch),tgt.z+dd*Math.cos(V.yaw)*cp);cam.lookAt(tx2,ty2,tgt.z);
     R.render(scene,cam);bubbles(W0,H0);sB.style.visibility=yB.style.visibility=ex>.05?'hidden':''}
