@@ -631,6 +631,18 @@ main:not(.face) .side{width:432px;padding:20px;border-radius:28px;background:rad
 .demos button:disabled{opacity:.45;cursor:default}
 .scr .dtap{position:absolute;z-index:40;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(120,120,128,.45);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 14px rgba(0,0,0,.2);pointer-events:none;transform:scale(.4);opacity:0;transition:transform .22s,opacity .22s,left .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1)}
 .scr .dtap.on{transform:scale(1);opacity:1}
+/* iPhone frame like Lulu Care: silver bezel, Dynamic Island, home bar */
+.phone{border-radius:58px;padding:11px;box-shadow:inset 0 0 0 1.5px #3a3b3f,0 50px 80px -40px rgba(40,0,50,.55),0 10px 30px rgba(40,0,50,.18)}
+.phone .scr{border-radius:48px}
+.scr .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:98px;height:29px;border-radius:20px;background:#000;z-index:30;pointer-events:none}
+.scr .homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:#111;z-index:30;pointer-events:none}
+.scr .sbar{padding:16px 32px 6px 36px;font-size:15px;font-weight:600}
+.scr .nbanner{top:46px}
+/* Today stats: light tints */
+.scr .trio div:nth-child(1){background:#e8f1fb}.scr .trio div:nth-child(1) b{color:#1f5f9e}
+.scr .trio div:nth-child(2){background:#e5f5ec}.scr .trio div:nth-child(2) b{color:#1d7a4f}
+.scr .trio div:nth-child(3){background:#fdeceb}.scr .trio div:nth-child(3) b{color:#c0392b}
+.scr .trio span{color:#55585e}
 </style>
 </head>
 <body>
@@ -686,7 +698,7 @@ main:not(.face) .side{width:432px;padding:20px;border-radius:28px;background:rad
 
 <div class="side">
   <div class="phone" id="phone" aria-label="Caregiver app mockup">
-    <div class="scr"><div class="wash" id="wash" aria-hidden="true"></div>
+    <div class="scr"><div class="wash" id="wash" aria-hidden="true"></div><div class="island" aria-hidden="true"></div><div class="homebar" aria-hidden="true"></div>
       <div class="sbar"><span id="sbTime">9:41</span><svg viewBox="0 0 44 12" aria-hidden="true"><g fill="#1b1c1e"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="24" y="1" width="17" height="10" rx="3" fill="none" stroke="#1b1c1e" stroke-width="1.4"/><rect x="26" y="3" width="11" height="6" rx="1.5"/><rect x="42" y="4" width="2" height="4" rx="1"/></g></svg></div>
       <div class="ah" id="appHead"></div>
       <div class="ab" id="appBody"></div>
