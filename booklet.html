@@ -71,6 +71,65 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:13px}
   .tile.app .pic img{height:280px}
   .hero{padding-bottom:24px}
 }
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pillar{background:var(--tile);border-radius:20px;padding:20px}
+.pillar b{display:block;font-family:Fredoka,Inter,sans-serif;font-size:19px;font-weight:600;margin-bottom:4px}
+.pillar span{font-size:14.5px;color:#3c3e43}
+.pillar.lead{background:var(--ink);color:#fff;grid-column:span 1}.pillar.lead span{color:rgba(255,255,255,.85)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why div{border:1px solid var(--line);border-radius:20px;padding:22px}
+.why h3{font-size:19px;margin-bottom:6px}.why p{margin:0;font-size:15px;color:#3c3e43}
+.tbl{border-top:1px solid var(--line)}
+.tbl .tr{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}
+.tbl .tr.h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding:10px 0}
+.tbl .tr b{font-weight:600}.tbl .tr span{color:var(--mut)}
+.tbl.three .tr{grid-template-columns:1fr 1.2fr 1.2fr}
+.say{font-style:normal;color:var(--ink)!important}
+.day{position:relative;display:grid;gap:12px;padding-left:28px}
+.day:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.day .slot{position:relative;display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;background:var(--tile);border-radius:16px;padding:14px 18px}
+.day .slot:before{content:"";position:absolute;left:-26px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px #fff}
+.day .slot.quiet{background:#1b1c1e;color:#fff}.day .slot.quiet:before{background:#8e9096}
+.day time{font-weight:700;font-variant-numeric:tabular-nums}
+.day q{font-size:16px}.day q:before,.day q:after{content:none}
+.day small{font-size:12px;font-weight:700;color:var(--mut);background:#fff;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.day .quiet small{background:#2c2d30;color:#c9cbcf}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.modes div{border-radius:20px;padding:20px;background:var(--tile)}
+.modes div:nth-child(2){background:#fdeceb}
+.modes b{display:block;font-family:Fredoka,Inter,sans-serif;font-size:20px;margin-bottom:4px}
+.modes span{font-size:14.5px;color:#3c3e43}
+.phrases{display:flex;flex-wrap:wrap;gap:8px}
+.phrases span{background:#1b1c1e;color:#fff;border-radius:18px 18px 18px 6px;padding:8px 14px;font-size:14.5px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.vs div{padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.vs div:nth-child(odd){color:var(--soft);background:#fafafb}
+.vs div:nth-child(even){font-weight:600}
+.vs .hd{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.vs div:nth-last-child(-n+2){border-bottom:0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps div{counter-increment:s;background:var(--tile);border-radius:18px;padding:18px}
+.steps div:before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
+.steps b{display:block;margin-bottom:4px}.steps span{font-size:14px;color:#3c3e43}
+.hello{margin-top:18px;display:grid;gap:10px;max-width:720px}
+.hello p{margin:0;padding:12px 16px;border-radius:18px;font-size:15.5px}
+.hello .l{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;justify-self:start}
+.hello .s{background:#fdeceb;border-bottom-right-radius:6px;justify-self:end}
+.hello small{display:block;font-size:11.5px;font-weight:700;color:var(--coral);margin-bottom:2px;letter-spacing:.04em;text-transform:uppercase}
+.closing{background:var(--ink);color:#fff;border-radius:28px;padding:48px;text-align:center;margin:20px 0}
+.closing h2{font-size:clamp(26px,3.4vw,38px)}
+.closing p{color:rgba(255,255,255,.75);margin:10px 0 0}
+.refs{font-size:13px;color:var(--mut);columns:2;column-gap:28px;padding:0;margin:0;list-style:none}
+.refs li{margin:0 0 6px;break-inside:avoid}.refs a{color:var(--mut)}
+@media(max-width:820px){
+  .pillars,.why,.modes,.steps{grid-template-columns:1fr 1fr}
+  .tbl.three .tr{grid-template-columns:1fr}.tbl .tr{grid-template-columns:1fr;gap:2px}.tbl .tr.h{display:none}
+  .day .slot{grid-template-columns:56px 1fr}.day small{grid-column:2;justify-self:start}
+  .refs{columns:1}.closing{padding:32px 22px}
+}
+@media(max-width:520px){.pillars,.why,.modes,.steps{grid-template-columns:1fr}}
+@media print{.pillar,.why div,.modes div,.steps div,.day .slot,.vs,.closing{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -80,12 +139,37 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:13px}
   <header class="hero">
     <div>
       <div class="eyebrow">Lulu · Spec booklet</div>
-      <h1>A gentle companion for every day.</h1>
-      <p>Lulu sits on the kitchen counter and helps a person living with early-to-moderate Alzheimer's through their routines, one calm step at a time, while the Lulu Care app keeps family close.</p>
+      <h1>Helping people keep doing what makes them who they are.</h1>
+      <p>Lulu is a personalized companion that helps people living with Alzheimer's keep their independence, their identity and their connection to the people they love, while giving caregivers a way to help from anywhere.</p>
       <div class="chips"><span>One-tap control</span><span>No camera</span><span>Physical mic switch</span><span>Washable sleeve</span></div>
     </div>
     <img src="assets/booklet/hero.jpg" alt="Lulu, a small coral robot with a dark face screen showing smiling eyes, a knit lower sleeve and a cream touch pad on the front.">
   </header>
+
+  <section>
+    <h2>What Lulu protects</h2>
+    <p class="sub">We started from what people want from life at home. Lulu is one way to support it.</p>
+    <div class="pillars">
+      <div class="pillar lead"><b>Independence</b><span>Keep taking part in familiar activities, like watering the roses.</span></div>
+      <div class="pillar"><b>Connection</b><span>Stay close to family and caregivers.</span></div>
+      <div class="pillar"><b>Purpose</b><span>Keep up hobbies, routines and personal interests.</span></div>
+      <div class="pillar"><b>Familiarity</b><span>Familiar people, voices and surroundings.</span></div>
+      <div class="pillar"><b>Security</b><span>An easy way to ask for help.</span></div>
+      <div class="pillar"><b>Dignity</b><span>Mary decides how much help she gets.</span></div>
+      <div class="pillar"><b>Identity</b><span>Her interests stay central as her needs change.</span></div>
+      <div class="pillar"><b>Control</b><span>Pause, postpone or mute, right on the device.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why a physical companion?</h2>
+    <p class="sub">What Mary gains from an object on her counter instead of another app.</p>
+    <div class="why">
+      <div><h3>A familiar spot</h3><p>A phone moves around and apps get buried. Lulu stays in one place in the kitchen, like the radio or her favorite chair. No app to find, no password to remember.</p></div>
+      <div><h3>Cues without a screen</h3><p>Lulu's eyes and light ring show when she's listening, thinking or resting, so Mary never has to decode a symbol or a menu.</p></div>
+      <div><h3>Friendly, clearly a device</h3><p>Expressive and approachable, but recognizably a machine. Made for an adult's living room, not a hospital or a toy box.</p></div>
+    </div>
+  </section>
 
   <section>
     <h2>Designed to be easy</h2>
@@ -98,6 +182,100 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:13px}
       <div class="tile wide app"><div class="txt"><h3>Lulu Care</h3><p>Family sees how the day is going, shapes routines and medications, and gets a call request the moment help is wanted.</p></div><div class="pic"><img src="assets/booklet/app.png" alt="The Lulu Care app on a phone, showing Mary at home, today's routines and conversations."></div></div>
       <div class="tile wide inside"><div class="pic"><img src="assets/booklet/exploded.jpg" alt="Lulu taken apart into her parts: shell, face display, speaker, boards, motor, sleeve, touch pad and weighted base."></div><div class="txt"><h3>Inside Lulu</h3><p>18 parts, from the weighted base that keeps her steady to the small motor that lets her nod.</p><a class="more" href="index.html">Take her apart in 3D ›</a></div></div>
     </div>
+  </section>
+
+  <section>
+    <h2>What Lulu's face and light say</h2>
+    <p class="sub">Every cue has one meaning, so Mary can tell what Lulu is doing at a glance.</p>
+    <div class="tbl">
+      <div class="tr h"><span>Lulu does</span><span>It means</span></div>
+      <div class="tr"><b>Blinks gently</b><span class="say">"I'm available."</span></div>
+      <div class="tr"><b>Light ring glows, eyes widen a little</b><span class="say">"I'm listening."</span></div>
+      <div class="tr"><b>A small nod</b><span class="say">"I'm responding to you."</span></div>
+      <div class="tr"><b>A brief acknowledgment</b><span class="say">"I understood your request."</span></div>
+      <div class="tr"><b>Relaxed, closed eyes</b><span class="say">"We're taking a break."</span></div>
+      <div class="tr"><b>Mic switch shows MIC OFF</b><span class="say">"The microphone is off."</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A day with Lulu</h2>
+    <p class="sub">People with memory loss can't always remember to ask for help. So Lulu offers it, gently, at the right moments.</p>
+    <div class="day">
+      <div class="slot"><time>8 AM</time><q>Good morning, Mary. How did you sleep?</q><small>Morning check-in</small></div>
+      <div class="slot"><time>9 AM</time><q>Would you like to listen to some Frank Sinatra with breakfast?</q><small>Enjoyment</small></div>
+      <div class="slot"><time>11 AM</time><q>It's time to water your plants. Would you like to get started?</q><small>Routine</small></div>
+      <div class="slot"><time>1 PM</time><q>Sarah left you a message. Would you like to hear it?</q><small>Family</small></div>
+      <div class="slot"><time>2 PM</time><q>You have an appointment this afternoon. Would you like help getting ready?</q><small>Preparation</small></div>
+      <div class="slot"><time>6 PM</time><q>Would you like me to ask Sarah to give you a call?</q><small>Connection</small></div>
+      <div class="slot quiet"><time>9 PM</time><q>Quiet hours begin.</q><small>Rest</small></div>
+    </div>
+    <p class="note">Examples. Mary chooses which invitations she wants and how often.</p>
+  </section>
+
+  <section>
+    <h2>Mary stays in control</h2>
+    <p class="sub">Help can become too much if you can't turn it down. Mary decides when Lulu speaks, how often, and when she stays quiet.</p>
+    <div class="modes">
+      <div><b>Quiet</b><span>Mostly scheduled reminders and help when she asks.</span></div>
+      <div><b>Balanced</b><span>Occasional conversation, reminders and activity ideas.</span></div>
+      <div><b>Social</b><span>More conversation, stories, music and chances to connect.</span></div>
+    </div>
+    <div class="tbl">
+      <div class="tr"><b>How often Lulu starts a conversation</b><span>Quiet, Balanced or Social</span></div>
+      <div class="tr"><b>Quiet hours</b><span>No reminders overnight</span></div>
+      <div class="tr"><b>Speech speed and volume</b><span>Slower and louder if she likes</span></div>
+      <div class="tr"><b>Asking again</b><span>Whether and when Lulu tries again</span></div>
+      <div class="tr"><b>Pause</b><span>One tap, or "Lulu, take a break"</span></div>
+      <div class="tr"><b>Microphone</b><span>A physical switch on the back</span></div>
+      <div class="tr"><b>What family can see</b><span>Mary and Sarah agree on sharing</span></div>
+    </div>
+    <p class="note" style="margin-bottom:10px">Mary can change her mind any time:</p>
+    <div class="phrases"><span>"Lulu, I'd like some quiet."</span><span>"Remind me later."</span><span>"Can we talk?"</span><span>"Please stop."</span></div>
+  </section>
+
+  <section>
+    <h2>Personalized by the people who know her best</h2>
+    <p class="sub">Sarah adds approved details in Lulu Care: people, interests, routines and where things are kept.</p>
+    <div class="vs">
+      <div class="hd">A generic reminder</div><div class="hd" style="color:var(--coral)">Lulu</div>
+      <div>"You have a reminder."</div><div>"Mary, it's time to water your yellow roses."</div>
+      <div>"You have an appointment."</div><div>"Sarah is picking you up this afternoon for your appointment with Dr. Reyes."</div>
+      <div>"Would you like to play music?"</div><div>"Would you like to listen to Frank Sinatra while you tend to your plants?"</div>
+      <div>"You have a message."</div><div>"Your grandson Leo sent you a message about school. Would you like to hear it?"</div>
+      <div>"You missed your walk."</div><div>"Would you prefer to take your walk after lunch today?"</div>
+    </div>
+    <p class="note">A saved location is a clue. Lulu says where something usually is, admits when she doesn't know, and never claims she can see it.</p>
+  </section>
+
+  <section>
+    <h2>The first hello</h2>
+    <p class="sub">Lulu arrives already knowing a little about Mary, and introduces herself with a message from family.</p>
+    <div class="steps">
+      <div><b>Talk it over</b><span>Sarah and Mary decide whether Lulu would help and what Mary wants it to do.</span></div>
+      <div><b>Personalize</b><span>Sarah adds approved details, interests and a few familiar routines.</span></div>
+      <div><b>Find a spot</b><span>They choose a familiar place and connect Lulu to Wi-Fi.</span></div>
+      <div><b>Learn by using</b><span>Hints, reminders and pause come in gradually. They review together and adjust.</span></div>
+    </div>
+    <div class="hello">
+      <p class="l"><small>Lulu</small>Hi Mary, I'm Lulu. I'm a little robot that can help with your daily activities. Sarah helped set me up. She left you a message. Would you like to hear it?</p>
+      <p class="s"><small>Sarah's recording</small>Hi Mom! I thought you might like a little help remembering things around the house. You can ask Lulu to play your favorite music, or let me know when you'd like me to call.</p>
+      <p class="l"><small>Lulu</small>Would you like to listen to some music?</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where Lulu focuses</h2>
+    <p class="sub">Companions like ElliQ showed that a physical AI companion can become part of an older adult's day. Lulu applies that to the everyday challenges of Alzheimer's.</p>
+    <div class="vs">
+      <div class="hd">Older-adult companions</div><div class="hd" style="color:var(--coral)">Lulu</div>
+      <div>Older adults aging at home</div><div>People at home with mild to moderate Alzheimer's</div>
+      <div>Loneliness, engagement and wellness</div><div>Trouble starting and sequencing familiar activities</div>
+      <div>Proactive suggestions and reminders</div><div>Four levels of help for each activity: reminder, hint, step by step, call Sarah</div>
+      <div>Caregiver connection and wellness updates</div><div>Caregivers shape and refine how Lulu helps with each routine</div>
+      <div>Engagement and wellness information</div><div>Which routines need more help, and how that changes</div>
+    </div>
+    <p class="note">Compares public positioning, not every feature. We still need to validate our population, each level of help, and whether families value the difference.</p>
   </section>
 
   <section>
@@ -120,6 +298,21 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:13px}
       <div class="row"><b>In the box</b><div>Lulu, knit sleeve, USB-C cable and power adapter, quick-start card</div></div>
     </div>
     <p class="note">Design targets for the Lulu prototype. Final values depend on testing with older adults and caregivers.</p>
+  </section>
+
+  <div class="closing"><h2>More independence for Mary.<br>More time to be a daughter for Sarah.</h2><p>Making room for the conversations that matter.</p></div>
+
+  <section>
+    <h3 style="font-size:18px;margin-bottom:12px">Research we drew on</h3>
+    <ul class="refs">
+      <li><a href="https://home.agetechcollaborative.org/startup/blogs/mark-ogilbee/2023/06/12/intuition-robotics-using-empathetic-ai-to-alleviat">AARP AgeTech Collaborative: interview with ElliQ cofounder Dor Skuler</a></li>
+      <li><a href="https://www.ipsos.com/en-us/future/aging/how-will-technology-change-how-we-care-for-elders">Ipsos: how technology will change how we care for elders</a></li>
+      <li><a href="https://elliq.com/pages/how-it-works">ElliQ: how it works</a></li>
+      <li><a href="https://elliq.com/pages/faqs">ElliQ FAQs: privacy, proactive interaction and accessibility</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8297987/">Dignity, Autonomy, and Style of Company: older adults' reactions to companion robots</a></li>
+      <li><a href="https://apnews.com/article/a343409477b7aea350254f94daf52eb7">Associated Press: robot appearance and human relationships</a></li>
+      <li><a href="https://aging.ny.gov/system/files/documents/2024/09/innovations-in-aging-report.pdf">New York State Office for the Aging: Innovations in Aging report</a></li>
+    </ul>
   </section>
 
 </div>
