@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Meet Lulu</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
 <meta name="claude:search" content="A prototype of Lulu, a tabletop robot companion for people living with Alzheimer's disease, with animated pixel robot eyes, voice conversation, routines with four adjustable levels of help, a caregiver phone app mockup and a clinician care-team portal. Like a social robot, a dementia care app and a care dashboard in one page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -854,6 +857,7 @@ body.k3 .stage.three-on .k3tip:not([hidden]){display:block;position:absolute;z-i
 }
 .scr .dprog{display:flex;gap:4px;margin:2px 0 0}.scr .dprog i{flex:1;height:6px;border-radius:3px;background:var(--c)}.scr .dprog i.on{background:#56c3d6}.scr .dprog i.warn{background:#d1242f}
 .scr .dline{margin:0 0 2px;font-size:12.5px;color:var(--mut)}.scr .dline b{color:#c0392b;font-weight:600}
+.scr img.nbi{width:36px;height:36px;border-radius:9px;display:block;background:none}
 </style>
 </head>
 <body>
@@ -923,7 +927,7 @@ body.k3 .stage.three-on .k3tip:not([hidden]){display:block;position:absolute;z-i
       <div class="ab" id="appBody"></div>
       <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
       <div class="scrim2" id="scrim2"></div><div class="sheet2" id="sheet2"></div><div class="toast2" id="toast2"></div><div class="dtap" id="dtap"></div><div class="tour" id="tourEl"><div class="hole none"></div><div class="tc"></div><div class="tap2"></div></div>
-      <button class="nbanner" id="nBanner" data-a="nbopen" hidden><span class="nbi"><svg viewBox="0 0 30 18"><rect x="5" y="4" width="8" height="7" rx="2.2" fill="#c9f6ff"/><rect x="17" y="4" width="8" height="7" rx="2.2" fill="#c9f6ff"/></svg></span><span><b>Lulu Care <small>now</small></b><span class="nbt"></span></span></button>
+      <button class="nbanner" id="nBanner" data-a="nbopen" hidden><img class="nbi" src="assets/icon/icon-96.png" alt=""><span><b>Lulu Care <small>now</small></b><span class="nbt"></span></span></button>
       <div class="callov" id="callOv" hidden><img src="assets/avatars/mary.jpg" alt=""><b>Mary</b><span class="cst">Calling…</span><div class="cbtns"><button data-a="mute" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><small>Mute</small></button><button data-a="spk" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><small>Speaker</small></button><button class="end" data-a="endcall"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg><small>End</small></button></div></div>
     </div>
   </div>
