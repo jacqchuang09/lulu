@@ -845,6 +845,13 @@ body.k3 .stage.three-on .dcap{top:90px}
 body.k3 .stage.three-on .k3tip:not([hidden]){display:block;position:absolute;z-index:8;pointer-events:none;background:#1b1c1e;color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
 .booklink{display:inline-block;margin-top:4px;font-size:14px;font-weight:700;color:#c8392b;text-decoration:none;pointer-events:auto}
 .booklink:hover{text-decoration:underline}
+.sidehide{display:none}
+@media(min-width:901px){
+  body.k3 .side{position:relative}
+  body.k3:not(.wide) .sidehide{display:grid;place-items:center;position:absolute;top:16px;left:16px;z-index:5;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.28);color:#fff;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  body.k3:not(.wide) .sidehide:hover{background:rgba(255,255,255,.42)}
+  body.k3 .sidehide svg{width:18px;height:18px}
+}
 </style>
 </head>
 <body>
@@ -901,10 +908,11 @@ body.k3 .stage.three-on .k3tip:not([hidden]){display:block;position:absolute;z-i
   </div>
   <p class="hint" id="hint">Tap the mic (or press Space), speak, then pause. Drag the kitchen to look around.</p></div>
   <div class="rail" id="rail"><p class="rh">Try saying</p><div class="chips" id="chips"></div>
-  <div class="demos" id="demos"><span>Demos</span><button data-demo="help">Asking for help</button><button data-demo="levels">Levels of help</button><button data-demo="family">Family messages</button><button data-demo="mood">Mood + pause</button><button data-demo="parts">Inside Lulu</button></div></div>
+  <div class="demos" id="demos"><span>Demos</span><button data-demo="pers">1 · Personalize</button><button data-demo="conn">2 · Connect</button><button data-demo="und">3 · Understand</button><button data-demo="help">Asking for help</button><button data-demo="levels">Levels of help</button><button data-demo="family">Family messages</button><button data-demo="mood">Mood + pause</button><button data-demo="parts">Inside Lulu</button></div></div>
 </section>
 
 <div class="side">
+  <button class="sidehide" id="sideHide" aria-label="Hide the Lulu Care app" title="Hide the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
   <button class="sidetab" id="sideTab" aria-label="Show the Lulu Care app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>Lulu Care</span></button>
   <div class="phone" id="phone" aria-label="Caregiver app mockup">
     <div class="scr"><div class="wash" id="wash" aria-hidden="true"></div><div class="island" aria-hidden="true"></div><div class="homebar" aria-hidden="true"></div>
@@ -1089,7 +1097,7 @@ const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const LV=[{n:'Independent',d:'Simple reminder',c:'var(--l0)'},{n:'Supported',d:'Contextual hint',c:'var(--l1)'},{n:'Guided',d:'Step-by-step',c:'var(--l2)'},{n:'Assisted',d:'Caregiver joins',c:'var(--l3)'}];
 const mkR=(id,name,time,days,level,reminder,hint,steps,today)=>({id,name,time,days,level,reminder,hint,steps,today:today||null});
 const store={
-  profile:{name:'Mary',full:'Mary Thompson',age:75,caregiver:'Sarah',grandson:'Leo',doctor:'Dr. Reyes',nextVisit:'Sunday at 2 PM',music:'Frank Sinatra',
+  profile:{name:'Mary',full:'Mary Thompson',age:75,caregiver:'Sarah',grandson:'Leo',doctor:'Dr. Reyes',nextVisit:'Sunday at 2 PM',visitNote:"She said she'd love to spend some time in the garden with you.",music:'Frank Sinatra',
     interests:['Gardening','Frank Sinatra','Crossword puzzles','Her cat, Biscuit'],
     phrases:['Call her Mary, never "sweetie"','Her reading chair is the blue chair by the window','She likes to know who is visiting and when'],
     avoid:['Spicy food','Talking about driving'],
@@ -1205,7 +1213,7 @@ function vToday(){
   <div class="trio"><div><b>${talks}</b><span>Conversations</span></div><div><b>${done}<small>/${rs.length}</small></b><span>Routines done</span></div><div><b>${store.requests.length}</b><span>Asked for you</span></div></div>
   <div class="card" data-t="day">${chdr('list',`${esc(P())}'s day`,'var(--l0)',`${done} of ${rs.length}`)}<div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow3" data-a="edit" data-id="${r.id}">${stIcon(r)}<div><b>${esc(r.name)}</b><span class="sub"><span>${esc(t12(r.time))}</span><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></span></div>${r.today&&r.today.done?'':r.today&&!r.today.help?`<button class="mini-btn ask" data-a="checkin" data-id="${r.id}">Ask ${esc(P())}</button>`:`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>`;
   const pl=store.routines.find(r=>r.id==='plants');
-  if(!store.sugPlants&&pl&&pl.where==='Not set')h+=`<div class="card note-card">${chdr('spark','Suggestion','var(--brand)')}<div class="sug"><div><h3>Make watering the plants easier</h3><p>${esc(P())} asked Lulu where her watering can is ${store.whereAsks.plants||0} times this week. Tell Lulu where it's kept?</p></div><div class="ph">${WIN}</div></div><div class="btnrow"><button class="pri" data-a="edit" data-id="plants">Open routine</button><button class="sec" data-a="sugp-x">Dismiss</button></div></div>`;
+  h+=sugPlantsCard();
   const last=store.chat.filter(m=>!m.day).slice(-2);
   h+=`<div class="card">${chdr('chat','Messages','var(--l1)','Open')}<div class="mprev" data-a="chat">${last.map(m=>`<div class="bub${m.me?' mine':''}">${esc(m.t)}</div>`).join('')}</div><form class="compose" id="msgForm"><input id="msgIn" aria-label="Message for ${esc(P())}" placeholder="Message ${esc(P())}" autocomplete="off"><button class="pri">Send</button></form></div>
   <div class="card">${chdr('pulse','Activity','var(--l3)','Show all')}<ul class="feed2">${store.feed.slice(0,10).map(f=>`<li class="k-${f.k}${f.s?' s':''}"><time>${esc(f.t)}</time><i></i><span>${esc(f.x)}</span></li>`).join('')}</ul></div>`;
@@ -1242,6 +1250,8 @@ store.whereAsks={plants:2};
 store.lib=[['beach','Santa Cruz, summer 1998','sarah','Sarah','Santa Cruz in 1998','Remember the boardwalk, Mom?'],['grad',"Leo's graduation",'leo','Leo','his graduation','Thanks for always cheering me on, Grandma.'],['cat','Biscuit on the blue chair','sarah','Sarah','Biscuit on the blue chair','He still naps there every afternoon.'],['roses',"Mary's yellow roses",'leo','Leo','your yellow roses','They are blooming again!']];
 store.vm=[['leo','Leo','Grandma, I made the dean\'s list!','0:24'],['sarah','Sarah','See you Sunday, Mom.','0:11'],['kim','Grace','Coffee on Tuesday, Mary?','0:08']];
 const photo=k=>k==='window'?WIN:`<img src="assets/photos/${k}.jpg" alt="">`;
+function sugPlantsCard(){const pl=store.routines.find(r=>r.id==='plants');if(store.sugPlants||!pl||pl.where!=='Not set')return '';
+  return `<div class="card note-card" data-t="sug">${chdr('spark','Suggested adjustment','var(--brand)')}<div class="sug"><div><h3>Make watering the plants easier</h3><p>${esc(P())} asked Lulu where her watering can is ${store.whereAsks.plants||0} times this week. Suggest a reminder of where it's kept?</p></div><div class="ph">${WIN}</div></div><div class="btnrow"><button class="pri" data-a="askfirst" data-id="plants">Ask ${esc(P())} first</button><button class="sec" data-a="sugp-x">Dismiss</button></div></div>`}
 const tellLine=([p,c,a,n,about,msg])=>`${n} sent you a picture of ${about}! ${n==='Leo'?'He':'She'} says, "${msg}"`;
 const isPaused=()=>store.settings.pause!=='Off';
 function setPause(v,by){store.settings.pause=v;const d=new Date();store.settings.pauseUntil=v==='For 1 hour'?Date.now()+3600e3:v==='Until tomorrow morning'?new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,7).getTime():0;
@@ -1368,6 +1378,7 @@ function vInsights(){
     h+=`<div data-t="gauge">${gauge(v,base)}<div class="gcmp"><span><i class="gme"></i>This week<b>${pct(v)}%</b></span><span><i class="gus"></i>Her usual<b>${pct(base)}%</b></span><span class="dlt${delta<0?' dn':''}">${delta>0?'+':''}${delta}</span></div></div>
     <div class="big">${word}</div><p class="disc" style="margin:0 2px">Routines done with just a reminder or hint. Usual = her last 3 weeks.</p>
     <div class="card">${chdr('list','Routines','var(--l0)','This week')}<h3>Help needed by routine</h3><p>How much help ${esc(P())} asked for in each routine.</p><div class="legend">${LV.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join('')}</div><div class="itab">${rows.map(({r,w})=>`<div class="irow"><b>${esc(r.name)}</b><span style="font-size:13px;color:var(--mut);white-space:nowrap">${w.done}/${w.of} days</span><div class="meta">${distBar(w.d)}<span class="obs ${/More|guided/i.test(w.vs)?'up':/Fewer/.test(w.vs)?'down':''}">${esc(w.vs)}</span></div></div>`).join('')}</div></div>`;
+    h+=sugPlantsCard();
     if(!store.sugDismissed&&aw.d[2]+aw.d[3]>0)h+=`<div class="card note-card">${chdr('spark','Suggestion','var(--brand)')}<h3>Make appointment prep easier</h3><p>${esc(P())} asked for step-by-step guidance getting ready for appointments on ${aw.d[2]+aw.d[3]} of ${aw.of} days. Would you like to add a clearer hint or photo steps to this routine?</p><div class="btnrow"><button class="pri" data-a="edit" data-id="appt">Open routine</button><button class="sec" data-a="sug-x">Dismiss</button></div></div>`;
   }
   if(insView==='routines'){
@@ -1534,6 +1545,8 @@ phone.addEventListener('click',e=>{
   if(a==='medday'){medSel=+b.dataset.i}
   if(a==='qr'){chatSend(b.dataset.t);return}
   if(a==='sugp-x'){store.sugPlants=true}
+  if(a==='askfirst'&&r){if(isPaused())return ptoast('Lulu is paused');store.sugPlants=true;log('setup',`${CG()} asked Lulu to check with ${P()} before changing ${r.name.toLowerCase()}`);ptoast(`Lulu will ask ${P()} first`);renderApp();ctx={type:'askfirst',r};
+    say(`${P()}, ${CG()} had an idea. When it's time to water your plants, I could remind you where your watering can is. Would that help?`);return}
   if(a==='gotoset'){appTab='profile';sub=null;renderApp();$('#appBody').scrollTop=0;return}
   if(a==='endcall'){log('call',`Call with ${P()} ended`);callUI('end');return}
   if(a==='mute'||a==='spk'){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
@@ -1563,7 +1576,7 @@ phone.addEventListener('click',e=>{
   if(a==='addphoto'){openPanel(`<header><button data-a="sclose">Cancel</button><b>Share with ${esc(P())}</b><button class="add" data-a="sharelib">Share</button></header><div class="pbody"><div class="pgrid2">${['beach','grad','cat','roses','window'].map((k,i)=>`<button data-a="pickph" data-k="${k}" aria-pressed="${i===0}">${photo(k)}</button>`).join('')}</div><input class="iin" id="phAbout" placeholder="What's it of? Like: our trip to Napa" aria-label="What the picture is of"><input class="iin" id="phMsg" placeholder="A message for Lulu to read to ${esc(P())}" aria-label="Message"></div>`);return}
   if(a==='pickph'){$('#sheet2').querySelectorAll('[data-a=pickph]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
   if(a==='sharelib'){const k=$('#sheet2 [data-a=pickph][aria-pressed=true]').dataset.k,ab=$('#phAbout').value.trim()||'something special',m=$('#phMsg').value.trim()||'Thinking of you.';
-    const it=[k,cap(ab),'sarah',CG(),ab,m];store.lib.unshift(it);closeSheet();log('engage',`${CG()} shared a photo: ${ab}`);if(!isPaused())say(tellLine(it),'happy');ptoast(`Lulu will tell ${P()}`);renderApp();return}
+    const it=[k,cap(ab),'sarah',CG(),ab,m];store.lib.unshift(it);closeSheet();log('engage',`${CG()} shared a photo: ${ab}`);if(!isPaused()){ctx={type:'photo-chat',to:CG()};say(`${tellLine(it)} Would you like to tell her what you think?`,'happy')}ptoast(`Lulu will tell ${P()}`);renderApp();return}
   if(a==='playvm'){const [,n,q]=store.vm[+b.dataset.i];log('message',`Played ${n}'s voice message for ${P()}`);say(`Here's a voice message from ${n}. ${q}`,'happy');return}
   renderAll();
 });
@@ -1684,6 +1697,8 @@ function synth(text){return new Promise(res=>{
 /* Hosted outside Claude: /.netlify/functions/tts gives Lulu a natural voice; the browser voice is the backup */
 let cloudVoiceOff=false;
 const audioEl=new Audio();audioEl.preload='auto';
+/* in the demos Mary's lines show as text only (no voice); this just gives viewers time to read them */
+function maryVoice(text){return wait(Math.min(4000,900+text.length*55))}
 const SILENT='data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 let audioUnlocked=false;
 document.addEventListener('pointerdown',()=>{if(audioUnlocked||window.claude)return;audioUnlocked=true;try{audioEl.src=SILENT;audioEl.play().catch(()=>{})}catch(e){}},true);
@@ -1692,7 +1707,7 @@ async function cloudSpeak(text,id){
   let r;
   try{r=await fetch('/.netlify/functions/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})})}
   catch(e){cloudVoiceOff=true;throw e}
-  if(!r.ok){cloudVoiceOff=true;const msg=await r.text().catch(()=>'');if(r.status===502){console.warn('Lulu voice:',msg);$('#hint').textContent='The natural voice is not working (check the voice API key in Netlify), so Lulu is using the browser voice.'}throw new Error('tts '+r.status)}
+  if(!r.ok){cloudVoiceOff=true;const msg=await r.text().catch(()=>'');if(r.status===502){console.warn('Lulu voice:',msg);$('#hint').textContent=/quota|credit/i.test(msg)?'The natural voice is out of credits for now, so Lulu is using the browser voice.':'The natural voice is not working (check the voice API key in Netlify), so Lulu is using the browser voice.'}throw new Error('tts '+r.status)}
   const blob=await r.blob();
   if(id!==sayId)return;
   const url=URL.createObjectURL(blob);let started=false;
@@ -1897,6 +1912,19 @@ function onCtx(t,raw){
     if(got===2)return say(`Two out of three, very good. The words were ${c.words.join(', ')}.`,'happy');
     return say(`That's alright. The words were ${c.words.join(', ')}. We'll play again another time.`)}
   if(c.type==='mood'){ctx=null;return moodReply(t)}
+  if(c.type==='askfirst'){const r=c.r;
+    if(NO.test(t)){ctx=null;notify(`${P()} would rather keep ${r.name.toLowerCase()} as it is`);log('setup',`${P()} said no to changing ${r.name.toLowerCase()}`);return say("That's fine. I'll leave it just the way it is.")}
+    if(YES.test(t)||/\b(help|good idea|please|would)\b/.test(t)){ctx={type:'askfirst-where',r};return say(`Good. Where do you usually keep ${r.thing}?`)}
+    return say('Would you like that reminder? You can say yes or no.')}
+  if(c.type==='askfirst-where'){const r=c.r;ctx=null;
+    const KEYS=[['window','By the kitchen window'],['chair','On the blue chair'],['kettle','Next to the kettle'],['hall','On the hall table'],['hook','On the hook by the front door'],['door','On the hook by the front door'],['nightstand','On the nightstand'],['fridge','On the middle shelf of the fridge'],['cupboard','In the cupboard by the fridge'],['pillow','On your pillow']];
+    const hit=KEYS.find(([k])=>t.includes(k)),fromWords=w=>{const m=String(w).match(/\b(by|on|in|next to|under|beside|behind)\b.*$/i);return m?cap(m[0].replace(/[.!?]+$/,'')):''};
+    const where=hit?hit[1]:fromWords(raw||'');if(!where){ctx={type:'askfirst-where',r};return say(`Where is ${r.thing} usually? For example, by the window.`)}
+    r.where=where;r.hint=hintOf(r);r.level=Math.max(r.level,1);r.okByMary=true;
+    log('setup',`${P()} agreed: ${r.name} now gives a hint (${where.toLowerCase()})`);notify(`${P()} said yes: Lulu will remind her ${r.thing.replace(/^your /,'her ')} ${/s$|and/.test(r.thing)?'are':'is'} ${where.toLowerCase()}`);renderApp();
+    return say(`Got it. ${hintOf(r)} I'll remind you when it's time to water the plants.`,'happy')}
+  if(c.type==='photo-chat'){if(NO.test(t)&&t.split(' ').length<4){ctx=null;return say("Okay. It's in your photos whenever you'd like to see it.")}
+    ctx={type:'msg-confirm',to:c.to,text:raw};return say(`That's lovely. Should I send that to ${c.to}?`,'happy')}
   if(c.type==='music-offer'){ctx=null;if(YES.test(t)){store.music++;log('engage',`Listened to ${store.profile.music}`);return say(`Here's some ${store.profile.music} for you. Enjoy, ${P()}.`,'happy')}if(NO.test(t))return say("Okay. I'm right here if you need me.")}
   if(c.type==='checkin'){const r=c.r;
     if(isMedR(r)&&REFUSE.test(t))return refuseMed(r,raw);
@@ -1914,7 +1942,7 @@ const INTENTS=[
   [/\bwhere('?s| is| are| did i (put|leave))\b/,t=>{const r=store.routines.find(r=>(KW[r.id]||[]).some(k=>t.includes(k)));if(!r)return null;store.whereAsks[r.id]=(store.whereAsks[r.id]||0)+1;log('voice',`Asked where ${r.thing.replace(/^your /,'her ')} ${/s$|and/.test(r.thing)?'are':'is'}`);
     if(r.where&&r.where!=='Not set')return say(hintOf(r),'happy');ctx={type:'call-offer',who:CG()};return say(`I'm not sure where ${r.thing} ${/s$|and/.test(r.thing)?'are':'is'}. Would you like me to ask ${CG()}?`)}],
   [/\b(help me|i fell|i'?ve fallen|fallen|emergency|can'?t breathe|chest pain|call 911|ambulance)\b/,()=>{store.alerts++;ctx=null;askCaregiver(`Help alert: ${P()} asked for urgent help`,'alert');S.mood='tired';cfg.hAmp=1;setTimeout(()=>{cfg.hAmp=0},4000);return say(`I'm letting ${CG()} and your care team know right now. Stay where you are. Someone is on the way.`,'tired')}],
-  [/\b(when (is|will|does) (sarah|my daughter)|is (sarah|my daughter) (coming|visiting)|(sarah|my daughter) (coming|visiting))\b/,()=>{store.repeats++;if(store.repeats===1||store.repeats%3===0)log('voice',`Asked when ${CG()} is visiting (${store.repeats} today)`);return say(`${CG()} is visiting ${store.profile.nextVisit}. She's looking forward to seeing you.`,'happy')}],
+  [/\b(when (is|will|does) (sarah|my daughter)|is (sarah|my daughter) (coming|visiting)|(sarah|my daughter) (coming|visiting))\b/,()=>{store.repeats++;if(store.repeats===1||store.repeats%3===0)log('voice',`Asked when ${CG()} is visiting (${store.repeats} today)`);return say(`${CG()} is coming over ${store.profile.nextVisit}. ${store.profile.visitNote||"She's looking forward to seeing you."}`,'happy')}],
   [/\b(talk to|speak (to|with)|call|ring|phone|see)\b.*\b(sarah|daughter|leo|grandson)\b/,t=>{const p=who(t)||CG();askCaregiver(`${P()} would like to talk to ${p}`,'call');return say(`I've let ${p} know you'd like to talk. ${p==='Leo'?'He':'She'}'ll call you soon.`,'happy')}],
   [/\bneed help\b|\bcan you help\b/,()=>{ctx={type:'call-offer',who:CG()};return say(`I'm here. Would you like me to ask ${CG()} to call you?`)}],
   [/\b(what time|the time|what day|today'?s date|what'?s the date|what is the date)\b/,t=>{const d=new Date();return say(/day|date/.test(t)?`Today is ${d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}.`:`It's ${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}.`)}],
@@ -1982,8 +2010,11 @@ $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textCon
 
 /* ---------- demos: Mary talks to Lulu (left) while Sarah uses the app (right) ---------- */
 let demoRun=0,demoOn=null;
+let appHidden=false;try{appHidden=localStorage.getItem('hl-app')==='hidden'}catch(e){}
 function setWide(on){document.body.classList.toggle('wide',on)}
-$('#sideTab').onclick=()=>setWide(false);
+function setAppHidden(on){appHidden=on;try{localStorage.setItem('hl-app',on?'hidden':'shown')}catch(e){}setWide(on)}
+$('#sideTab').onclick=()=>setAppHidden(false);$('#sideHide').onclick=()=>setAppHidden(true);
+if(appHidden)setWide(true);
 const CHEVD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 function syncDemoBtn(){const b=$('#demosBtn');if(!b)return;b.innerHTML=demoOn?'■ Stop demo':'Demos '+CHEVD;b.classList.toggle('stop',!!demoOn);b.setAttribute('aria-label',demoOn?'Stop demo':'Demos')}
 const PARTS_TOUR=()=>[
@@ -1996,6 +2027,37 @@ const PARTS_TOUR=()=>[
  [6,'Knit sleeve: a soft, washable cover, so Lulu feels like part of the home, not a gadget.','My sleeve is soft, and it comes off for washing.'],
  [8,`Weighted base: low and heavy, so Lulu stays put when ${P()} presses Help or bumps the counter.`,'My heavy base keeps me steady on the counter.']];
 const DEMOS={
+ pers:{n:'Personalize',steps:8,async run(d){
+   const r=store.routines.find(x=>x.id==='plants'),keep=JSON.stringify({level:r.level,where:r.where,hint:r.hint,o:r.o,okByMary:r.okByMary}),sug=store.sugPlants;
+   d.undo(()=>{Object.assign(r,JSON.parse(keep));r.today=null;store.sugPlants=sug});r.level=2;r.where='Not set';r.hint='';r.today=null;store.sugPlants=true;
+   await d.cap('Personalize: Sarah sets up watering the plants, 11 AM every morning.');await d.tab('routines');await d.show('[data-a=edit][data-id=plants]');await d.tap('[data-a=edit][data-id=plants]');await d.wait(600);
+   await d.cap('She starts Mary at Independent: just a reminder, and Mary takes it from there.');await d.show('[data-t=level]');await d.tap('[data-a=lv][data-i="0"]');await d.wait(600);
+   await d.cap("She adds a familiar detail: where the watering can is kept.");await d.show('[data-t=where]');await d.tap('[data-t=where] [data-a=pick]');await d.wait(600);await d.tap($('#sheet2 [data-a=sopt][data-i="1"]'));await d.wait(600);
+   await d.cap('She records the hint in her own voice, so it sounds like family.');await d.show('[data-a=pick][data-k=voice]');await d.tap('[data-a=pick][data-k=voice]');await d.wait(600);await d.tap($('#sheet2 [data-a=sopt][data-i="0"]'));await d.wait(300);ptoast('Recorded: "Mom, your watering can is by the kitchen window."');await d.wait(1600);
+   await d.tap('#appHead [data-a=save]');await d.wait(500);
+   await d.cap('At 11, Lulu gives Mary just the reminder.');await d.show('[data-a=try]');await d.tap('[data-a=try]');await d.talk();
+   await d.cap("Mary can't find the can, so Lulu shares Sarah's hint.");await d.mary("Where's my watering can?");
+   await d.cap('One hint was all she needed. Mary waters her plants herself.');await d.mary('Found it. All done.');
+   await d.cap('Just enough help, set up by the person who knows her best.');await d.tab('today');await d.show('[data-t=day]');await d.wait(2400)}},
+ conn:{n:'Connect',steps:6,async run(d){
+   const n0=store.lib.length;d.undo(()=>{store.lib.splice(0,store.lib.length-n0)});
+   await d.cap('Connect: Sarah shares a photo of the two of them gardening last spring.');await d.tab('family');await d.tap('[data-a=addphoto]');await d.wait(600);
+   await d.tap($('#sheet2 [data-a=pickph][data-k=roses]'));await d.type($('#phAbout'),'the yellow roses you two planted last spring');await d.type($('#phMsg'),"They're blooming again, Mom!");
+   await d.cap('Lulu brings it to Mary as a story, not a memory test.');await d.tap($('#sheet2 [data-a=sharelib]'));await d.talk();
+   await d.cap('Mary answers in her own words, and Lulu offers to pass them on.');await d.mary("Oh, they're beautiful. I love those roses.");await d.mary('Yes, send it.');await d.wait(600);
+   await d.cap("Mary's words land in Sarah's chat.");await d.tab('today');await d.show('#appBody [data-a=chat]');await d.tap('#appBody [data-a=chat]');await d.wait(2400);await d.tap('#appHead [data-a=unchat]');
+   await d.cap("Later, Mary asks about Sarah's visit. The shared calendar has the answer, every time.");await d.mary('When is Sarah coming over?');
+   await d.cap('Familiar faces, voices and plans, all in one place.');await d.tab('family');await d.show('.lib');await d.wait(2400)}},
+ und:{n:'Understand',steps:7,async run(d){
+   const r=store.routines.find(x=>x.id==='plants'),keep=JSON.stringify({level:r.level,where:r.where,hint:r.hint,okByMary:r.okByMary}),sug=store.sugPlants,wa=store.whereAsks.plants;
+   d.undo(()=>{Object.assign(r,JSON.parse(keep));store.sugPlants=sug;store.whereAsks.plants=wa});r.level=0;r.where='Not set';r.hint='';store.sugPlants=false;store.whereAsks.plants=3;delete r.okByMary;
+   await d.cap('Understand: Sarah checks which routines Mary needed more help with this week.');await d.tab('insights');await d.show('.itab');await d.wait(1800);
+   await d.cap('Lulu spotted a pattern: Mary asked where her watering can is 3 times.');await d.show('[data-t=sug]');await d.wait(1800);
+   await d.cap("Sarah doesn't change Mary's routine behind her back. She taps Ask Mary first.");await d.tap('[data-t=sug] [data-a=askfirst]');await d.talk();
+   await d.cap('Mary decides.');await d.mary('Yes, that would help.');
+   await d.cap('Mary tells Lulu where it is, in her own words.');await d.mary('By the kitchen window.');await d.wait(600);
+   await d.cap('Sarah gets the answer. The routine now starts with the hint.');await d.tab('routines');await d.show('[data-a=edit][data-id=plants]');await d.wait(1600);
+   await d.cap('Support changes with Mary, not around her.');await d.tab('today');await d.show('.feed2');await d.wait(2400)}},
  help:{n:'Asking for help',steps:9,async run(d){
    const r=store.routines.find(x=>x.id==='lunch');r.today=null;
    await d.cap("It's lunchtime. Sarah taps Start, and Lulu gives Mary a reminder with a hint.");
@@ -2030,7 +2092,7 @@ const DEMOS={
    await d.cap('Leo recorded a voice message. Sarah plays it on Lulu.');await d.show('[data-a=playvm][data-i="0"]');await d.tap('[data-a=playvm][data-i="0"]');await d.talk();
    await d.cap("Everything Lulu shares shows up in Sarah's activity feed.");await d.tab('today');await d.show('.feed2');await d.wait(2600)}},
  parts:{n:'Inside Lulu',steps:10,async run(d){
-   if(!K3)return;const stg=document.querySelector('.stage');d.undo(()=>{K3.apart(false);stg.classList.remove('parts');setWide(false)});stg.classList.add('parts');setWide(true);await d.wait(500);
+   if(!K3)return;const stg=document.querySelector('.stage');d.undo(()=>{K3.apart(false);stg.classList.remove('parts');setWide(appHidden)});stg.classList.add('parts');setWide(true);await d.wait(500);
    await d.cap('Lulu comes apart so you can see how she works. Each part does one simple job.');K3.apart(true);await d.wait(2000);
    for(const [i,c,line] of PARTS_TOUR()){K3.card(i);await d.cap(c);await d.lulu(line);await d.wait(500)}
    await d.cap('That is Lulu. Tap her anytime to take her apart, or tap a part to read more.');K3.apart(false);await d.wait(2400)}},
@@ -2056,7 +2118,7 @@ async function runDemo(key){
   const d={
     cap:async t=>{live();n++;$('#youB').hidden=true;$('#dcapK').textContent=`${D0.n} · ${n} of ${D0.steps}`;$('#dcapT').textContent=t;$('#dcapP').style.width=Math.min(100,n/D0.steps*100)+'%';await wait(900)},
     lulu:async t=>{live();say(t);await talk()},
-    mary:async t=>{live();lastRaw='';$('#youB small').textContent=P();await handle(t);live();await talk()},
+    mary:async t=>{live();lastRaw='';$('#youB small').textContent=P();showYou(t,false);setMode('listening');await maryVoice(t);live();await handle(t);live();await talk()},
     talk,wait,undo:f=>undo.push(f),
     show:async(t,off=90)=>{live();const e=el(t);if(!e||!sc.contains(e))return;await scrollTo(sc.scrollTop+(e.getBoundingClientRect().top-sc.getBoundingClientRect().top)/K()-off);live();await wait(250)},
     tap:async(t,act)=>{live();const e=el(t);if(!e)return;const s=scr.getBoundingClientRect(),b=e.getBoundingClientRect(),k=K();
