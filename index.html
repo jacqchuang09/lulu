@@ -846,7 +846,7 @@ body.k3 .stage.three-on .dcap{top:90px}
 @media(max-width:900px){body.k3 .wrap>header{padding:12px 16px}body.k3 .stage.three-on .dcap{top:84px}}
 .k3tip{display:none}
 body.k3 .stage.three-on .k3tip:not([hidden]){display:block;position:absolute;z-index:8;pointer-events:none;background:#1b1c1e;color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
-.booklink{display:inline-block;margin-top:4px;font-size:14px;font-weight:700;color:#c8392b;text-decoration:none;pointer-events:auto}
+.booklink{display:inline-block;margin:4px 14px 0 0;font-size:14px;font-weight:700;color:#c8392b;text-decoration:none;pointer-events:auto}
 .booklink:hover{text-decoration:underline}
 .sidehide{display:none}
 @media(min-width:901px){
@@ -858,13 +858,19 @@ body.k3 .stage.three-on .k3tip:not([hidden]){display:block;position:absolute;z-i
 .scr .dprog{display:flex;gap:4px;margin:2px 0 0}.scr .dprog i{flex:1;height:6px;border-radius:3px;background:var(--c)}.scr .dprog i.on{background:#56c3d6}.scr .dprog i.warn{background:#d1242f}
 .scr .dline{margin:0 0 2px;font-size:12.5px;color:var(--mut)}.scr .dline b{color:#c0392b;font-weight:600}
 .scr img.nbi{width:36px;height:36px;border-radius:9px;display:block;background:none}
+/* app-only: just the phone */
+body.apponly{background:transparent!important;overflow:hidden}
+body.apponly .wrap{display:block!important;height:100svh;padding:0}
+body.apponly .wrap>header,body.apponly .stage,body.apponly .sidehide,body.apponly .sidetab{display:none!important}
+body.apponly .side{height:100svh;padding:8px!important;background:none!important;display:grid!important;place-items:center}
+body.apponly .phone{height:calc(100svh - 16px)!important;max-height:860px}
 </style>
 </head>
 <body>
 
 <div class="wrap">
 <header>
-  <div><h1>Meet Lulu</h1><a class="booklink" href="booklet.html">Spec booklet ›</a></div>
+  <div><h1>Meet Lulu</h1><a class="booklink" href="booklet.html">Spec booklet ›</a><a class="booklink" href="store.html">Lulu Care app ›</a></div>
   <nav class="nav" aria-label="Views"><a href="#home" data-v="home"><span class="lg">Companion + caregiver app</span><span class="sm">Home</span></a><a href="#clinician" data-v="clinician"><span class="lg">Clinician portal</span><span class="sm">Clinician</span></a><a href="#face" data-v="face"><span class="lg">Face studio</span><span class="sm">Face</span></a><a href="#display" data-v="display"><span class="lg">Full screen</span><span class="sm">Screen</span></a><a href="app.html"><span class="lg">App designs ↗</span><span class="sm">App ↗</span></a></nav>
   <div class="status" id="status" data-m="idle" role="status"><i></i><span id="statusText">Tap the mic or press Space</span></div>
 </header>
@@ -2014,6 +2020,7 @@ $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textCon
 
 /* ---------- demos: Mary talks to Lulu (left) while Sarah uses the app (right) ---------- */
 let demoRun=0,demoOn=null;
+const APPONLY=/apponly/.test(location.search),toParent=m=>{try{if(window.parent!==window)window.parent.postMessage(m,'*')}catch(e){}};
 let appHidden=false;try{appHidden=localStorage.getItem('hl-app')==='hidden'}catch(e){}
 function setWide(on){document.body.classList.toggle('wide',on)}
 function setAppHidden(on){appHidden=on;try{localStorage.setItem('hl-app',on?'hidden':'shown')}catch(e){}setWide(on)}
@@ -2120,7 +2127,7 @@ async function runDemo(key){
   const scrollTo=top=>new Promise(res=>{top=Math.max(0,Math.min(top,sc.scrollHeight-sc.clientHeight));const a=sc.scrollTop,dd=top-a;if(Math.abs(dd)<4)return res();
     const dur=Math.min(1000,320+Math.abs(dd)*.6),t0=performance.now(),f=t=>{if(my!==demoRun)return res();const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;sc.scrollTop=a+dd*e;p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
   const d={
-    cap:async t=>{live();n++;$('#youB').hidden=true;$('#dcapK').textContent=`${D0.n} · ${n} of ${D0.steps}`;$('#dcapT').textContent=t;$('#dcapP').style.width=Math.min(100,n/D0.steps*100)+'%';await wait(900)},
+    cap:async t=>{live();n++;toParent({lulu:'cap',k:D0.n,n,of:D0.steps,t});$('#youB').hidden=true;$('#dcapK').textContent=`${D0.n} · ${n} of ${D0.steps}`;$('#dcapT').textContent=t;$('#dcapP').style.width=Math.min(100,n/D0.steps*100)+'%';await wait(900)},
     lulu:async t=>{live();say(t);await talk()},
     mary:async t=>{live();lastRaw='';$('#youB small').textContent=P();showYou(t,false);setMode('listening');await maryVoice(t);live();await handle(t);live();await talk()},
     talk,wait,undo:f=>undo.push(f),
@@ -2135,7 +2142,7 @@ async function runDemo(key){
   Object.assign(store.settings,{pause:'Off',pauseUntil:0,notif:true,marypause:true,privacy:false});
   editId=null;D=null;dDirty=false;isNew=false;sub=null;appTab='today';insView='independence';wkSel=6;renderApp();sc.scrollTop=0;
   demoOn=key;syncDemoBtn();$('#dcap').hidden=false;$('#youB').hidden=true;document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'});$('#demos').querySelectorAll('button').forEach(b=>{const me=b.dataset.demo===key;b.setAttribute('aria-pressed',me);b.textContent=me?'■ Stop demo':b.dataset.label;b.disabled=!me});
-  try{await D0.run(d);await wait(600);$('#dcapK').textContent=`${D0.n} · done`;$('#dcapT').textContent='Try it yourself: talk to Lulu, or tap around the app.';$('#dcapP').style.width='100%'}
+  try{await D0.run(d);toParent({lulu:'done',k:D0.n});await wait(600);$('#dcapK').textContent=`${D0.n} · done`;$('#dcapT').textContent='Try it yourself: talk to Lulu, or tap around the app.';$('#dcapP').style.width='100%'}
   catch(e){if(e!=='stopped')console.error(e)}
   finally{undo.forEach(f=>f());if(my===demoRun){demoOn=null;syncDemoBtn();$('#youB small').textContent=P();$('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false});tp.classList.remove('on');setTimeout(()=>{if(!demoOn&&my===demoRun)$('#dcap').hidden=true},5000)}}}
 function stopDemo(){demoRun++;demoOn=null;syncDemoBtn();stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');$('#dcap').hidden=true;$('#youB small').textContent=P();$('#dtap').classList.remove('on');
@@ -2325,7 +2332,7 @@ const helpMeshes=[help];root.traverse(o=>{if(o.material&&o.material.map===et)hel
 return {root,groups,moving,pivot,layout,nod,led,paintFace,focusPart,helpMeshes,info,descriptions,padPaint,setListen}}
 /* ---------- 3D kitchen: Lulu as a soft pebble on the counter ---------- */
 const K3=(()=>{
-  const host=$('#scene3d');if(!window.THREE||!host||/no3d/.test(location.search))return null;
+  const host=$('#scene3d');if(!window.THREE||!host||/no3d|apponly/.test(location.search))return null;
   host.parentNode.insertBefore($('#status'),host.nextSibling);
   const T=THREE;let R;
   try{R=new T.WebGLRenderer({antialias:true});if(!R.getContext())return null}catch(e){return null}
@@ -2510,7 +2517,13 @@ const K3=(()=>{
 if(!K3){const b=$('#demos [data-demo=parts]');if(b)b.remove()}
 
 setView(location.hash.slice(1)||'home');
-(()=>{let seen=false;try{seen=!!localStorage.getItem('hl-tour')}catch(e){}if(!seen&&!/notour/.test(location.search+location.hash)&&view==='home')setTimeout(startTour,900)})();
+/* app-only mode (?apponly): just the Lulu Care phone, for embedding in other pages. A parent page can steer it with postMessage. */
+if(APPONLY){document.body.classList.add('apponly');voiceOff=true;
+  const go=(k,ed)=>{stopDemo();closeSheet();sub=null;editId=null;D=null;dDirty=false;isNew=false;appTab=k||'today';renderApp();$('#appBody').scrollTop=0;
+    if(ed){const x=store.routines.find(q=>q.id===ed);if(x){editId=ed;D=JSON.parse(JSON.stringify({...x,today:null}));renderApp()}}};
+  const q=new URLSearchParams(location.search);if(q.get('tab'))go(q.get('tab'),q.get('edit'));
+  addEventListener('message',e=>{const m=e.data||{};if(m.lulu!=='do')return;if(m.tab)go(m.tab,m.edit);if(m.run&&DEMOS[m.run])runDemo(m.run);if(m.stop)stopDemo()})}
+(()=>{let seen=false;try{seen=!!localStorage.getItem('hl-tour')}catch(e){}if(!seen&&!APPONLY&&!/notour/.test(location.search+location.hash)&&view==='home')setTimeout(startTour,900)})();
 }
 </script>
 </body>
