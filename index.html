@@ -852,6 +852,8 @@ body.k3 .stage.three-on .k3tip:not([hidden]){display:block;position:absolute;z-i
   body.k3:not(.wide) .sidehide:hover{background:rgba(255,255,255,.42)}
   body.k3 .sidehide svg{width:18px;height:18px}
 }
+.scr .dprog{display:flex;gap:4px;margin:2px 0 0}.scr .dprog i{flex:1;height:6px;border-radius:3px;background:var(--c)}.scr .dprog i.on{background:#56c3d6}.scr .dprog i.warn{background:#d1242f}
+.scr .dline{margin:0 0 2px;font-size:12.5px;color:var(--mut)}.scr .dline b{color:#c0392b;font-weight:600}
 </style>
 </head>
 <body>
@@ -1210,10 +1212,8 @@ function vToday(){
     store.notes.forEach((n,i)=>{if(!n.done)h+=`<div class="card note-card">${chdr('steth','Care team','#0e6774','')}<h3>Note from ${esc(n.from)}</h3><p>${esc(n.text)}</p><div class="btnrow"><button class="sec" data-a="note-ok" data-i="${i}">Got it</button></div></div>`});
     open.forEach(q=>{const [ic,l,c]=REQ[q.kind]||REQ.help;h+=`<div class="card req">${chdr(ic,l,c,esc(q.t))}<div class="rq"><img src="assets/avatars/mary.jpg" alt=""><b>${esc(q.text)}</b></div><div class="btnrow">${q.kind==='message'?`<button class="pri" data-a="chat" data-id="${q.id}">Open chat</button><button class="sec" data-a="handled" data-id="${q.id}">Mark handled</button>`:`<button class="pri" data-a="call" data-id="${q.id}">Call ${esc(P())}</button><button class="sec" data-a="chat" data-id="${q.id}">Message</button>`}</div></div>`})}
   h+=`<div class="sech"><h3>Today</h3></div>
-  <div class="trio"><div><b>${talks}</b><span>Conversations</span></div><div><b>${done}<small>/${rs.length}</small></b><span>Routines done</span></div><div><b>${store.requests.length}</b><span>Asked for you</span></div></div>
-  <div class="card" data-t="day">${chdr('list',`${esc(P())}'s day`,'var(--l0)',`${done} of ${rs.length}`)}<div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow3" data-a="edit" data-id="${r.id}">${stIcon(r)}<div><b>${esc(r.name)}</b><span class="sub"><span>${esc(t12(r.time))}</span><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></span></div>${r.today&&r.today.done?'':r.today&&!r.today.help?`<button class="mini-btn ask" data-a="checkin" data-id="${r.id}">Ask ${esc(P())}</button>`:`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>`;
+  <div class="card" data-t="day">${chdr('list',`${esc(P())}'s day`,'var(--l0)',`${done} of ${rs.length}`)}<div class="dprog" aria-label="${done} of ${rs.length} routines done">${rs.map(r=>{const T=r.today;return `<i class="${T&&T.done?'ok':T&&(T.refused||T.help)?'warn':T?'on':''}" style="--c:${T&&T.done?LV[T.max].c:'#e3e3e8'}"></i>`}).join('')}</div><p class="dline">${talks} conversation${talks===1?'':'s'} with Lulu · ${store.requests.filter(q=>!q.done).length?`<b>${store.requests.filter(q=>!q.done).length} waiting for you</b>`:'no requests waiting'}</p><div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow3" data-a="edit" data-id="${r.id}">${stIcon(r)}<div><b>${esc(r.name)}</b><span class="sub"><span>${esc(t12(r.time))}</span><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></span></div>${r.today&&r.today.done?'':r.today&&!r.today.help?`<button class="mini-btn ask" data-a="checkin" data-id="${r.id}">Ask ${esc(P())}</button>`:`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>`;
   const pl=store.routines.find(r=>r.id==='plants');
-  h+=sugPlantsCard();
   const last=store.chat.filter(m=>!m.day).slice(-2);
   h+=`<div class="card">${chdr('chat','Messages','var(--l1)','Open')}<div class="mprev" data-a="chat">${last.map(m=>`<div class="bub${m.me?' mine':''}">${esc(m.t)}</div>`).join('')}</div><form class="compose" id="msgForm"><input id="msgIn" aria-label="Message for ${esc(P())}" placeholder="Message ${esc(P())}" autocomplete="off"><button class="pri">Send</button></form></div>
   <div class="card">${chdr('pulse','Activity','var(--l3)','Show all')}<ul class="feed2">${store.feed.slice(0,10).map(f=>`<li class="k-${f.k}${f.s?' s':''}"><time>${esc(f.t)}</time><i></i><span>${esc(f.x)}</span></li>`).join('')}</ul></div>`;
