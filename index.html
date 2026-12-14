@@ -1749,10 +1749,10 @@ async function maryVoice(text){
 const SILENT='data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 let audioUnlocked=false;
 document.addEventListener('pointerdown',()=>{if(audioUnlocked||window.claude)return;audioUnlocked=true;try{audioEl.src=SILENT;audioEl.play().catch(()=>{})}catch(e){}},true);
-async function cloudSpeak(text,id){
+async function cloudSpeak(text,id,who){
   S.speaking=false;
   let r;
-  try{r=await fetch('/.netlify/functions/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})})}
+  try{r=await fetch('/.netlify/functions/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(who?{text,voice:who}:{text})})}
   catch(e){cloudVoiceOff=true;throw e}
   if(!r.ok){cloudVoiceOff=true;const msg=await r.text().catch(()=>'');if(r.status===502){console.warn('Lulu voice:',msg);$('#hint').textContent=/quota|credit/i.test(msg)?'The natural voice is out of credits for now, so Lulu is using the browser voice.':'The natural voice is not working (check the voice API key in Netlify), so Lulu is using the browser voice.'}throw new Error('tts '+r.status)}
   const blob=await r.blob();
@@ -1787,7 +1787,7 @@ function browserListen(auto){
 }
 let sayId=0;
 let voiceOff=false;try{voiceOff=localStorage.getItem('hl-voice')==='off'}catch(e){}
-async function say(text,mood,anim){
+async function say(text,mood,anim,who){
   const id=++sayId;
   $('#samT').textContent=text;turns.push({role:'assistant',content:text});
   if(mood)setMood(mood,true);if(anim==='laugh')laugh();if(anim==='confused')confused();
@@ -1795,7 +1795,7 @@ async function say(text,mood,anim){
   try{
     if(voiceOff)await wait(Math.min(6000,900+text.length*45));
     else if(tts&&!ttsOff)await tts.speak(text,{voice:'rounded',rate:store.settings.rate});
-    else if(!tts&&!cloudVoiceOff){try{await cloudSpeak(text,id)}catch(e){if(id===sayId&&'speechSynthesis' in window){S.speaking=true;await synth(text)}}}
+    else if(!tts&&!cloudVoiceOff){try{await cloudSpeak(text,id,who)}catch(e){if(id===sayId&&'speechSynthesis' in window){S.speaking=true;await synth(text)}}}
     else if(!tts&&'speechSynthesis' in window)await synth(text);
     else await wait(Math.min(6000,900+text.length*45));
   }catch(e){
@@ -2179,7 +2179,7 @@ async function runDemo(key){
     lulu:async t=>{live();say(t);await talk()},
     mary:async t=>{live();lastRaw='';$('#youB small').textContent=P();showYou(t,false);setMode('listening');await maryVoice(t);live();await handle(t);live();await talk()},
     line:async t=>{live();lastRaw='';$('#youB small').textContent=P();showYou(t,false);setMode('listening');await maryVoice(t);live();setMode('idle');await wait(500)},
-    rec:async t=>{live();const lb=$('#samB small');lb.textContent=`${CG()}'s recording`;say(t);await talk();lb.textContent='Lulu'},
+    rec:async t=>{live();const lb=$('#samB small');lb.textContent=`${CG()}'s recording`;say(t,null,null,'sarah');await talk();lb.textContent='Lulu'},
     scrollBy:async dy=>{live();d.unnote();await scrollTo(sc.scrollTop+dy);await wait(200)},
     note:async(t,txt,ms=0)=>{live();const e=el(t);if(!e)return;const n=$('#dnote'),s=scr.getBoundingClientRect(),b=e.getBoundingClientRect(),k=K(),W=scr.offsetWidth,H=scr.offsetHeight,P=5;
       let x=(b.left-s.left)/k-P,y=(b.top-s.top)/k-P,w=b.width/k+2*P,h=b.height/k+2*P;x=Math.max(4,x);w=Math.min(w,W-8-x);y=Math.max(4,y);h=Math.min(h,H-8-y);

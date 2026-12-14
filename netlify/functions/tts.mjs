@@ -22,7 +22,7 @@ const AUDITION = new Set([
 function voiceFor(who) {
   if (who.startsWith("id:") && AUDITION.has(who.slice(3))) return who.slice(3);
   if (who === "mary") return process.env.ELEVENLABS_MARY_VOICE_ID || "0rEo3eAjssGDUCXHYENf"; // Grandma Rachel
-  if (who === "sarah") return process.env.ELEVENLABS_SARAH_VOICE_ID || "RILOU7YmBhvwJGDGjNmP"; // Jane
+  if (who === "sarah") return process.env.ELEVENLABS_SARAH_VOICE_ID || "FGY2WhTYpPnrIDTdsKH5"; // Laura
   return process.env.ELEVENLABS_VOICE_ID || "XrExE9yKIg1WjnnlVkGX";
 }
 
