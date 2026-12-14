@@ -1,4 +1,4 @@
-// Turns Lulu's replies (and Mary's lines in the demos, voice: "mary") into natural speech.
+// Turns Lulu's replies into natural speech (voice: "mary" is still supported but the demos no longer use it).
 // ElevenLabs first (ELEVENLABS_API_KEY), then OpenAI (OPENAI_API_KEY) if ElevenLabs fails or runs out of credits.
 // Every clip is saved in Netlify Blobs, so a line that was spoken once (like the scripted demo lines) never costs credits again.
 import { createHash } from "node:crypto";
