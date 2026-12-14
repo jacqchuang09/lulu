@@ -852,6 +852,7 @@ body.k3 .stage.three-on .k3tip:not([hidden]){display:block;position:absolute;z-i
   body.k3:not(.wide) .sidehide:hover{background:rgba(255,255,255,.42)}
   body.k3 .sidehide svg{width:18px;height:18px}
 }
+.scr .trio.in{margin:2px 0 4px;gap:6px}.scr .trio.in div{padding:9px 10px}.scr .trio.in b{font-size:24px}.scr .trio.in span{display:block;font-size:11.5px;line-height:1.25;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1210,8 +1211,7 @@ function vToday(){
     store.notes.forEach((n,i)=>{if(!n.done)h+=`<div class="card note-card">${chdr('steth','Care team','#0e6774','')}<h3>Note from ${esc(n.from)}</h3><p>${esc(n.text)}</p><div class="btnrow"><button class="sec" data-a="note-ok" data-i="${i}">Got it</button></div></div>`});
     open.forEach(q=>{const [ic,l,c]=REQ[q.kind]||REQ.help;h+=`<div class="card req">${chdr(ic,l,c,esc(q.t))}<div class="rq"><img src="assets/avatars/mary.jpg" alt=""><b>${esc(q.text)}</b></div><div class="btnrow">${q.kind==='message'?`<button class="pri" data-a="chat" data-id="${q.id}">Open chat</button><button class="sec" data-a="handled" data-id="${q.id}">Mark handled</button>`:`<button class="pri" data-a="call" data-id="${q.id}">Call ${esc(P())}</button><button class="sec" data-a="chat" data-id="${q.id}">Message</button>`}</div></div>`})}
   h+=`<div class="sech"><h3>Today</h3></div>
-  <div class="trio"><div><b>${talks}</b><span>Conversations</span></div><div><b>${done}<small>/${rs.length}</small></b><span>Routines done</span></div><div><b>${store.requests.length}</b><span>Asked for you</span></div></div>
-  <div class="card" data-t="day">${chdr('list',`${esc(P())}'s day`,'var(--l0)',`${done} of ${rs.length}`)}<div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow3" data-a="edit" data-id="${r.id}">${stIcon(r)}<div><b>${esc(r.name)}</b><span class="sub"><span>${esc(t12(r.time))}</span><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></span></div>${r.today&&r.today.done?'':r.today&&!r.today.help?`<button class="mini-btn ask" data-a="checkin" data-id="${r.id}">Ask ${esc(P())}</button>`:`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>`;
+  <div class="card" data-t="day">${chdr('list',`${esc(P())}'s day`,'var(--l0)',`${done} of ${rs.length}`)}<div class="trio in"><div><b>${talks}</b><span>Conversations</span></div><div><b>${done}<small>/${rs.length}</small></b><span>Routines done</span></div><div><b>${store.requests.length}</b><span>Asked for you</span></div></div><div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow3" data-a="edit" data-id="${r.id}">${stIcon(r)}<div><b>${esc(r.name)}</b><span class="sub"><span>${esc(t12(r.time))}</span><span class="chip"><i style="background:${s.c}"></i>${esc(s.txt)}</span></span></div>${r.today&&r.today.done?'':r.today&&!r.today.help?`<button class="mini-btn ask" data-a="checkin" data-id="${r.id}">Ask ${esc(P())}</button>`:`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>`;
   const pl=store.routines.find(r=>r.id==='plants');
   h+=sugPlantsCard();
   const last=store.chat.filter(m=>!m.day).slice(-2);
