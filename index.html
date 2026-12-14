@@ -640,6 +640,11 @@ main:not(.face) .side{width:432px;padding:20px;border-radius:28px;background:rad
 .demos button:disabled{opacity:.45;cursor:default}
 .scr .dtap{position:absolute;z-index:40;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(120,120,128,.45);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 14px rgba(0,0,0,.2);pointer-events:none;transform:scale(.4);opacity:0;transition:transform .22s,opacity .22s,left .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1)}
 .scr .dtap.on{transform:scale(1);opacity:1}
+.scr .dnote{position:absolute;z-index:39;pointer-events:none;border:3px solid #a23fe0;border-radius:16px;box-shadow:0 0 0 5px rgba(162,63,224,.16);opacity:0;transition:opacity .25s}
+.scr .dnote.on{opacity:1}
+.scr .dnote span{position:absolute;left:-3px;top:calc(100% + 6px);width:max-content;max-width:300px;background:#a23fe0;color:#fff;font-size:12.5px;font-weight:700;line-height:1.3;padding:5px 10px;border-radius:9px;box-shadow:0 6px 16px -6px rgba(80,20,120,.5)}
+.scr .dnote.up span{top:auto;bottom:calc(100% + 6px)}
+.scr .dnote.rt span{left:auto;right:-3px}
 /* iPhone frame like Lulu Care: silver bezel, Dynamic Island, home bar */
 .phone{border-radius:58px;padding:11px;box-shadow:inset 0 0 0 1.5px #3a3b3f,0 50px 80px -40px rgba(40,0,50,.55),0 10px 30px rgba(40,0,50,.18)}
 .phone .scr{border-radius:48px}
@@ -952,7 +957,7 @@ body.native .nbanner{top:calc(env(safe-area-inset-top) + 8px)!important}
       <div class="ah" id="appHead"></div>
       <div class="ab" id="appBody"></div>
       <nav class="tabbar" id="tabbar" aria-label="App sections"></nav>
-      <div class="scrim2" id="scrim2"></div><div class="sheet2" id="sheet2"></div><div class="toast2" id="toast2"></div><div class="dtap" id="dtap"></div><div class="tour" id="tourEl"><div class="hole none"></div><div class="tc"></div><div class="tap2"></div></div>
+      <div class="scrim2" id="scrim2"></div><div class="sheet2" id="sheet2"></div><div class="toast2" id="toast2"></div><div class="dtap" id="dtap"></div><div class="dnote" id="dnote"><span></span></div><div class="tour" id="tourEl"><div class="hole none"></div><div class="tc"></div><div class="tap2"></div></div>
       <button class="nbanner" id="nBanner" data-a="nbopen" hidden><img class="nbi" src="assets/icon/icon-96.png" alt=""><span><b>Lulu Care <small>now</small></b><span class="nbt"></span></span></button>
       <div class="callov" id="callOv" hidden><img src="assets/avatars/mary.jpg" alt=""><b>Mary</b><span class="cst">Calling…</span><div class="cbtns"><button data-a="mute" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><small>Mute</small></button><button data-a="spk" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><small>Speaker</small></button><button class="end" data-a="endcall"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4.4-2 1.4a11 11 0 0 0 6.3 6.3l1.4-2 4.4 1.6-.4 2.6a2 2 0 0 1-2.1 1.6C10.6 18.6 5.4 13.4 5 6.1a2 2 0 0 1 1.6-2.6z" fill="currentColor"/></svg><small>End</small></button></div></div>
     </div>
@@ -2075,33 +2080,43 @@ const DEMOS={
  pers:{n:'Personalize',steps:3,async run(d){
    const r=store.routines.find(x=>x.id==='plants'),keep=JSON.stringify({level:r.level,where:r.where,hint:r.hint,o:r.o,okByMary:r.okByMary,reminder:r.reminder}),sug=store.sugPlants;
    d.undo(()=>{Object.assign(r,JSON.parse(keep));r.today=null;store.sugPlants=sug;ctx=null});r.level=2;r.where='Not set';r.hint='';r.today=null;store.sugPlants=true;
-   await d.cap('Sarah can customize everyday routines…');await d.tab('routines');await d.show('[data-a=edit][data-id=plants]');await d.tap('[data-a=edit][data-id=plants]');await d.wait(350);
-   await d.cap('…adjust levels of assistance…');await d.show('[data-t=level]');await d.tap('[data-a=lv][data-i="0"]');await d.wait(250);
-   await d.cap('…and record familiar hints in her own voice.');await d.show('[data-t=where]');await d.tap('[data-t=where] [data-a=pick]');await d.wait(350);await d.tap($('#sheet2 [data-a=sopt][data-i="1"]'));await d.wait(200);
-   await d.show('[data-a=pick][data-k=voice]');await d.tap('[data-a=pick][data-k=voice]');await d.wait(350);await d.tap($('#sheet2 [data-a=sopt][data-i="0"]'));await d.wait(200);ptoast('Recorded: "Mom, it’s by the kitchen window."');await d.wait(800);
+   await d.cap('Sarah can customize everyday routines…');await d.tab('routines');await d.show('[data-a=edit][data-id=plants]');await d.note('[data-a=edit][data-id=plants]','Water the plants · 11 AM daily',1100);await d.tap('[data-a=edit][data-id=plants]');await d.wait(300);
+   await d.cap('…adjust levels of assistance…');await d.show('[data-t=level]');await d.tap('[data-a=lv][data-i="0"]');await d.note('[data-t=level]','Independent: just a reminder to start',1300);
+   await d.cap('…and record familiar hints in her own voice.');await d.show('[data-t=where]');await d.tap('[data-t=where] [data-a=pick]');await d.wait(350);await d.tap($('#sheet2 [data-a=sopt][data-i="1"]'));await d.note('[data-t=where]','Where the can is kept',1000);
+   await d.show('[data-a=pick][data-k=voice]');await d.tap('[data-a=pick][data-k=voice]');await d.wait(350);await d.tap($('#sheet2 [data-a=sopt][data-i="0"]'));ptoast('Recorded: "Mom, it’s by the kitchen window."');await d.note('[data-a=pick][data-k=voice]','Sarah’s own voice as the hint',1300);
    await d.tap('#appHead [data-a=save]');await d.wait(200);
-   await d.tab('today');await d.show('[data-id=plants]');r.today={max:r.level,done:false,t:clock(),at:Date.now()};ctx={type:'routine',r,level:r.level,step:0};log('routine',`${r.name}: started on schedule · ${LV[r.level].n}`);renderApp();
+   await d.tab('today');await d.show('.rrow3[data-id=plants]');r.today={max:r.level,done:false,t:clock(),at:Date.now()};ctx={type:'routine',r,level:r.level,step:0};log('routine',`${r.name}: started on schedule · ${LV[r.level].n}`);renderApp();
+   await d.note('.rrow3[data-id=plants]','11 AM: Lulu starts the routine');
    await d.lulu(`${P()}, it’s time to water your plants.`);
    await d.line('Where’s the… thing I use for my flowers?');
    await d.lulu('Your watering can?');
    await d.line('Yes.');
    r.today.max=1;await d.rec('Mom, it’s by the kitchen window.');
-   await d.line('Oh, there it is!');r.today.done=true;r.today.t=clock();ctx=null;log('routine',`${r.name}: done · ${LV[1].n}`);renderApp();await d.show('[data-id=plants]');await d.wait(1200)}},
+   await d.line('Oh, there it is!');r.today.done=true;r.today.t=clock();ctx=null;log('routine',`${r.name}: done · ${LV[1].n}`);renderApp();await d.show('.rrow3[data-id=plants]');await d.note('.rrow3[data-id=plants]','Done with one hint',1600)}},
  conn:{n:'Connect',steps:1,async run(d){
-   const n0={chat:store.chat.length,req:store.requests.length,words:store.words.length};
-   d.undo(()=>{store.chat.splice(n0.chat);store.requests.splice(0,store.requests.length-n0.req);store.words.splice(0,store.words.length-n0.words)});
-   await d.cap('Families can build a personalized memory library around important people, places and experiences.');await d.tab('family');await d.show('.lib');await d.wait(900);await d.scrollBy(420);await d.wait(900);await d.show('.lib');
+   const n0={chat:store.chat.length,req:store.requests.length,words:store.words.length,lib:store.lib.length};
+   d.undo(()=>{store.chat.splice(n0.chat);store.requests.splice(0,store.requests.length-n0.req);store.words.splice(0,store.words.length-n0.words);store.lib.splice(0,store.lib.length-n0.lib)});
+   await d.cap('Families can build a personalized memory library around important people, places and experiences.');await d.tab('family');
+   await d.show('.lib');await d.note('.lib','Photos with the story behind them',1300);
+   await d.tap('[data-a=addphoto]');await d.wait(450);await d.tap($('#sheet2 [data-a=pickph][data-k=roses]'));
+   await d.type($('#phAbout'),'the roses you planted together');await d.type($('#phMsg'),'They’re blooming again, Mom!');
+   await d.tap($('#sheet2 [data-a=sharelib]'),()=>{const it=['roses','The roses you planted together','sarah',CG(),'the roses you planted together','They’re blooming again, Mom!'];store.lib.unshift(it);closeSheet();log('engage',`${CG()} shared a photo: roses`);ptoast(`Lulu will tell ${P()}`);renderApp()});
+   await d.show('.lib');await d.note('.lib .mem','Shared with Mary through Lulu');
    await d.lulu(`${CG()} sent you a picture of the roses you planted together.`);
    const said='They’re beautiful! Tell her I love them.';await d.line(said);
    store.words.unshift([`Message to ${CG()}`,said,clock()]);store.chat.push({td:1,t:said,meta:`${P()}, by voice · ${clock()}`});store.requests.unshift({id:String(Date.now()),t:clock(),text:`${P()} replied: "${said}"`,kind:'message',done:false});notify(`${P()} replied: "${said}"`);log('message',`${P()} replied to ${CG()}`);renderApp();
-   await d.tab('today');await d.show('#appBody [data-a=chat]');await d.tap('#appBody [data-a=chat]');await d.wait(1800);await d.tap('#appHead [data-a=unchat]')}},
+   await d.tab('today');await d.show('#appBody [data-a=chat]');await d.tap('#appBody [data-a=chat]');await d.wait(500);
+   const last=[...document.querySelectorAll('#appBody .msgs .bub:not(.mine)')].pop();if(last)await d.note(last,'Mary’s reply, by voice',1500);else await d.wait(1500);
+   await d.tap('#appHead [data-a=unchat]')}},
  und:{n:'Understand',steps:3,async run(d){
    const r=store.routines.find(x=>x.id==='plants'),keep=JSON.stringify({level:r.level,where:r.where,hint:r.hint,okByMary:r.okByMary}),sug=store.sugPlants,wa=store.whereAsks.plants;
    d.undo(()=>{Object.assign(r,JSON.parse(keep));store.sugPlants=sug;store.whereAsks.plants=wa;ctx=null});r.level=0;r.where='By the kitchen window';r.hint='';store.sugPlants=false;store.whereAsks.plants=3;delete r.okByMary;
-   await d.cap('With Mary’s permission, Lulu identifies patterns in the support she requests…');await d.tab('insights');await d.show('.itab');await d.wait(1200);await d.show('[data-t=sug]');await d.wait(1200);
+   await d.cap('With Mary’s permission, Lulu identifies patterns in the support she requests…');await d.tab('insights');
+   await d.show('.ichips');await d.note('.ichips','This week at a glance',1200);
+   await d.show('[data-t=sug]');await d.note('[data-t=sug]','Pattern: asked 3 times this week',1400);
    await d.cap('…and suggests adjustments as her needs evolve.');await d.tap('[data-t=sug] [data-a=askfirst]');await d.talk();
    await d.line('Yes, please.');ctx=null;approveAsk(r);
-   await d.cap('Mary remains in control.');await d.tab('routines');await d.show('[data-a=edit][data-id=plants]');await d.wait(2600)}},
+   await d.cap('Mary remains in control.');await d.tab('routines');await d.show('[data-a=edit][data-id=plants]');await d.note('[data-a=edit][data-id=plants]','Now Supported, with the location reminder',2400)}},
  help:{n:'Asking for help',steps:9,async run(d){
    const r=store.routines.find(x=>x.id==='lunch');r.today=null;
    await d.cap("It's lunchtime. Sarah taps Start, and Lulu gives Mary a reminder with a hint.");
@@ -2165,10 +2180,14 @@ async function runDemo(key){
     mary:async t=>{live();lastRaw='';$('#youB small').textContent=P();showYou(t,false);setMode('listening');await maryVoice(t);live();await handle(t);live();await talk()},
     line:async t=>{live();lastRaw='';$('#youB small').textContent=P();showYou(t,false);setMode('listening');await maryVoice(t);live();setMode('idle');await wait(500)},
     rec:async t=>{live();const lb=$('#samB small');lb.textContent=`${CG()}'s recording`;say(t);await talk();lb.textContent='Lulu'},
-    scrollBy:async dy=>{live();await scrollTo(sc.scrollTop+dy);await wait(200)},
+    scrollBy:async dy=>{live();d.unnote();await scrollTo(sc.scrollTop+dy);await wait(200)},
+    note:async(t,txt,ms=0)=>{live();const e=el(t);if(!e)return;const n=$('#dnote'),s=scr.getBoundingClientRect(),b=e.getBoundingClientRect(),k=K(),W=scr.offsetWidth,H=scr.offsetHeight,P=5;
+      let x=(b.left-s.left)/k-P,y=(b.top-s.top)/k-P,w=b.width/k+2*P,h=b.height/k+2*P;x=Math.max(4,x);w=Math.min(w,W-8-x);y=Math.max(4,y);h=Math.min(h,H-8-y);
+      Object.assign(n.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});n.querySelector('span').textContent=txt;n.classList.toggle('up',y+h>H*.62);n.classList.toggle('rt',x>W*.45);n.classList.add('on');if(ms)await wait(ms)},
+    unnote:()=>$('#dnote').classList.remove('on'),
     talk,wait,undo:f=>undo.push(f),
-    show:async(t,off=90)=>{live();const e=el(t);if(!e||!sc.contains(e))return;await scrollTo(sc.scrollTop+(e.getBoundingClientRect().top-sc.getBoundingClientRect().top)/K()-off);live();await wait(250)},
-    tap:async(t,act)=>{live();const e=el(t);if(!e)return;const s=scr.getBoundingClientRect(),b=e.getBoundingClientRect(),k=K();
+    show:async(t,off=90)=>{live();d.unnote();const e=el(t);if(!e||!sc.contains(e))return;await scrollTo(sc.scrollTop+(e.getBoundingClientRect().top-sc.getBoundingClientRect().top)/K()-off);live();await wait(250)},
+    tap:async(t,act)=>{live();d.unnote();const e=el(t);if(!e)return;const s=scr.getBoundingClientRect(),b=e.getBoundingClientRect(),k=K();
       tp.style.left=(b.left+b.width/2-s.left)/k+'px';tp.style.top=(b.top+b.height/2-s.top)/k+'px';await wait(260);tp.classList.add('on');await wait(320);tp.classList.remove('on');live();act?act():e.click();await wait(260)},
     tab:async k=>{if(appTab===k&&!sub&&!editId)return;await d.tap(`#tabbar [data-tab=${k}]`);sc.scrollTop=0;await wait(300)},
     type:async(t,txt)=>{const e=el(t);if(!e)return;await d.tap(e,()=>{});for(const c of txt){live();e.value+=c;await w(40)}await wait(300)}
@@ -2180,8 +2199,8 @@ async function runDemo(key){
   demoOn=key;syncDemoBtn();$('#dcap').hidden=false;$('#youB').hidden=true;document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'});$('#demos').querySelectorAll('button').forEach(b=>{const me=b.dataset.demo===key;b.setAttribute('aria-pressed',me);b.textContent=me?'■ Stop demo':b.dataset.label;b.disabled=!me});
   try{await D0.run(d);toParent({lulu:'done',k:D0.n});await wait(600);$('#dcapK').textContent=`${D0.n} · done`;$('#dcapT').textContent='Try it yourself: talk to Lulu, or tap around the app.';$('#dcapP').style.width='100%'}
   catch(e){if(e!=='stopped')console.error(e)}
-  finally{undo.forEach(f=>f());if(my===demoRun){demoOn=null;syncDemoBtn();$('#youB small').textContent=P();$('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false});tp.classList.remove('on');setTimeout(()=>{if(!demoOn&&my===demoRun)$('#dcap').hidden=true},5000)}}}
-function stopDemo(){demoRun++;demoOn=null;syncDemoBtn();stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');$('#dcap').hidden=true;$('#youB small').textContent=P();$('#dtap').classList.remove('on');
+  finally{undo.forEach(f=>f());if(my===demoRun){demoOn=null;syncDemoBtn();$('#youB small').textContent=P();$('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false});tp.classList.remove('on');$('#dnote').classList.remove('on');setTimeout(()=>{if(!demoOn&&my===demoRun)$('#dcap').hidden=true},5000)}}}
+function stopDemo(){demoRun++;demoOn=null;syncDemoBtn();stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');$('#dcap').hidden=true;$('#youB small').textContent=P();$('#dtap').classList.remove('on');$('#dnote').classList.remove('on');
   $('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false})}
 $('#demos').querySelectorAll('button').forEach(b=>b.dataset.label=b.textContent);
 $('#demos').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(demoOn)return stopDemo();runDemo(b.dataset.demo)};
