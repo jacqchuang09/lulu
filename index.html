@@ -1138,7 +1138,7 @@ const store={
   routines:[
     mkR('morning','Morning routine','08:00','',1,"Good morning, Mary. It's time to start your morning routine.",'Your clothes for today are laid out on the blue chair.',['Open the bedroom curtains','Wash your face at the bathroom sink','Put on the clothes on the blue chair','Come to the kitchen for breakfast'],{max:1,done:true,t:'8:14 AM',s:1}),
     mkR('meds-am','Morning medication','09:00','',0,"It's time for your morning pills.","They're in the blue pill organizer next to the kettle.",['Find the blue pill organizer next to the kettle',"Open today's slot",'Take the pills with a full glass of water','Close the organizer'],{max:0,done:true,t:'9:03 AM',s:1}),
-    mkR('plants','Water the plants','11:00','',0,"It's time to water your plants.",'Your watering can is usually by the window.',['Find your watering can by the window','Fill it halfway at the kitchen sink','Water the plants on the windowsill','Put the can back by the window']),
+    mkR('plants','Water the plants','11:00','',0,"It's time to water your plants.",'Your watering can is by the kitchen window.',['Find your watering can by the window','Fill it halfway at the kitchen sink','Water the plants on the windowsill','Put the can back by the window']),
     mkR('lunch','Lunch','12:30','',1,"It's almost lunchtime.",'Sarah left a sandwich for you on the middle shelf of the fridge.',['Open the fridge','Take the sandwich from the middle shelf','Sit at the kitchen table to eat','Put your plate in the sink when you finish']),
     mkR('meds-pm','Afternoon medication','14:00','',0,"It's time for your afternoon pills.","They're in the blue organizer, in the afternoon row.",['Find the blue pill organizer','Open the afternoon slot','Take the pills with water']),
     mkR('appt','Get ready for Dr. Reyes','13:00','Thu',2,'Your appointment with Dr. Reyes is this afternoon. It is time to get ready.','Your coat and the appointment card are on the hook by the front door.',['Put on your shoes by the front door','Take your coat from the hook','Put the appointment card in your purse','Sit in the blue chair. Sarah will pick you up at 1:30']),
@@ -1283,14 +1283,15 @@ store.whereAsks={plants:2};
 store.lib=[['beach','Santa Cruz, summer 1998','sarah','Sarah','Santa Cruz in 1998','Remember the boardwalk, Mom?'],['grad',"Leo's graduation",'leo','Leo','his graduation','Thanks for always cheering me on, Grandma.'],['cat','Biscuit on the blue chair','sarah','Sarah','Biscuit on the blue chair','He still naps there every afternoon.'],['roses',"Mary's yellow roses",'leo','Leo','your yellow roses','They are blooming again!']];
 store.vm=[['leo','Leo','Grandma, I made the dean\'s list!','0:24'],['sarah','Sarah','See you Sunday, Mom.','0:11'],['kim','Grace','Coffee on Tuesday, Mary?','0:08']];
 const photo=k=>k==='window'?WIN:`<img src="assets/photos/${k}.jpg" alt="">`;
-function sugPlantsCard(){const pl=store.routines.find(r=>r.id==='plants');if(store.sugPlants||!pl||pl.where!=='Not set')return '';
-  return `<div class="card note-card" data-t="sug">${chdr('spark','Suggested adjustment','var(--brand)')}<div class="sug"><div><h3>Make watering the plants easier</h3><p>${esc(P())} asked Lulu where her watering can is ${store.whereAsks.plants||0} times this week. Suggest a reminder of where it's kept?</p></div><div class="ph">${WIN}</div></div><div class="btnrow"><button class="pri" data-a="askfirst" data-id="plants">Ask ${esc(P())} first</button><button class="sec" data-a="sugp-x">Dismiss</button></div></div>`}
+function sugPlantsCard(){const pl=store.routines.find(r=>r.id==='plants');if(store.sugPlants||!pl||pl.okByMary||(pl.where!=='Not set'&&pl.level>0))return '';
+  return `<div class="card note-card" data-t="sug">${chdr('spark','Suggested adjustment','var(--brand)')}<div class="sug"><div><h3>Make watering the plants easier</h3><p>${esc(P())} asked where her watering can was ${numWord(store.whereAsks.plants||0)} this week. Would including its location in her morning reminder make watering easier?</p></div><div class="ph">${WIN}</div></div><div class="btnrow"><button class="pri" data-a="askfirst" data-id="plants">Ask ${esc(P())} first</button><button class="sec" data-a="sugp-x">Dismiss</button></div></div>`}
 const tellLine=([p,c,a,n,about,msg])=>`${n} sent you a picture of ${about}! ${n==='Leo'?'He':'She'} says, "${msg}"`;
 const isPaused=()=>store.settings.pause!=='Off';
 function setPause(v,by){store.settings.pause=v;const d=new Date();store.settings.pauseUntil=v==='For 1 hour'?Date.now()+3600e3:v==='Until tomorrow morning'?new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,7).getTime():0;
   log('setup',v==='Off'?`${by} turned Lulu back on`:by===P()?`${P()} paused Lulu for an hour`:`${by} paused Lulu (${v.toLowerCase()})`);setMood(v==='Off'?'default':'tired')}
 /* notification banner at the top of the phone, like iOS */
 let nbT=null;
+const numWord=n=>n===1?'once':n===2?'twice':`${['zero','one','two','three','four','five','six','seven','eight','nine','ten'][n]||n} times`;
 function notify(text){if(!store.settings.notif)return;const nb=$('#nBanner');if(!nb)return;nb.querySelector('.nbt').textContent=text;nb.hidden=false;nb.classList.remove('on');void nb.offsetWidth;nb.classList.add('on');clearTimeout(nbT);nbT=setTimeout(()=>{nb.classList.remove('on');setTimeout(()=>nb.hidden=true,300)},4500)}
 /* option sheet inside the phone */
 let sheetCb=null;
@@ -1579,7 +1580,7 @@ phone.addEventListener('click',e=>{
   if(a==='qr'){chatSend(b.dataset.t);return}
   if(a==='sugp-x'){store.sugPlants=true}
   if(a==='askfirst'&&r){if(isPaused())return ptoast('Lulu is paused');store.sugPlants=true;log('setup',`${CG()} asked Lulu to check with ${P()} before changing ${r.name.toLowerCase()}`);ptoast(`Lulu will ask ${P()} first`);renderApp();ctx={type:'askfirst',r};
-    say(`${P()}, ${CG()} had an idea. When it's time to water your plants, I could remind you where your watering can is. Would that help?`);return}
+    say(`${P()}, would you like me to remind you where ${r.thing} is each morning?`);return}
   if(a==='gotoset'){appTab='profile';sub=null;renderApp();$('#appBody').scrollTop=0;return}
   if(a==='endcall'){log('call',`Call with ${P()} ended`);callUI('end');return}
   if(a==='mute'||a==='spk'){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
@@ -1868,6 +1869,8 @@ function touchPad(){padFlash=Date.now()+900;
     else log('voice',`${P()} tapped Lulu to quiet her`);
     return}
   micToggle()}
+function approveAsk(r){const was=r.level;r.hint=hintOf(r);r.level=Math.max(r.level,1);r.okByMary=true;
+  log('setup',`${P()} agreed: ${r.name} now gives a hint (${r.where.toLowerCase()})`);notify(`${P()} approved this change. ${r.name}, ${t12(r.time)}. ${LV[was].n} → ${LV[r.level].n}. Location reminder added.`);renderApp()}
 function askCaregiver(text,kind){store.requests.unshift({id:String(Date.now()+Math.random()),t:clock(),text,kind,done:false});notify(text);log(kind==='alert'?'alert':'request',text)}
 function upcoming(n){const hm=nowHM();return todayRoutines().filter(r=>!(r.today&&r.today.done)&&r.time>=hm).slice(0,n)}
 let planAt=0;
@@ -1947,7 +1950,7 @@ function onCtx(t,raw){
   if(c.type==='mood'){ctx=null;return moodReply(t)}
   if(c.type==='askfirst'){const r=c.r;
     if(NO.test(t)){ctx=null;notify(`${P()} would rather keep ${r.name.toLowerCase()} as it is`);log('setup',`${P()} said no to changing ${r.name.toLowerCase()}`);return say("That's fine. I'll leave it just the way it is.")}
-    if(YES.test(t)||/\b(help|good idea|please|would)\b/.test(t)){ctx={type:'askfirst-where',r};return say(`Good. Where do you usually keep ${r.thing}?`)}
+    if(YES.test(t)||/\b(help|good idea|please|would)\b/.test(t)){if(r.where&&r.where!=='Not set'){ctx=null;approveAsk(r);return say(`Okay. I'll remind you each morning.`,'happy')}ctx={type:'askfirst-where',r};return say(`Good. Where do you usually keep ${r.thing}?`)}
     return say('Would you like that reminder? You can say yes or no.')}
   if(c.type==='askfirst-where'){const r=c.r;ctx=null;
     const KEYS=[['window','By the kitchen window'],['chair','On the blue chair'],['kettle','Next to the kettle'],['hall','On the hall table'],['hook','On the hook by the front door'],['door','On the hook by the front door'],['nightstand','On the nightstand'],['fridge','On the middle shelf of the fridge'],['cupboard','In the cupboard by the fridge'],['pillow','On your pillow']];
@@ -2061,37 +2064,36 @@ const PARTS_TOUR=()=>[
  [6,'Knit sleeve: a soft, washable cover, so Lulu feels like part of the home, not a gadget.','My sleeve is soft, and it comes off for washing.'],
  [8,`Weighted base: low and heavy, so Lulu stays put when ${P()} presses Help or bumps the counter.`,'My heavy base keeps me steady on the counter.']];
 const DEMOS={
- pers:{n:'Personalize',steps:8,async run(d){
-   const r=store.routines.find(x=>x.id==='plants'),keep=JSON.stringify({level:r.level,where:r.where,hint:r.hint,o:r.o,okByMary:r.okByMary}),sug=store.sugPlants;
-   d.undo(()=>{Object.assign(r,JSON.parse(keep));r.today=null;store.sugPlants=sug});r.level=2;r.where='Not set';r.hint='';r.today=null;store.sugPlants=true;
-   await d.cap('Personalize: Sarah sets up watering the plants, 11 AM every morning.');await d.tab('routines');await d.show('[data-a=edit][data-id=plants]');await d.tap('[data-a=edit][data-id=plants]');await d.wait(600);
-   await d.cap('She starts Mary at Independent: just a reminder, and Mary takes it from there.');await d.show('[data-t=level]');await d.tap('[data-a=lv][data-i="0"]');await d.wait(600);
-   await d.cap("She adds a familiar detail: where the watering can is kept.");await d.show('[data-t=where]');await d.tap('[data-t=where] [data-a=pick]');await d.wait(600);await d.tap($('#sheet2 [data-a=sopt][data-i="1"]'));await d.wait(600);
-   await d.cap('She records the hint in her own voice, so it sounds like family.');await d.show('[data-a=pick][data-k=voice]');await d.tap('[data-a=pick][data-k=voice]');await d.wait(600);await d.tap($('#sheet2 [data-a=sopt][data-i="0"]'));await d.wait(300);ptoast('Recorded: "Mom, your watering can is by the kitchen window."');await d.wait(1600);
-   await d.tap('#appHead [data-a=save]');await d.wait(500);
-   await d.cap('At 11, Lulu gives Mary just the reminder.');await d.show('[data-a=try]');await d.tap('[data-a=try]');await d.talk();
-   await d.cap("Mary can't find the can, so Lulu shares Sarah's hint.");await d.mary("Where's my watering can?");
-   await d.cap('One hint was all she needed. Mary waters her plants herself.');await d.mary('Found it. All done.');
-   await d.cap('Just enough help, set up by the person who knows her best.');await d.tab('today');await d.show('[data-t=day]');await d.wait(2400)}},
- conn:{n:'Connect',steps:6,async run(d){
-   const n0=store.lib.length;d.undo(()=>{store.lib.splice(0,store.lib.length-n0)});
-   await d.cap('Connect: Sarah shares a photo of the two of them gardening last spring.');await d.tab('family');await d.tap('[data-a=addphoto]');await d.wait(600);
-   await d.tap($('#sheet2 [data-a=pickph][data-k=roses]'));await d.type($('#phAbout'),'the yellow roses you two planted last spring');await d.type($('#phMsg'),"They're blooming again, Mom!");
-   await d.cap('Lulu brings it to Mary as a story, not a memory test.');await d.tap($('#sheet2 [data-a=sharelib]'));await d.talk();
-   await d.cap('Mary answers in her own words, and Lulu offers to pass them on.');await d.mary("Oh, they're beautiful. I love those roses.");await d.mary('Yes, send it.');await d.wait(600);
-   await d.cap("Mary's words land in Sarah's chat.");await d.tab('today');await d.show('#appBody [data-a=chat]');await d.tap('#appBody [data-a=chat]');await d.wait(2400);await d.tap('#appHead [data-a=unchat]');
-   await d.cap("Later, Mary asks about Sarah's visit. The shared calendar has the answer, every time.");await d.mary('When is Sarah coming over?');
-   await d.cap('Familiar faces, voices and plans, all in one place.');await d.tab('family');await d.show('.lib');await d.wait(2400)}},
- und:{n:'Understand',steps:7,async run(d){
+ pers:{n:'Personalize',steps:3,async run(d){
+   const r=store.routines.find(x=>x.id==='plants'),keep=JSON.stringify({level:r.level,where:r.where,hint:r.hint,o:r.o,okByMary:r.okByMary,reminder:r.reminder}),sug=store.sugPlants;
+   d.undo(()=>{Object.assign(r,JSON.parse(keep));r.today=null;store.sugPlants=sug;ctx=null});r.level=2;r.where='Not set';r.hint='';r.today=null;store.sugPlants=true;
+   await d.cap('Sarah can customize everyday routines…');await d.tab('routines');await d.show('[data-a=edit][data-id=plants]');await d.tap('[data-a=edit][data-id=plants]');await d.wait(350);
+   await d.cap('…adjust levels of assistance…');await d.show('[data-t=level]');await d.tap('[data-a=lv][data-i="0"]');await d.wait(250);
+   await d.cap('…and record familiar hints in her own voice.');await d.show('[data-t=where]');await d.tap('[data-t=where] [data-a=pick]');await d.wait(350);await d.tap($('#sheet2 [data-a=sopt][data-i="1"]'));await d.wait(200);
+   await d.show('[data-a=pick][data-k=voice]');await d.tap('[data-a=pick][data-k=voice]');await d.wait(350);await d.tap($('#sheet2 [data-a=sopt][data-i="0"]'));await d.wait(200);ptoast('Recorded: "Mom, it’s by the kitchen window."');await d.wait(800);
+   await d.tap('#appHead [data-a=save]');await d.wait(200);
+   await d.tab('today');await d.show('[data-id=plants]');r.today={max:r.level,done:false,t:clock(),at:Date.now()};ctx={type:'routine',r,level:r.level,step:0};log('routine',`${r.name}: started on schedule · ${LV[r.level].n}`);renderApp();
+   await d.lulu(`${P()}, it’s time to water your plants.`);
+   await d.line('Where’s the… thing I use for my flowers?');
+   await d.lulu('Your watering can?');
+   await d.line('Yes.');
+   r.today.max=1;await d.rec('Mom, it’s by the kitchen window.');
+   await d.line('Oh, there it is!');r.today.done=true;r.today.t=clock();ctx=null;log('routine',`${r.name}: done · ${LV[1].n}`);renderApp();await d.show('[data-id=plants]');await d.wait(1200)}},
+ conn:{n:'Connect',steps:1,async run(d){
+   const n0={chat:store.chat.length,req:store.requests.length,words:store.words.length};
+   d.undo(()=>{store.chat.splice(n0.chat);store.requests.splice(0,store.requests.length-n0.req);store.words.splice(0,store.words.length-n0.words)});
+   await d.cap('Families can build a personalized memory library around important people, places and experiences.');await d.tab('family');await d.show('.lib');await d.wait(900);await d.scrollBy(420);await d.wait(900);await d.show('.lib');
+   await d.lulu(`${CG()} sent you a picture of the roses you planted together.`);
+   const said='They’re beautiful! Tell her I love them.';await d.line(said);
+   store.words.unshift([`Message to ${CG()}`,said,clock()]);store.chat.push({td:1,t:said,meta:`${P()}, by voice · ${clock()}`});store.requests.unshift({id:String(Date.now()),t:clock(),text:`${P()} replied: "${said}"`,kind:'message',done:false});notify(`${P()} replied: "${said}"`);log('message',`${P()} replied to ${CG()}`);renderApp();
+   await d.tab('today');await d.show('#appBody [data-a=chat]');await d.tap('#appBody [data-a=chat]');await d.wait(1800);await d.tap('#appHead [data-a=unchat]')}},
+ und:{n:'Understand',steps:3,async run(d){
    const r=store.routines.find(x=>x.id==='plants'),keep=JSON.stringify({level:r.level,where:r.where,hint:r.hint,okByMary:r.okByMary}),sug=store.sugPlants,wa=store.whereAsks.plants;
-   d.undo(()=>{Object.assign(r,JSON.parse(keep));store.sugPlants=sug;store.whereAsks.plants=wa});r.level=0;r.where='Not set';r.hint='';store.sugPlants=false;store.whereAsks.plants=3;delete r.okByMary;
-   await d.cap('Understand: Sarah checks which routines Mary needed more help with this week.');await d.tab('insights');await d.show('.itab');await d.wait(1800);
-   await d.cap('Lulu spotted a pattern: Mary asked where her watering can is 3 times.');await d.show('[data-t=sug]');await d.wait(1800);
-   await d.cap("Sarah doesn't change Mary's routine behind her back. She taps Ask Mary first.");await d.tap('[data-t=sug] [data-a=askfirst]');await d.talk();
-   await d.cap('Mary decides.');await d.mary('Yes, that would help.');
-   await d.cap('Mary tells Lulu where it is, in her own words.');await d.mary('By the kitchen window.');await d.wait(600);
-   await d.cap('Sarah gets the answer. The routine now starts with the hint.');await d.tab('routines');await d.show('[data-a=edit][data-id=plants]');await d.wait(1600);
-   await d.cap('Support changes with Mary, not around her.');await d.tab('today');await d.show('.feed2');await d.wait(2400)}},
+   d.undo(()=>{Object.assign(r,JSON.parse(keep));store.sugPlants=sug;store.whereAsks.plants=wa;ctx=null});r.level=0;r.where='By the kitchen window';r.hint='';store.sugPlants=false;store.whereAsks.plants=3;delete r.okByMary;
+   await d.cap('With Mary’s permission, Lulu identifies patterns in the support she requests…');await d.tab('insights');await d.show('.itab');await d.wait(1200);await d.show('[data-t=sug]');await d.wait(1200);
+   await d.cap('…and suggests adjustments as her needs evolve.');await d.tap('[data-t=sug] [data-a=askfirst]');await d.talk();
+   await d.line('Yes, please.');ctx=null;approveAsk(r);
+   await d.cap('Mary remains in control.');await d.tab('routines');await d.show('[data-a=edit][data-id=plants]');await d.wait(2600)}},
  help:{n:'Asking for help',steps:9,async run(d){
    const r=store.routines.find(x=>x.id==='lunch');r.today=null;
    await d.cap("It's lunchtime. Sarah taps Start, and Lulu gives Mary a reminder with a hint.");
@@ -2153,10 +2155,13 @@ async function runDemo(key){
     cap:async t=>{live();n++;toParent({lulu:'cap',k:D0.n,n,of:D0.steps,t});$('#youB').hidden=true;$('#dcapK').textContent=`${D0.n} · ${n} of ${D0.steps}`;$('#dcapT').textContent=t;$('#dcapP').style.width=Math.min(100,n/D0.steps*100)+'%';await wait(900)},
     lulu:async t=>{live();say(t);await talk()},
     mary:async t=>{live();lastRaw='';$('#youB small').textContent=P();showYou(t,false);setMode('listening');await maryVoice(t);live();await handle(t);live();await talk()},
+    line:async t=>{live();lastRaw='';$('#youB small').textContent=P();showYou(t,false);setMode('listening');await maryVoice(t);live();setMode('idle');await wait(500)},
+    rec:async t=>{live();const lb=$('#samB small');lb.textContent=`${CG()}'s recording`;say(t);await talk();lb.textContent='Lulu'},
+    scrollBy:async dy=>{live();await scrollTo(sc.scrollTop+dy);await wait(200)},
     talk,wait,undo:f=>undo.push(f),
     show:async(t,off=90)=>{live();const e=el(t);if(!e||!sc.contains(e))return;await scrollTo(sc.scrollTop+(e.getBoundingClientRect().top-sc.getBoundingClientRect().top)/K()-off);live();await wait(250)},
     tap:async(t,act)=>{live();const e=el(t);if(!e)return;const s=scr.getBoundingClientRect(),b=e.getBoundingClientRect(),k=K();
-      tp.style.left=(b.left+b.width/2-s.left)/k+'px';tp.style.top=(b.top+b.height/2-s.top)/k+'px';await wait(380);tp.classList.add('on');await wait(380);tp.classList.remove('on');live();act?act():e.click();await wait(350)},
+      tp.style.left=(b.left+b.width/2-s.left)/k+'px';tp.style.top=(b.top+b.height/2-s.top)/k+'px';await wait(260);tp.classList.add('on');await wait(320);tp.classList.remove('on');live();act?act():e.click();await wait(260)},
     tab:async k=>{if(appTab===k&&!sub&&!editId)return;await d.tap(`#tabbar [data-tab=${k}]`);sc.scrollTop=0;await wait(300)},
     type:async(t,txt)=>{const e=el(t);if(!e)return;await d.tap(e,()=>{});for(const c of txt){live();e.value+=c;await w(40)}await wait(300)}
   };
