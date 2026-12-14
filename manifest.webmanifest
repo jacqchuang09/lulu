@@ -1,0 +1,16 @@
+{
+  "name": "Lulu Care",
+  "short_name": "Lulu Care",
+  "description": "Gentle help for a loved one: routines, help when it's wanted, and family connection with Lulu.",
+  "start_url": "index.html?apponly&native",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f2f7",
+  "theme_color": "#f2f2f7",
+  "icons": [
+    { "src": "assets/icon/icon-192-square.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
