@@ -1731,8 +1731,16 @@ function synth(text){return new Promise(res=>{
 /* Hosted outside Claude: /.netlify/functions/tts gives Lulu a natural voice; the browser voice is the backup */
 let cloudVoiceOff=false;
 const audioEl=new Audio();audioEl.preload='auto';
-/* in the demos Mary's lines show as text only (no voice); this just gives viewers time to read them */
-function maryVoice(text){return wait(Math.min(4000,900+text.length*55))}
+/* in the demos Mary's lines play in an older woman's voice (the "mary" voice of the tts function); text-only timing is the fallback */
+async function maryVoice(text){
+  const fb=()=>wait(Math.min(4000,900+text.length*55));
+  if(voiceOff||cloudVoiceOff||tts)return fb();
+  let r;try{r=await fetch('/.netlify/functions/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,voice:'mary'})})}catch(e){return fb()}
+  if(!r.ok)return fb();
+  const url=URL.createObjectURL(await r.blob());let ok=true;
+  try{await new Promise(res=>{audioEl.onended=()=>res();audioEl.onerror=()=>{ok=false;res()};audioEl.src=url;audioEl.play().catch(()=>{ok=false;res()})})}
+  finally{URL.revokeObjectURL(url);audioEl.onended=audioEl.onerror=null}
+  if(!ok)return fb();await wait(250)}
 const SILENT='data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 let audioUnlocked=false;
 document.addEventListener('pointerdown',()=>{if(audioUnlocked||window.claude)return;audioUnlocked=true;try{audioEl.src=SILENT;audioEl.play().catch(()=>{})}catch(e){}},true);
