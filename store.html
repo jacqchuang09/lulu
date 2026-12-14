@@ -69,6 +69,11 @@ section{padding:30px 0}
 .info{border-top:1px solid var(--line)}
 .info div{display:grid;grid-template-columns:200px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
 .info b{font-weight:600}.info span{color:var(--mut)}
+.works{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;background:var(--tile);border-radius:24px;padding:20px 24px}
+.works img{width:110px;height:110px;object-fit:cover;border-radius:20px;mix-blend-mode:multiply}
+.works h3{font-size:22px}.works p{margin:4px 0 0;color:var(--mut)}
+.works .links{display:flex;flex-direction:column;gap:8px}
+.works .links a{text-decoration:none;font-weight:700;color:var(--coral)}
 footer{padding:30px 0 50px;color:var(--soft);font-size:13px}
 @media(max-width:900px){
   .live{grid-template-columns:1fr;padding:24px 16px;justify-items:center}
@@ -80,6 +85,7 @@ footer{padding:30px 0 50px;color:var(--soft);font-size:13px}
   .hero{grid-template-columns:1fr;gap:16px}.hero img{width:104px;height:104px;border-radius:23px}.hero h1{font-size:36px}
   .frame{width:min(100%,400px);height:780px}
   .info div{grid-template-columns:1fr;gap:2px}
+  .works{grid-template-columns:auto 1fr}.works .links{grid-column:1/-1;flex-direction:row;gap:18px}
 }
 .install{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--tile);border-radius:28px;padding:26px 30px}
 .install img{width:170px;height:170px;border-radius:16px;background:#fff;padding:8px}
@@ -182,6 +188,13 @@ footer{padding:30px 0 50px;color:var(--soft);font-size:13px}
     </div>
   </section>
 
+  <section>
+    <div class="works">
+      <img src="assets/booklet/hero.jpg" alt="Lulu">
+      <div><h3>Works with Lulu</h3><p>The tabletop companion that helps through the day, one calm step at a time.</p></div>
+      <div class="links"><a href="index.html">Meet Lulu ›</a></div>
+    </div>
+  </section>
 </div>
 <script>
 /* Get: a real install prompt where the browser offers one (Android Chrome, desktop Chrome/Edge). iPhone can't install from a button, so Get opens the app with a step-by-step guide. */
