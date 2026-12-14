@@ -7,6 +7,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lulu Care">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="A prototype of Lulu, a tabletop robot companion for people living with Alzheimer's disease, with animated pixel robot eyes, voice conversation, routines with four adjustable levels of help, a caregiver phone app mockup and a clinician care-team portal. Like a social robot, a dementia care app and a care dashboard in one page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -864,6 +869,14 @@ body.apponly .wrap{display:block!important;height:100svh;padding:0}
 body.apponly .wrap>header,body.apponly .stage,body.apponly .sidehide,body.apponly .sidetab{display:none!important}
 body.apponly .side{height:100svh;padding:8px!important;background:none!important;display:grid!important;place-items:center}
 body.apponly .phone{height:calc(100svh - 16px)!important;max-height:860px}
+/* native: running as the installed app on a real phone */
+body.native{background:#f2f2f7!important}
+body.native .side{padding:0!important;height:100dvh}
+body.native .phone{width:100vw!important;height:100dvh!important;max-height:none!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+body.native .scr{border-radius:0!important;padding-top:env(safe-area-inset-top)}
+body.native .island,body.native .homebar,body.native .sbar{display:none!important}
+body.native .scr .tabbar{padding-bottom:max(10px,env(safe-area-inset-bottom))!important}
+body.native .nbanner{top:calc(env(safe-area-inset-top) + 8px)!important}
 </style>
 </head>
 <body>
@@ -2020,7 +2033,7 @@ $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)handle(b.textCon
 
 /* ---------- demos: Mary talks to Lulu (left) while Sarah uses the app (right) ---------- */
 let demoRun=0,demoOn=null;
-const APPONLY=/apponly/.test(location.search),toParent=m=>{try{if(window.parent!==window)window.parent.postMessage(m,'*')}catch(e){}};
+const NATIVE=/native/.test(location.search)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true,APPONLY=NATIVE||/apponly/.test(location.search),toParent=m=>{try{if(window.parent!==window)window.parent.postMessage(m,'*')}catch(e){}};
 let appHidden=false;try{appHidden=localStorage.getItem('hl-app')==='hidden'}catch(e){}
 function setWide(on){document.body.classList.toggle('wide',on)}
 function setAppHidden(on){appHidden=on;try{localStorage.setItem('hl-app',on?'hidden':'shown')}catch(e){}setWide(on)}
@@ -2332,7 +2345,7 @@ const helpMeshes=[help];root.traverse(o=>{if(o.material&&o.material.map===et)hel
 return {root,groups,moving,pivot,layout,nod,led,paintFace,focusPart,helpMeshes,info,descriptions,padPaint,setListen}}
 /* ---------- 3D kitchen: Lulu as a soft pebble on the counter ---------- */
 const K3=(()=>{
-  const host=$('#scene3d');if(!window.THREE||!host||/no3d|apponly/.test(location.search))return null;
+  const host=$('#scene3d');if(!window.THREE||!host||/no3d|apponly|native/.test(location.search)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)return null;
   host.parentNode.insertBefore($('#status'),host.nextSibling);
   const T=THREE;let R;
   try{R=new T.WebGLRenderer({antialias:true});if(!R.getContext())return null}catch(e){return null}
@@ -2517,8 +2530,9 @@ const K3=(()=>{
 if(!K3){const b=$('#demos [data-demo=parts]');if(b)b.remove()}
 
 setView(location.hash.slice(1)||'home');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* app-only mode (?apponly): just the Lulu Care phone, for embedding in other pages. A parent page can steer it with postMessage. */
-if(APPONLY){document.body.classList.add('apponly');voiceOff=true;
+if(APPONLY){document.body.classList.add('apponly');if(NATIVE)document.body.classList.add('native');voiceOff=true;
   const go=(k,ed)=>{stopDemo();closeSheet();sub=null;editId=null;D=null;dDirty=false;isNew=false;appTab=k||'today';renderApp();$('#appBody').scrollTop=0;
     if(ed){const x=store.routines.find(q=>q.id===ed);if(x){editId=ed;D=JSON.parse(JSON.stringify({...x,today:null}));renderApp()}}};
   const q=new URLSearchParams(location.search);if(q.get('tab'))go(q.get('tab'),q.get('edit'));
