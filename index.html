@@ -1692,6 +1692,22 @@ function synth(text){return new Promise(res=>{
 /* Hosted outside Claude: /.netlify/functions/tts gives Lulu a natural voice; the browser voice is the backup */
 let cloudVoiceOff=false;
 const audioEl=new Audio();audioEl.preload='auto';
+/* Mary's own voice in the demos (an older woman's ElevenLabs voice, through the same voice function) */
+const maryEl=new Audio(),maryCache=new Map();let maryOff=false;
+async function maryVoice(text){
+  const quiet=()=>wait(Math.min(4000,700+text.length*55));
+  if(voiceOff)return quiet();if(maryOff)return maryBrowser(text);
+  try{let url=maryCache.get(text);
+    if(!url){const r=await fetch('/.netlify/functions/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text,voice:'mary'})});
+      if(!r.ok)throw new Error('voice '+r.status);url=URL.createObjectURL(await r.blob());maryCache.set(text,url)}
+    await new Promise((res,rej)=>{maryEl.onended=res;maryEl.onerror=rej;maryEl.src=url;maryEl.play().catch(rej)})}
+  catch(e){maryOff=true;return maryBrowser(text)}}
+/* backup when the natural voice is unavailable: a different, lower, slower browser voice so Mary still sounds like Mary */
+function maryBrowser(text){if(!('speechSynthesis' in window))return wait(Math.min(4000,700+text.length*55));
+  return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;clearTimeout(g);res()}},g=setTimeout(fin,3000+text.length*80);
+    try{const vs=speechSynthesis.getVoices(),names=['Victoria','Moira','Fiona','Microsoft Zira - English (United States)','Google UK English Female','Karen','Tessa','Samantha'];
+      const v=names.map(n=>vs.find(x=>x.name===n)).find(x=>x&&x!==voice)||vs.find(x=>/female|woman/i.test(x.name)&&x!==voice&&/^en/.test(x.lang));
+      const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}u.pitch=.78;u.rate=.84;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}})}
 const SILENT='data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 let audioUnlocked=false;
 document.addEventListener('pointerdown',()=>{if(audioUnlocked||window.claude)return;audioUnlocked=true;try{audioEl.src=SILENT;audioEl.play().catch(()=>{})}catch(e){}},true);
@@ -1700,7 +1716,7 @@ async function cloudSpeak(text,id){
   let r;
   try{r=await fetch('/.netlify/functions/tts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})})}
   catch(e){cloudVoiceOff=true;throw e}
-  if(!r.ok){cloudVoiceOff=true;const msg=await r.text().catch(()=>'');if(r.status===502){console.warn('Lulu voice:',msg);$('#hint').textContent='The natural voice is not working (check the voice API key in Netlify), so Lulu is using the browser voice.'}throw new Error('tts '+r.status)}
+  if(!r.ok){cloudVoiceOff=true;const msg=await r.text().catch(()=>'');if(r.status===502){console.warn('Lulu voice:',msg);$('#hint').textContent=/quota|credit/i.test(msg)?'The natural voice is out of credits for now, so Lulu is using the browser voice.':'The natural voice is not working (check the voice API key in Netlify), so Lulu is using the browser voice.'}throw new Error('tts '+r.status)}
   const blob=await r.blob();
   if(id!==sayId)return;
   const url=URL.createObjectURL(blob);let started=false;
@@ -2067,7 +2083,7 @@ async function runDemo(key){
   const d={
     cap:async t=>{live();n++;$('#youB').hidden=true;$('#dcapK').textContent=`${D0.n} · ${n} of ${D0.steps}`;$('#dcapT').textContent=t;$('#dcapP').style.width=Math.min(100,n/D0.steps*100)+'%';await wait(900)},
     lulu:async t=>{live();say(t);await talk()},
-    mary:async t=>{live();lastRaw='';$('#youB small').textContent=P();await handle(t);live();await talk()},
+    mary:async t=>{live();lastRaw='';$('#youB small').textContent=P();showYou(t,false);setMode('listening');await maryVoice(t);live();await handle(t);live();await talk()},
     talk,wait,undo:f=>undo.push(f),
     show:async(t,off=90)=>{live();const e=el(t);if(!e||!sc.contains(e))return;await scrollTo(sc.scrollTop+(e.getBoundingClientRect().top-sc.getBoundingClientRect().top)/K()-off);live();await wait(250)},
     tap:async(t,act)=>{live();const e=el(t);if(!e)return;const s=scr.getBoundingClientRect(),b=e.getBoundingClientRect(),k=K();
@@ -2083,7 +2099,7 @@ async function runDemo(key){
   try{await D0.run(d);await wait(600);$('#dcapK').textContent=`${D0.n} · done`;$('#dcapT').textContent='Try it yourself: talk to Lulu, or tap around the app.';$('#dcapP').style.width='100%'}
   catch(e){if(e!=='stopped')console.error(e)}
   finally{undo.forEach(f=>f());if(my===demoRun){demoOn=null;syncDemoBtn();$('#youB small').textContent=P();$('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false});tp.classList.remove('on');setTimeout(()=>{if(!demoOn&&my===demoRun)$('#dcap').hidden=true},5000)}}}
-function stopDemo(){demoRun++;demoOn=null;syncDemoBtn();stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');$('#dcap').hidden=true;$('#youB small').textContent=P();$('#dtap').classList.remove('on');
+function stopDemo(){try{maryEl.pause()}catch(e){}demoRun++;demoOn=null;syncDemoBtn();stopSpeech();ctx=null;closeSheet();if(!$('#callOv').hidden)callUI('end');$('#dcap').hidden=true;$('#youB small').textContent=P();$('#dtap').classList.remove('on');
   $('#demos').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label;b.disabled=false})}
 $('#demos').querySelectorAll('button').forEach(b=>b.dataset.label=b.textContent);
 $('#demos').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(demoOn)return stopDemo();runDemo(b.dataset.demo)};
