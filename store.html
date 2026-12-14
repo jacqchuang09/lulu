@@ -7,6 +7,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Lulu Care, the caregiver app for Lulu: gentle routines, help when it's wanted, and more time to just be family.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,6 +28,8 @@ nav a{text-decoration:none;color:var(--mut)}nav .r{display:flex;gap:18px}
 .hero .subt{font-size:19px;color:var(--mut);margin:6px 0 14px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .get{border:0;border-radius:999px;background:var(--coral);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:10px 22px;cursor:pointer;text-decoration:none}
+.get.alt{background:none;color:var(--coral);box-shadow:inset 0 0 0 2px var(--coral)}
+.get[disabled]{opacity:.6;cursor:default}
 .tag{font-size:13px;color:var(--mut)}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:30px}
 .strip div{padding:14px 10px;text-align:center;border-left:1px solid var(--line)}.strip div:first-child{border-left:0}
@@ -99,7 +103,7 @@ footer{padding:30px 0 50px;color:var(--soft);font-size:13px}
     <div>
       <h1>Lulu Care</h1>
       <p class="subt">Gentle help for a loved one</p>
-      <div class="acts"><a class="get" href="#try">Try it live</a><span class="tag">Concept app for the Lulu companion</span></div>
+      <div class="acts"><button class="get" id="getBtn">Get</button><a class="get alt" href="#try">Try it live</a><span class="tag" id="getTag">Concept app for the Lulu companion</span></div>
     </div>
   </header>
 
@@ -138,13 +142,13 @@ footer{padding:30px 0 50px;color:var(--soft);font-size:13px}
 
   <section id="install">
     <div class="install">
-      <img src="assets/store/qr-app.png" alt="QR code that opens Lulu Care on your phone">
+      <img src="assets/store/qr-get.png" alt="QR code that opens this page on your phone">
       <div>
         <h2>Put it on your phone</h2>
-        <p class="sub" style="margin:0">Scan the code with your phone's camera, then add it to your home screen. It opens full screen with the Lulu Care icon, like a regular app.</p>
+        <p class="sub" style="margin:0">Scan the code with your phone's camera and tap <b>Get</b>. Lulu Care lands on your home screen with its own icon and opens full screen, like a regular app. Nothing to sign up for.</p>
         <ol>
-          <li><b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.</li>
-          <li><b>Android:</b> in Chrome, tap the ⋮ menu, then Add to Home screen or Install app.</li>
+          <li><b>Android:</b> tap Get, then Install.</li>
+          <li><b>iPhone:</b> tap Get, then ⋯ next to the address bar, Share, Add to Home Screen. Keep Open as Web App on.</li>
         </ol>
         <a class="open" href="index.html?native">Open the app version ›</a>
       </div>
@@ -193,6 +197,14 @@ footer{padding:30px 0 50px;color:var(--soft);font-size:13px}
   </section>
 </div>
 <script>
+/* Get: a real install prompt where the browser offers one (Android Chrome, desktop Chrome/Edge). iPhone can't install from a button, so Get opens the app with a step-by-step guide. */
+(()=>{const b=document.getElementById('getBtn'),tag=document.getElementById('getTag'),ua=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),PHONE=IOS||/Android/.test(ua);let bip=null;
+  const done=()=>{b.textContent='Installed';b.disabled=true;tag.textContent='Find Lulu Care on your home screen'};
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});addEventListener('appinstalled',done);
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  b.onclick=async()=>{if(bip&&PHONE){bip.prompt();const r=await bip.userChoice;bip=null;if(r.outcome==='accepted')done();return}
+    if(PHONE){location.href='index.html?apponly&native&install';return}
+    document.getElementById('install').scrollIntoView({behavior:'smooth',block:'center'});tag.textContent='Scan the code with your phone to install it'}})();
 const app=document.getElementById('app'),send=m=>app.contentWindow&&app.contentWindow.postMessage({lulu:'do',...m},'*');
 const toTry=()=>document.getElementById('try').scrollIntoView({behavior:'smooth',block:'start'});
 document.getElementById('shots').onclick=e=>{const b=e.target.closest('.shot');if(!b)return;send({tab:b.dataset.tab,edit:b.dataset.edit||null});toTry()};

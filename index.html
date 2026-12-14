@@ -775,7 +775,7 @@ body.k3 .stage.three-on:has(.dcap:not([hidden])) .k3x,body.k3 .stage.three-on:ha
 .scr .rcard{display:grid;grid-template-columns:42px minmax(0,1fr) 26px;gap:11px;align-items:center;width:100%;border:0;border-radius:16px;background:#fff;padding:12px;text-align:left;font:inherit;cursor:pointer;color:var(--ink2)}
 .scr .rcard .ri{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c)}.scr .rcard .ri svg{width:21px;height:21px}
 .scr .rcard .rm b{display:block;font-size:15px;font-weight:600;line-height:1.2}.scr .rcard .rm>small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
-.scr .rcard .rs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px}.scr .rcard .nt{font-size:11.5px;font-weight:600;color:var(--mut)}
+.scr .rcard .rs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:3px}.scr .rcard .nt{font-size:11.5px;font-weight:600;color:var(--mut)}
 .scr .rcard .ck{width:24px;height:24px;border-radius:50%;border:1.7px solid #d1d1d6;display:grid;place-items:center;box-sizing:border-box}.scr .rcard .ck svg{width:18px;height:18px}
 .scr .rcard.done .ck{background:#34c759;border-color:#34c759}.scr .rcard.no .ck{background:#d1242f;border-color:#d1242f}.scr .rcard.help .ck{background:#d1242f;border-color:#d1242f}
 .scr .rcard.prog .ck{border-color:#34c759}.scr .rcard.up .ck{border-color:#d1d1d6}
@@ -861,7 +861,7 @@ body.k3 .stage.three-on .k3tip:not([hidden]){display:block;position:absolute;z-i
   body.k3:not(.wide) .sidehide:hover{background:rgba(255,255,255,.42)}
   body.k3 .sidehide svg{width:18px;height:18px}
 }
-.scr .dprog{display:flex;gap:4px;margin:2px 0 0}.scr .dprog i{flex:1;height:6px;border-radius:3px;background:#e3e3e8;overflow:hidden}.scr .dprog i.ok{background:#34c759}.scr .dprog i.part{background:linear-gradient(90deg,#34c759 50%,#e3e3e8 50%)}.scr .dprog i.warn{background:#d1242f}
+.scr .dprog{display:flex;gap:4px;margin:2px 0 0}.scr .dprog i{flex:1;height:8px;border-radius:4px;background:#e3e3e8;overflow:hidden}.scr .dprog i.warn{background:#d1242f}
 .scr .dline{margin:0 0 2px;font-size:12.5px;color:var(--mut)}.scr .dline b{color:#c0392b;font-weight:600}
 .scr img.nbi{width:36px;height:36px;border-radius:9px;display:block;background:none}
 /* app-only: just the phone */
@@ -872,6 +872,11 @@ body.apponly .side{height:100svh;padding:8px!important;background:none!important
 body.apponly .phone{height:calc(100svh - 16px)!important;max-height:860px}
 /* native: running as the installed app on a real phone */
 body.native{background:#f2f2f7!important}
+#instG{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#fff;border-radius:22px;box-shadow:0 18px 50px -12px rgba(20,20,40,.45);padding:16px 16px 14px;font:15px/1.4 Inter,system-ui,sans-serif;color:#17181b;max-width:420px;margin:0 auto}
+#instG .h{display:flex;gap:12px;align-items:center;margin-bottom:10px}#instG .h img{width:48px;height:48px;border-radius:11px}#instG .h b{display:block;font-size:16px}#instG .h small{color:#6b6e74;font-size:13px}
+#instG ol{margin:0;padding-left:20px}#instG li{margin:3px 0}#instG kbd{font:inherit;font-weight:700;background:#f0f0f3;border-radius:6px;padding:0 6px}
+#instG .x{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:#f0f0f3;font-size:18px;line-height:1;cursor:pointer;color:#6b6e74}
+#instG .go{display:block;width:100%;margin-top:12px;border:0;border-radius:999px;background:#e5483a;color:#fff;font:inherit;font-weight:700;padding:11px;cursor:pointer}
 body.native .side{padding:0!important;height:100dvh}
 body.native .phone{width:100vw!important;height:100dvh!important;max-height:none!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 body.native .scr{border-radius:0!important;padding-top:env(safe-area-inset-top)}
@@ -1229,6 +1234,7 @@ const chdr=(ic,label,color,right)=>`<div class="chdr" style="color:${color}"><sv
 const REQ={call:['bell','Call request','var(--brand)'],help:['bell','Help request','var(--l3)'],message:['chat','Reply from '+'Mary','var(--l1)'],alert:['bell','Help alert','#d1242f'],meds:['pill','Medication','#d1242f']};
 const WIN=`<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><rect width="120" height="120" fill="#f3e3cf"/><rect x="18" y="10" width="84" height="70" rx="3" fill="#fff"/><rect x="23" y="15" width="35" height="60" fill="#b9e1fb"/><rect x="62" y="15" width="35" height="60" fill="#b9e1fb"/><circle cx="84" cy="30" r="7" fill="#fff4b8"/><path d="M23 62q12-8 24-2t26 0t24-4v19H23z" fill="#a8d88c" opacity=".8"/><rect x="10" y="80" width="100" height="8" rx="2" fill="#c99a6b"/><rect x="10" y="88" width="100" height="32" fill="#e8d3bb"/><path d="M28 80l3-14h12l3 14z" fill="#d9734e"/><path d="M37 66c-8-6-9-15-3-20 1 8 4 11 3 20zm0 0c6-7 14-8 18-4-7 1-11 2-18 4z" fill="#3f9e6b"/><rect x="62" y="62" width="24" height="18" rx="4" fill="#2f9e6b"/><path d="M86 66l14-9" stroke="#2f9e6b" stroke-width="4" stroke-linecap="round"/><path d="M66 62q8-14 16 0" fill="none" stroke="#257d55" stroke-width="3.5"/><path d="M99 55l4-3" stroke="#257d55" stroke-width="4" stroke-linecap="round"/></svg>`;
 const SI={check:'<circle cx="12" cy="12" r="10" fill="#34c759"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',run:'<circle cx="12" cy="12" r="9" fill="none" stroke="#34c759" stroke-width="2"/><path d="M12 6a6 6 0 0 1 0 12z" fill="#34c759"/>',ack:'<circle cx="12" cy="12" r="9" fill="none" stroke="#c7c7cc" stroke-width="2"/>',later:'<circle cx="12" cy="12" r="9" fill="none" stroke="#c7c7cc" stroke-width="2"/><path d="M12 8v4.2l2.6 1.6" fill="none" stroke="#a5a8ae" stroke-width="2" stroke-linecap="round"/>',up:'<circle cx="12" cy="12" r="9" fill="none" stroke="#c7c7cc" stroke-width="2"/>',hand:'<circle cx="12" cy="12" r="10" fill="#d1242f"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'};
+const segOf=r=>{const T=r.today,s=statusOf(r),c=T?LV[T.max??r.level].c:'';const bg=s.k==='ok'?c:s.k==='part'?`linear-gradient(90deg,${c} 50%,#e3e3e8 50%)`:'';return `<i class="${s.k}"${bg?` style="background:${bg}"`:''} title="${esc(r.name)}: ${esc(s.txt)}${T&&s.k!=='warn'?' · '+LV[T.max??r.level].n:''}"></i>`};
 const stIcon=r=>{const T=r.today;const k=T?(T.done?'check':T.refused||T.help?'hand':T.postponed?'later':'run'):(r.time<=nowHM()?'ack':'up');return `<svg class="sti" viewBox="0 0 24 24" aria-hidden="true">${SI[k]}</svg>`};
 function vToday(){
   const rs=todayRoutines(),done=rs.filter(r=>r.today&&r.today.done).length,open=store.requests.filter(q=>!q.done),notes=store.notes.filter(n=>!n.done);
@@ -1239,7 +1245,7 @@ function vToday(){
     store.notes.forEach((n,i)=>{if(!n.done)h+=`<div class="card note-card">${chdr('steth','Care team','#0e6774','')}<h3>Note from ${esc(n.from)}</h3><p>${esc(n.text)}</p><div class="btnrow"><button class="sec" data-a="note-ok" data-i="${i}">Got it</button></div></div>`});
     open.forEach(q=>{const [ic,l,c]=REQ[q.kind]||REQ.help;h+=`<div class="card req">${chdr(ic,l,c,esc(q.t))}<div class="rq"><img src="assets/avatars/mary.jpg" alt=""><b>${esc(q.text)}</b></div><div class="btnrow">${q.kind==='message'?`<button class="pri" data-a="chat" data-id="${q.id}">Open chat</button><button class="sec" data-a="handled" data-id="${q.id}">Mark handled</button>`:`<button class="pri" data-a="call" data-id="${q.id}">Call ${esc(P())}</button><button class="sec" data-a="chat" data-id="${q.id}">Message</button>`}</div></div>`})}
   h+=`<div class="sech"><h3>Today</h3></div>
-  <div class="card" data-t="day">${chdr('list',`${esc(P())}'s day`,'var(--l0)',`${done} of ${rs.length}`)}<div class="dprog" aria-label="${done} of ${rs.length} routines done">${rs.map(r=>`<i class="${statusOf(r).k}" title="${esc(r.name)}: ${esc(statusOf(r).txt)}"></i>`).join('')}</div><p class="dline">${talks} conversation${talks===1?'':'s'} with Lulu · ${store.requests.filter(q=>!q.done).length?`<b>${store.requests.filter(q=>!q.done).length} waiting for you</b>`:'no requests waiting'}</p><div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow3" data-a="edit" data-id="${r.id}">${stIcon(r)}<div><b>${esc(r.name)}</b><span class="sub"><span>${esc(t12(r.time))}</span><span class="chip"><i class="${s.k}" style="background:${s.c}"></i>${esc(s.txt)}</span>${lvTag(r.level)}</span></div>${r.today&&r.today.done?'':r.today&&!r.today.help?`<button class="mini-btn ask" data-a="checkin" data-id="${r.id}">Ask ${esc(P())}</button>`:`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>`;
+  <div class="card" data-t="day">${chdr('list',`${esc(P())}'s day`,'var(--l0)',`${done} of ${rs.length}`)}<div class="dprog" aria-label="${done} of ${rs.length} routines done">${rs.map(segOf).join('')}</div><p class="dline">${talks} conversation${talks===1?'':'s'} with Lulu · ${store.requests.filter(q=>!q.done).length?`<b>${store.requests.filter(q=>!q.done).length} waiting for you</b>`:'no requests waiting'}</p><div class="rlist">${rs.map(r=>{const s=statusOf(r);return `<div class="rrow3" data-a="edit" data-id="${r.id}" title="${esc(s.txt)}">${stIcon(r)}<div><b>${esc(r.name)}</b><span class="sub"><span>${esc(t12(r.time))}</span>${lvTag(r.level)}</span></div>${r.today&&r.today.done?'':r.today&&!r.today.help?`<button class="mini-btn ask" data-a="checkin" data-id="${r.id}">Ask ${esc(P())}</button>`:`<button class="mini-btn" data-a="run" data-id="${r.id}">Start</button>`}</div>`}).join('')}</div></div>`;
   const pl=store.routines.find(r=>r.id==='plants');
   const last=store.chat.filter(m=>!m.day).slice(-2);
   h+=`<div class="card">${chdr('chat','Messages','var(--l1)','Open')}<div class="mprev" data-a="chat">${last.map(m=>`<div class="bub${m.me?' mine':''}">${esc(m.t)}</div>`).join('')}</div><form class="compose" id="msgForm"><input id="msgIn" aria-label="Message for ${esc(P())}" placeholder="Message ${esc(P())}" autocomplete="off"><button class="pri">Send</button></form></div>
@@ -1308,7 +1314,7 @@ function rState(r,on){const T=r.today;if(!on)return ['off','Not today'];
 function vRoutines(){
   const rs=store.routines.slice().sort((a,b)=>a.time.localeCompare(b.time)),tdy=todayRoutines();
   const row=r=>{const [k,note]=rState(r,tdy.includes(r)),n=(r.meds||[]).filter(m=>m.n.trim()).length;
-    return `<button class="rcard ${k}" data-a="edit" data-id="${r.id}" style="--c:${LV[r.level].c}"><span class="ri">${svgI(rIcon(r))}</span><span class="rm"><b>${esc(r.name)}</b><small>${esc(t12(r.time))} · ${esc(rep7(r.dw))}${n?` · ${n} med${n>1?'s':''}`:''}</small><span class="rs">${lvTag(r.level)}${note?`<span class="nt">${esc(note)}</span>`:''}</span></span><span class="ck" aria-label="${esc(statusOf(r).txt)}"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${CK[k]||''}</svg></span></button>`};
+    return `<button class="rcard ${k}" data-a="edit" data-id="${r.id}" style="--c:${LV[r.level].c}"><span class="ri">${svgI(rIcon(r))}</span><span class="rm"><b>${esc(r.name)}</b><small>${esc(t12(r.time))} · ${esc(rep7(r.dw))}${n?` · ${n} med${n>1?'s':''}`:''}</small>${note?`<span class="rs"><span class="nt">${esc(note)}</span></span>`:''}</span><span class="ck" aria-label="${esc(statusOf(r).txt)}"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">${CK[k]||''}</svg></span></button>`};
   return medCard()+[['Morning',r=>r.time<'12:00'],['Afternoon',r=>r.time>='12:00'&&r.time<'17:00'],['Evening',r=>r.time>='17:00']].map(([l,f])=>{const g=rs.filter(f);return g.length?`<div class="glabel">${l}</div><div class="rcards">${g.map(row).join('')}</div>`:''}).join('')+
   `<p class="disc">The color shows how much help Lulu gives first. Tap a routine to change it.</p>`}
 
@@ -2541,6 +2547,17 @@ if(APPONLY){document.body.classList.add('apponly');if(NATIVE)document.body.class
     if(ed){const x=store.routines.find(q=>q.id===ed);if(x){editId=ed;D=JSON.parse(JSON.stringify({...x,today:null}));renderApp()}}};
   const q=new URLSearchParams(location.search);if(q.get('tab'))go(q.get('tab'),q.get('edit'));
   addEventListener('message',e=>{const m=e.data||{};if(m.lulu!=='do')return;if(m.tab)go(m.tab,m.edit);if(m.run&&DEMOS[m.run])runDemo(m.run);if(m.stop)stopDemo()})}
+/* ?install: arrived from the store page's Get button. Show how to add Lulu Care to the home screen (skipped once it runs as an installed app). */
+(()=>{const SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;if(SA||!/install/.test(location.search))return;
+  const ua=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),INAPP=/FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|LinkedInApp/.test(ua);let bip=null;
+  const g=document.createElement('div');g.id='instG';g.setAttribute('role','dialog');g.setAttribute('aria-label','Add Lulu Care to your home screen');
+  const steps=INAPP?`<ol><li>Tap the <kbd>⋯</kbd> or share menu in this app.</li><li>Choose <b>Open in ${IOS?'Safari':'browser'}</b>.</li><li>Then follow the steps there.</li></ol>`:IOS?`<ol><li>Tap <kbd>⋯</kbd> next to the address bar (older iPhones: the Share icon).</li><li>Tap <b>Share</b>, scroll, then <b>Add to Home Screen</b>.</li><li>Keep <b>Open as Web App</b> on and tap <b>Add</b>.</li></ol>`:`<ol><li>Tap the <kbd>⋮</kbd> menu.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>`;
+  g.innerHTML=`<button class="x" aria-label="Close">×</button><div class="h"><img src="assets/icon/icon-192.png" alt=""><div><b>Get Lulu Care</b><small>Add it to your home screen. It opens full screen, like any app.</small></div></div>${steps}<button class="go" hidden>Install</button>`;
+  document.body.appendChild(g);const go=g.querySelector('.go');
+  g.querySelector('.x').onclick=()=>g.remove();
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;go.hidden=false;g.querySelector('ol').hidden=true});
+  go.onclick=async()=>{if(!bip)return;bip.prompt();const r=await bip.userChoice;bip=null;if(r.outcome==='accepted')g.remove()};
+  addEventListener('appinstalled',()=>g.remove())})();
 (()=>{let seen=false;try{seen=!!localStorage.getItem('hl-tour')}catch(e){}if(!seen&&!APPONLY&&!/notour/.test(location.search+location.hash)&&view==='home')setTimeout(startTour,900)})();
 }
 </script>
