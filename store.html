@@ -83,6 +83,11 @@ footer{padding:30px 0 50px;color:var(--soft);font-size:13px}
   .info div{grid-template-columns:1fr;gap:2px}
   .works{grid-template-columns:auto 1fr}.works .links{grid-column:1/-1;flex-direction:row;gap:18px}
 }
+.install{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--tile);border-radius:28px;padding:26px 30px}
+.install img{width:170px;height:170px;border-radius:16px;background:#fff;padding:8px}
+.install ol{margin:10px 0 0;padding-left:20px;color:#3c3e43}.install li{margin-bottom:6px}
+.install a.open{display:inline-block;margin-top:10px;font-weight:700;color:var(--coral);text-decoration:none}
+@media(max-width:560px){.install{grid-template-columns:1fr}.install img{display:none}}
 </style>
 </head>
 <body>
@@ -127,6 +132,21 @@ footer{padding:30px 0 50px;color:var(--soft);font-size:13px}
         <div class="lbl">Watch a demo</div>
         <div class="row" id="demos"><button class="dm" data-run="pers">1 · Personalize</button><button class="dm" data-run="conn">2 · Connect</button><button class="dm" data-run="und">3 · Understand</button><button class="dm" data-run="help">Asking for help</button></div>
         <div class="cap" id="cap"><small id="capK">Demo</small><span id="capT">Pick a demo. Captions explain each step while the app plays it.</span><div class="bar"><i id="capP"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="install">
+      <img src="assets/store/qr-app.png" alt="QR code that opens Lulu Care on your phone">
+      <div>
+        <h2>Put it on your phone</h2>
+        <p class="sub" style="margin:0">Scan the code with your phone's camera, then add it to your home screen. It opens full screen with the Lulu Care icon, like a regular app.</p>
+        <ol>
+          <li><b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.</li>
+          <li><b>Android:</b> in Chrome, tap the ⋮ menu, then Add to Home screen or Install app.</li>
+        </ol>
+        <a class="open" href="index.html?native">Open the app version ›</a>
       </div>
     </div>
   </section>
